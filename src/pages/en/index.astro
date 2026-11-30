@@ -3,6 +3,7 @@ import { Image } from 'astro:assets';
 import Layout from '../../layouts/Layout.astro';
 import HeroSlider from '../../components/HeroSlider.astro';
 import { IMAGES } from '../../data/images';
+import { SITE } from '../../data/site';
 import { UI } from '../../data/i18n';
 
 const t = UI.en;
@@ -30,7 +31,7 @@ const t = UI.en;
           </div>
           <div class="mt-6 sm:mt-0 sm:absolute sm:-bottom-6 sm:-right-6 glass-panel border-beam bg-[#0D0E12]/90 px-7 py-5 rounded-2xl">
             <p class="font-mono text-[11px] uppercase tracking-[0.18em] text-white/55">Inspected</p>
-            <p class="font-mono text-3xl font-extrabold text-gradient-animated mt-1">8,600 MW</p>
+            <p class="font-mono text-3xl font-extrabold text-gradient-animated mt-1">{SITE.metrics.mwEn} MW</p>
           </div>
         </div>
 
@@ -93,7 +94,7 @@ const t = UI.en;
         Multirotor and fixed-wing drones for industrial, agroforestry, surveillance, and conservation applications
       </h2>
       <div class="pt-2">
-        <a href="/en/contact" class="glass-button-cta">
+        <a href="/en/contact?service=UAV+Equipment+%26+Turnkey+Drones" class="glass-button-cta">
           Request a quote
         </a>
       </div>
@@ -173,6 +174,10 @@ const t = UI.en;
           <p class="text-xs sm:text-sm text-white/55">
             Supported by <strong class="text-white">RED.ES</strong> under its R&amp;D AI &amp; Digital Technologies program (<strong class="text-white">C005/21-ED</strong>).
           </p>
+          <div class="pt-2 flex flex-wrap gap-3">
+            <a href="/en/atom" class="glass-button-cta">Explore ATOM platform</a>
+            <a href="/en/experience" class="inline-flex items-center px-5 py-3 rounded-xl bg-white/[0.06] hover:bg-white/[0.12] border border-white/15 text-white text-sm font-semibold transition-all">View experience &amp; R&amp;D</a>
+          </div>
         </div>
       </div>
     </div>
@@ -204,10 +209,10 @@ const t = UI.en;
             </div>
             <div class="pt-6">
               <a
-                href="/en/contact"
+                href={'href' in op && op.href ? op.href : `/en/contact?service=${encodeURIComponent(op.title)}`}
                 class="inline-flex items-center gap-1.5 text-sm font-semibold text-brand-accent hover:text-white transition-colors"
               >
-                Request information
+                {'href' in op && op.href ? 'View technical details' : 'Request information'}
                 <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                   <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
                 </svg>
@@ -233,22 +238,22 @@ const t = UI.en;
         </p>
         <p class="text-white/65 text-sm sm:text-base leading-relaxed">
           ATOM is our global platform for industrial asset inspection: over
-          <strong class="text-white">8,600 MW</strong> inspected across
-          <strong class="text-white">250 utility-scale solar plants</strong> in
-          <strong class="text-white">12 countries</strong>.
+          <strong class="text-white">{SITE.metrics.mwEn} MW</strong> inspected across
+          <strong class="text-white">{SITE.metrics.plants} utility-scale solar plants</strong> in
+          <strong class="text-white">17 countries across 5 continents</strong>.
         </p>
         <div class="grid grid-cols-3 gap-4 pt-4">
           <div class="glass-panel p-4 text-center">
-            <p class="font-mono text-2xl sm:text-3xl font-extrabold text-gradient-animated">8,600+</p>
+            <p class="font-mono text-2xl sm:text-3xl font-extrabold text-gradient-animated">{SITE.metrics.mwEn}</p>
             <p class="text-xs text-white/55 mt-1">MW inspected</p>
           </div>
           <div class="glass-panel p-4 text-center">
-            <p class="font-mono text-2xl sm:text-3xl font-extrabold text-gradient-animated">250+</p>
+            <p class="font-mono text-2xl sm:text-3xl font-extrabold text-gradient-animated">{SITE.metrics.plants}</p>
             <p class="text-xs text-white/55 mt-1">Solar PV plants</p>
           </div>
           <div class="glass-panel p-4 text-center">
-            <p class="font-mono text-2xl sm:text-3xl font-extrabold text-gradient-animated">12+</p>
-            <p class="text-xs text-white/55 mt-1">Countries</p>
+            <p class="font-mono text-2xl sm:text-3xl font-extrabold text-gradient-animated">{SITE.metrics.countries}</p>
+            <p class="text-xs text-white/55 mt-1">Countries (5 continents)</p>
           </div>
         </div>
       </div>
@@ -279,7 +284,7 @@ const t = UI.en;
           into their industrial workflows and scale their technical operations.
         </p>
         <div class="pt-2">
-          <a href="/en/contact" class="glass-button-cta">
+          <a href="/en/contact?service=Consulting+%26+R%26D+Projects" class="glass-button-cta">
             Learn more
           </a>
         </div>

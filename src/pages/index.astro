@@ -3,6 +3,7 @@ import { Image } from 'astro:assets';
 import Layout from '../layouts/Layout.astro';
 import HeroSlider from '../components/HeroSlider.astro';
 import { IMAGES } from '../data/images';
+import { SITE } from '../data/site';
 import { UI } from '../data/i18n';
 
 const t = UI.es;
@@ -30,7 +31,7 @@ const t = UI.es;
           </div>
           <div class="mt-6 sm:mt-0 sm:absolute sm:-bottom-6 sm:-right-6 glass-panel border-beam bg-[#0D0E12]/90 px-7 py-5 rounded-2xl">
             <p class="font-mono text-[11px] uppercase tracking-[0.18em] text-white/55">Inspeccionados</p>
-            <p class="font-mono text-3xl font-extrabold text-gradient-animated mt-1">8.600 MW</p>
+            <p class="font-mono text-3xl font-extrabold text-gradient-animated mt-1">{SITE.metrics.mwEs} MW</p>
           </div>
         </div>
 
@@ -93,7 +94,7 @@ const t = UI.es;
         Drones multirrotor o ala fija para todo tipo de aplicaciones industriales, agroforestales o de vigilancia y conservación
       </h2>
       <div class="pt-2">
-        <a href="/contacto" class="glass-button-cta">
+        <a href="/contacto?servicio=Venta+de+equipos+y+drones" class="glass-button-cta">
           Solicita tu presupuesto
         </a>
       </div>
@@ -180,6 +181,10 @@ const t = UI.es;
             Para estos desarrollos innovadores contamos, entre otros, con el apoyo de <strong class="text-white">RED.ES</strong>
             a través de su <strong class="text-white">CONVOCATORIA DE AYUDAS 2021 DESTINADAS A PROYECTOS DE INVESTIGACIÓN Y DESARROLLO EN INTELIGENCIA ARTIFICIAL Y OTRAS TECNOLOGÍAS DIGITALES Y SU INTEGRACIÓN EN LAS CADENAS DE VALOR - C005/21-ED</strong>.
           </p>
+          <div class="pt-2 flex flex-wrap gap-3">
+            <a href="/atom" class="glass-button-cta">Descubrir plataforma ATOM</a>
+            <a href="/experiencia" class="inline-flex items-center px-5 py-3 rounded-xl bg-white/[0.06] hover:bg-white/[0.12] border border-white/15 text-white text-sm font-semibold transition-all">Ver experiencia e I+D</a>
+          </div>
         </div>
       </div>
     </div>
@@ -211,10 +216,10 @@ const t = UI.es;
             </div>
             <div class="pt-6">
               <a
-                href="/contacto"
+                href={'href' in op && op.href ? op.href : `/contacto?servicio=${encodeURIComponent(op.title)}`}
                 class="inline-flex items-center gap-1.5 text-sm font-semibold text-brand-accent hover:text-white transition-colors"
               >
-                Solicitar información
+                {'href' in op && op.href ? 'Ver detalle técnico' : 'Solicitar información'}
                 <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                   <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
                 </svg>
@@ -241,22 +246,22 @@ const t = UI.es;
         </p>
         <p class="text-white/65 text-sm sm:text-base leading-relaxed">
           ATOM es nuestra herramienta global para la inspección de activos industriales: más de
-          <strong class="text-white">8.600 MW</strong> instalados inspeccionados en
-          <strong class="text-white">250 plantas fotovoltaicas</strong> de
-          <strong class="text-white">12 países</strong>.
+          <strong class="text-white">{SITE.metrics.mwEs} MW</strong> instalados inspeccionados en más de
+          <strong class="text-white">{SITE.metrics.plants} plantas fotovoltaicas</strong> de
+          <strong class="text-white">17 países en los 5 continentes</strong>.
         </p>
         <div class="grid grid-cols-3 gap-4 pt-4">
           <div class="glass-panel p-4 text-center">
-            <p class="font-mono text-2xl sm:text-3xl font-extrabold text-gradient-animated">8.600+</p>
+            <p class="font-mono text-2xl sm:text-3xl font-extrabold text-gradient-animated">{SITE.metrics.mwEs}</p>
             <p class="text-xs text-white/55 mt-1">MW inspeccionados</p>
           </div>
           <div class="glass-panel p-4 text-center">
-            <p class="font-mono text-2xl sm:text-3xl font-extrabold text-gradient-animated">250+</p>
+            <p class="font-mono text-2xl sm:text-3xl font-extrabold text-gradient-animated">{SITE.metrics.plants}</p>
             <p class="text-xs text-white/55 mt-1">Plantas solares</p>
           </div>
           <div class="glass-panel p-4 text-center">
-            <p class="font-mono text-2xl sm:text-3xl font-extrabold text-gradient-animated">12+</p>
-            <p class="text-xs text-white/55 mt-1">Países</p>
+            <p class="font-mono text-2xl sm:text-3xl font-extrabold text-gradient-animated">{SITE.metrics.countries}</p>
+            <p class="text-xs text-white/55 mt-1">Países (5 continentes)</p>
           </div>
         </div>
       </div>
@@ -287,7 +292,7 @@ const t = UI.es;
           drones a sus procesos y potenciar sus actividades profesionales.
         </p>
         <div class="pt-2">
-          <a href="/contacto" class="glass-button-cta">
+          <a href="/contacto?servicio=Consultor%C3%ADa+y+Proyectos+I%2BD" class="glass-button-cta">
             + info
           </a>
         </div>

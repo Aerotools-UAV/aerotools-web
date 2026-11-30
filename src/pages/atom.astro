@@ -1,0 +1,410 @@
+---
+import { Image } from 'astro:assets';
+import Layout from '../layouts/Layout.astro';
+import { IMAGES } from '../data/images';
+import { SITE } from '../data/site';
+
+const workflow = [
+  {
+    step: '01',
+    title: 'Captura aérea estandarizada',
+    description:
+      'Operaciones automatizadas con drones equipados con sensores termográficos radiométricos calibrados y cámaras RGB de alta resolución.',
+  },
+  {
+    step: '02',
+    title: 'Modelo Digital GIS',
+    description:
+      'Construido a partir de los planos DWG o PDF de la planta del cliente, vinculando cada imagen radiométrica (cumpliendo el GSD de la IEC TS 62446-3) y cada anomalía a su string, mesa y módulo exacto.',
+  },
+  {
+    step: '03',
+    title: 'Inteligencia Artificial y Edge Computing',
+    description:
+      'Detección, clasificación y priorización automática de defectos mediante ATOM@EDGE: hotspots, diodos bypass, termografía inversa, electroluminiscencia y lectura de números de serie.',
+  },
+  {
+    step: '04',
+    title: 'Business Intelligence y O&M',
+    description:
+      'Repositorio histórico multi-campaña, comparativas de evolución, informes IEC TS 62446-3 y exportación de datos para operación y mantenimiento.',
+  },
+];
+
+const atomSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'SoftwareApplication',
+  name: 'ATOM — Sistema Avanzado de Inspección de Activos Industriales',
+  applicationCategory: 'BusinessApplication',
+  operatingSystem: 'Web',
+  url: `${SITE.url}/atom`,
+  sameAs: SITE.atomPortalUrl,
+  creator: {
+    '@type': 'Organization',
+    name: SITE.legalName,
+    url: SITE.url,
+  },
+  description:
+    'Plataforma tecnológica propia de Aerotools para la inspección inteligente de plantas fotovoltaicas y activos industriales con drones, entorno GIS, Inteligencia Artificial y Edge Computing (ATOM@EDGE).',
+};
+---
+
+<Layout
+  title="Tecnología ATOM — Plataforma de Inspección con Drones e IA"
+  lang="es"
+  description="Conoce ATOM y ATOM@EDGE: la plataforma propia de Aerotools con entorno GIS, Modelo Digital, Inteligencia Artificial y Edge Computing para inspección de plantas solares."
+  schema={atomSchema}
+>
+  <!-- Hero ATOM -->
+  <section class="relative py-20 lg:py-28 bg-[#050505] bg-tech-grid overflow-hidden border-b border-white/10">
+    <div class="pointer-events-none absolute -top-24 right-0 w-[480px] h-[480px] rounded-full bg-[#EE763C]/14 blur-[130px]"></div>
+
+    <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+      <div class="lg:col-span-7 space-y-6">
+        <div class="atom-pill">
+          <span class="live-fleet-dot"></span>
+          <span>Tecnología Propia · GIS · IA · Edge Computing</span>
+        </div>
+        <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold leading-tight text-white">
+          Plataforma <span class="text-gradient-animated">ATOM</span> &amp; ATOM@EDGE
+        </h1>
+        <p class="text-base sm:text-lg text-white/75 leading-relaxed">
+          <strong class="text-white">ATOM</strong> es el sistema integral desarrollado por Aerotools para
+          transformar vuelos automatizados con drones en inteligencia operativa: combina captura radiométrica
+          y RGB, Modelo Digital GIS, análisis con Inteligencia Artificial y repositorio histórico de inspecciones.
+        </p>
+        <div class="flex flex-wrap gap-4 pt-2">
+          <a href="/contacto?servicio=Demo+plataforma+ATOM" class="glass-button-cta">Solicitar demostración</a>
+          <a
+            href={SITE.atomPortalUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-white/[0.06] hover:bg-white/[0.12] border border-white/15 text-white font-semibold text-sm transition-all"
+          >
+            Acceso portal ATOM (atom-uas.com)
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 6H5.25A2.25 2.25 0 003 8.25v10.5A2.25 2.25 0 005.25 21h10.5A2.25 2.25 0 0018 18.75V10.5m-10.5 6L21 3m0 0h-5.25M21 3v5.25" />
+            </svg>
+          </a>
+        </div>
+      </div>
+
+      <div class="lg:col-span-5">
+        <div class="glass-panel border-beam bg-[#0D0E12]/90 p-8 flex flex-col items-center gap-6">
+          <div class="bg-white rounded-2xl p-6 w-full flex flex-col items-center gap-4">
+            <Image
+              src={IMAGES.logoAtomVertical}
+              alt="Logo ATOM UAS"
+              width={240}
+              loading="eager"
+              class="max-h-40 w-auto object-contain"
+            />
+            <Image
+              src={IMAGES.banderasHorizontal}
+              alt="Financiado por la Unión Europea - NextGenerationEU"
+              width={280}
+              loading="eager"
+              class="w-full max-w-[240px] object-contain"
+            />
+          </div>
+          <div class="grid grid-cols-3 gap-3 w-full text-center">
+            <div class="p-3 rounded-xl bg-white/[0.04] border border-white/10">
+              <p class="font-mono text-lg font-extrabold text-brand-accent">{SITE.metrics.mwEs}</p>
+              <p class="text-[11px] text-white/55">MW</p>
+            </div>
+            <div class="p-3 rounded-xl bg-white/[0.04] border border-white/10">
+              <p class="font-mono text-lg font-extrabold text-brand-accent">{SITE.metrics.plants}</p>
+              <p class="text-[11px] text-white/55">Plantas</p>
+            </div>
+            <div class="p-3 rounded-xl bg-white/[0.04] border border-white/10">
+              <p class="font-mono text-lg font-extrabold text-brand-accent">{SITE.metrics.countries}</p>
+              <p class="text-[11px] text-white/55">Países</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- How ATOM works -->
+  <section class="py-24 bg-[#0B0B0B]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-3xl space-y-4">
+        <div class="atom-pill">Cómo funciona</div>
+        <h2 class="text-3xl sm:text-4xl font-extrabold text-white">
+          Flujo de trabajo automatizado de extremo a extremo
+        </h2>
+      </div>
+
+      <div class="mt-12 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+        {workflow.map((w) => (
+          <article class="glass-card p-7 space-y-4">
+            <span class="font-mono text-sm font-bold text-brand-accent">{w.step}</span>
+            <h3 class="text-lg font-bold text-white">{w.title}</h3>
+            <p class="text-white/65 text-sm leading-relaxed">{w.description}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Galería real de ATOM Results (anonimizada) -->
+  <section class="py-24 bg-[#0B0B0B] border-t border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-3xl space-y-3 mb-12">
+        <div class="atom-pill">Interfaz Real · ATOM Results</div>
+        <h2 class="text-3xl sm:text-4xl font-extrabold text-white">
+          Así ven los resultados los equipos de O&amp;M
+        </h2>
+        <p class="text-white/70 text-sm sm:text-base">
+          Capturas reales anonimizadas de nuestra plataforma web: mapa GIS interactivo sobre el plano de la planta,
+          análisis térmico individual por módulo y comparativa histórica entre campañas.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-7">
+        <figure class="glass-panel p-3 space-y-3">
+          <Image
+            src={IMAGES.atomMapaInteractivo}
+            alt="ATOM Mapa Interactivo por PowerBlocks y clusters de incidencias"
+            width={960}
+            class="w-full h-64 sm:h-72 object-cover rounded-[14px]"
+          />
+          <figcaption class="px-2 pb-1">
+            <p class="font-bold text-white text-sm">Mapa Interactivo por PowerBlocks</p>
+            <p class="text-xs text-white/60 mt-0.5">Filtros por bloque, tipología de anomalía y gradiente térmico (ΔT).</p>
+          </figcaption>
+        </figure>
+
+        <figure class="glass-panel p-3 space-y-3">
+          <Image
+            src={IMAGES.atomGisGraficos}
+            alt="Modelo Digital GIS por módulo y gráficos de distribución de incidencias"
+            width={960}
+            class="w-full h-64 sm:h-72 object-cover rounded-[14px]"
+          />
+          <figcaption class="px-2 pb-1">
+            <p class="font-bold text-white text-sm">Modelo Digital GIS + Analítica en vivo</p>
+            <p class="text-xs text-white/60 mt-0.5">Identificación exacta por módulo sobre plano DWG/PDF y distribución estadística.</p>
+          </figcaption>
+        </figure>
+
+        <figure class="glass-panel p-3 space-y-3">
+          <Image
+            src={IMAGES.atomDetalleTermico}
+            alt="Ficha térmica radiométrica individual con histograma y recomendación IEC"
+            width={960}
+            class="w-full h-64 sm:h-72 object-cover object-top rounded-[14px]"
+          />
+          <figcaption class="px-2 pb-1">
+            <p class="font-bold text-white text-sm">Ficha Térmica Radiométrica &amp; RGB</p>
+            <p class="text-xs text-white/60 mt-0.5">Imagen radiométrica nativa (GSD IEC TS 62446-3), histograma, ΔT, ubicación y descarga PDF.</p>
+          </figcaption>
+        </figure>
+
+        <figure class="glass-panel p-3 space-y-3">
+          <Image
+            src={IMAGES.atomComparativaAnual}
+            alt="Comparativa histórica multi-año entre campañas de inspección en ATOM"
+            width={960}
+            class="w-full h-64 sm:h-72 object-cover rounded-[14px]"
+          />
+          <figcaption class="px-2 pb-1">
+            <p class="font-bold text-white text-sm">Comparativa Histórica Multi-campaña</p>
+            <p class="text-xs text-white/60 mt-0.5">Evolución sincronizada entre inspecciones anuales para validar reparaciones y degradación.</p>
+          </figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- Technical modules -->
+  <section class="py-24 bg-[#050505] border-y border-white/10 bg-tech-grid">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+      <div class="lg:col-span-6 space-y-5">
+        <div class="atom-pill">Capacidades ATOM@EDGE</div>
+        <h2 class="text-3xl sm:text-4xl font-extrabold text-white">
+          Más allá de la termografía convencional
+        </h2>
+        <ul class="space-y-3.5 text-white/75 text-sm sm:text-base">
+          {[
+            'Termografía radiométrica de módulos, cajas de conexión (string boxes) e inversores conforme a IEC TS 62446-3.',
+            'Termografía inversa de módulos y detección avanzada de anomalías con modelos de Inteligencia Artificial.',
+            'Lectura automatizada de números de serie para trazabilidad individual de cada panel.',
+            'Integración de ensayos de electroluminiscencia (EL) y levantamientos 3D As-Built para seguimiento de obra y trackers.',
+            'Comparativa histórica entre campañas para medir la evolución de degradación y validar reparaciones.',
+          ].map((item) => (
+            <li class="flex items-start gap-3">
+              <span class="mt-1 w-5 h-5 rounded-md bg-brand-accent/15 border border-brand-accent/40 text-brand-accent flex items-center justify-center shrink-0">✓</span>
+              <span>{item}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <div class="lg:col-span-6 space-y-5">
+        <div class="glass-panel p-2">
+          <Image
+            src={IMAGES.proyectoAtomCdti}
+            alt="Sistema ATOM de Aerotools"
+            width={760}
+            class="w-full h-[340px] object-cover rounded-[14px]"
+          />
+        </div>
+        <p class="text-xs text-white/55 leading-relaxed">
+          El proyecto ATOM@EDGE cuenta con el apoyo de <strong class="text-white">RED.ES</strong>
+          (Convocatoria C005/21-ED), los fondos <strong class="text-white">NextGenerationEU</strong> de la Unión
+          Europea y el <strong class="text-white">Plan de Recuperación, Transformación y Resiliencia</strong> del
+          Gobierno de España.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- App Móvil O&M Offline: ATOM Field -->
+  <section class="py-24 bg-[#050505] border-t border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="glass-panel border-beam p-8 lg:p-12 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+        <div class="lg:col-span-7 space-y-5">
+          <div class="atom-pill">
+            <span class="live-fleet-dot"></span>
+            <span>App Móvil O&amp;M · 100 % Offline-First · 7 Idiomas</span>
+          </div>
+          <h2 class="text-3xl sm:text-4xl font-extrabold text-white leading-tight">
+            <span class="text-gradient-animated">ATOM Field</span>: mantenimiento en campo sin cobertura
+          </h2>
+          <p class="text-white/75 text-sm sm:text-base leading-relaxed">
+            Las grandes plantas solares suelen operar en zonas remotas sin conexión móvil. Nuestra app
+            nativa para <strong class="text-white">móvil y tablet</strong> permite a los técnicos de O&amp;M
+            navegar el gemelo digital de la planta y gestionar reparaciones <strong class="text-white">100 % offline</strong>,
+            sincronizando automáticamente con la nube al recuperar cobertura.
+          </p>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
+            {[
+              { title: 'Mapa vectorial offline + GPS', desc: 'Navegación con brújula y precisión hasta el seguidor, string y módulo exacto sin 4G/5G.' },
+              { title: 'Ficha térmica y RGB en mano', desc: 'Visualización de anomalías IEC TS 62446-3, ΔT y severidad directamente a pie de planta.' },
+              { title: 'Escáner de números de serie', desc: 'Lectura de códigos de barras y DataMatrix con la cámara + fotos de intervención en campo.' },
+              { title: 'Roles y 7 idiomas', desc: 'Partes de trabajo por técnico y soporte nativo en ES, EN, DE, FR, IT, PT y EL.' },
+            ].map((feat) => (
+              <div class="p-4 rounded-xl bg-white/[0.04] border border-white/10 space-y-1">
+                <p class="font-bold text-white text-sm">{feat.title}</p>
+                <p class="text-xs text-white/60 leading-relaxed">{feat.desc}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        <div class="lg:col-span-5 space-y-4">
+          <div class="glass-card p-6 space-y-4">
+            <p class="font-mono text-xs uppercase tracking-widest text-brand-accent">Ecosistema ATOM completo</p>
+            <div class="space-y-3 text-sm">
+              <div class="flex items-center gap-3 p-3 rounded-xl bg-white/[0.04] border border-white/10">
+                <span class="font-mono text-xs font-bold text-brand-accent">01</span>
+                <div>
+                  <p class="font-bold text-white">ATOM Suite</p>
+                  <p class="text-xs text-white/60">Procesamiento, IA y clasificación técnica</p>
+                </div>
+              </div>
+              <div class="flex items-center gap-3 p-3 rounded-xl bg-white/[0.04] border border-white/10">
+                <span class="font-mono text-xs font-bold text-brand-accent">02</span>
+                <div>
+                  <p class="font-bold text-white">ATOM Results</p>
+                  <p class="text-xs text-white/60">Portal web GIS, informes IEC y comparativas</p>
+                </div>
+              </div>
+              <div class="flex items-center gap-3 p-3 rounded-xl bg-brand-accent/15 border border-brand-accent/40">
+                <span class="font-mono text-xs font-bold text-brand-accent">03</span>
+                <div>
+                  <p class="font-bold text-white">ATOM Field (App Offline)</p>
+                  <p class="text-xs text-white/75">Ejecución y verificación O&amp;M en campo sin internet</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Capturas reales de ATOM Field (anonimizadas) -->
+      <div class="mt-10 grid grid-cols-2 lg:grid-cols-4 gap-5">
+        <figure class="glass-panel p-3 space-y-3">
+          <div class="rounded-[22px] overflow-hidden border border-white/15 bg-black p-1">
+            <Image
+              src={IMAGES.atomFieldMapa}
+              alt="Mapa vectorial offline en ATOM Field con popup de incidencia"
+              width={472}
+              class="w-full h-auto rounded-[18px]"
+            />
+          </div>
+          <figcaption class="px-1">
+            <p class="font-bold text-white text-xs sm:text-sm">Mapa Offline por Módulo</p>
+            <p class="text-[11px] text-white/60 mt-0.5">Localización exacta y ΔT en el gemelo digital sin internet.</p>
+          </figcaption>
+        </figure>
+
+        <figure class="glass-panel p-3 space-y-3">
+          <div class="rounded-[22px] overflow-hidden border border-white/15 bg-black p-1">
+            <Image
+              src={IMAGES.atomFieldTermica}
+              alt="Visor térmico radiométrico en ATOM Field con salto térmico"
+              width={472}
+              class="w-full h-auto rounded-[18px]"
+            />
+          </div>
+          <figcaption class="px-1">
+            <p class="font-bold text-white text-xs sm:text-sm">Visor Térmico en Mano</p>
+            <p class="text-[11px] text-white/60 mt-0.5">Inspección térmica radiométrica con marcador ΔT y etiqueta.</p>
+          </figcaption>
+        </figure>
+
+        <figure class="glass-panel p-3 space-y-3">
+          <div class="rounded-[22px] overflow-hidden border border-white/15 bg-black p-1">
+            <Image
+              src={IMAGES.atomFieldActuar}
+              alt="Formulario de actuación en campo y lectura de número de serie en ATOM Field"
+              width={472}
+              class="w-full h-auto rounded-[18px]"
+            />
+          </div>
+          <figcaption class="px-1">
+            <p class="font-bold text-white text-xs sm:text-sm">Parte O&amp;M y Escáner S/N</p>
+            <p class="text-[11px] text-white/60 mt-0.5">Lectura de código de barras/QR, estado y fotos de reparación.</p>
+          </figcaption>
+        </figure>
+
+        <figure class="glass-panel p-3 space-y-3">
+          <div class="rounded-[22px] overflow-hidden border border-white/15 bg-black p-1">
+            <Image
+              src={IMAGES.atomFieldEstadisticas}
+              alt="Estadísticas y progreso de revisión offline en ATOM Field"
+              width={472}
+              class="w-full h-auto rounded-[18px]"
+            />
+          </div>
+          <figcaption class="px-1">
+            <p class="font-bold text-white text-xs sm:text-sm">Progreso y Analítica</p>
+            <p class="text-[11px] text-white/60 mt-0.5">Seguimiento de reparaciones y reparto por tipología/PB.</p>
+          </figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="py-20 bg-[#0B0B0B] text-center">
+    <div class="max-w-3xl mx-auto px-4 space-y-6">
+      <h2 class="text-3xl font-extrabold text-white">¿Quieres ver ATOM aplicado a tu planta solar?</h2>
+      <p class="text-white/70">
+        Solicita una demostración técnica o consúltanos cómo integrar los resultados de ATOM en tu flujo de O&amp;M.
+      </p>
+      <div class="flex flex-wrap justify-center gap-4 pt-2">
+        <a href="/contacto?servicio=Demo+plataforma+ATOM" class="glass-button-cta">Solicitar demo</a>
+        <a
+          href="/inspeccion-plantas-fotovoltaicas"
+          class="inline-flex items-center px-6 py-3.5 rounded-xl bg-white/[0.06] hover:bg-white/[0.12] border border-white/15 text-white font-semibold text-sm transition-all"
+        >
+          Ver servicio de Inspección Fotovoltaica
+        </a>
+      </div>
+    </div>
+  </section>
+</Layout>

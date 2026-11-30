@@ -113,6 +113,28 @@ import { SITE } from '../../data/site';
           </div>
 
           <div>
+            <label for="service-en" class="block text-sm font-semibold text-white/85 mb-1.5">
+              Service of interest
+            </label>
+            <select
+              id="service-en"
+              name="service"
+              class="w-full px-4 py-3 rounded-xl bg-[#111113] border border-white/15 text-white text-sm focus:outline-none focus:border-brand-accent transition-colors"
+            >
+              <option value="">General inquiry</option>
+              <option value="Solar PV Plant Inspection">Solar PV Plant Inspection (IEC TS 62446-3)</option>
+              <option value="ATOM Platform Demo">ATOM / ATOM@EDGE Platform Demo</option>
+              <option value="Photogrammetry">Photogrammetry</option>
+              <option value="Power Line Inspection">Power Line Inspection</option>
+              <option value="Infrastructure Inspection">Infrastructure Inspection (viaducts, port cranes, wind)</option>
+              <option value="Agroforestry Applications">Agroforestry Applications</option>
+              <option value="Surveillance & Conservation">Surveillance &amp; Conservation</option>
+              <option value="UAV Equipment & Turnkey Drones">UAV Equipment &amp; Turnkey Drones</option>
+              <option value="Consulting & R&D Projects">Consulting &amp; R&amp;D Projects</option>
+            </select>
+          </div>
+
+          <div>
             <label for="mensaje-en" class="block text-sm font-semibold text-white/85 mb-1.5">
               Message <span class="text-brand-accent">*</span>
             </label>
@@ -146,17 +168,34 @@ import { SITE } from '../../data/site';
     const form = document.getElementById('contact-form-en') as HTMLFormElement | null;
     const statusEl = document.getElementById('contact-status-en');
     const submitBtn = document.getElementById('contact-submit-en') as HTMLButtonElement | null;
+    const serviceSelect = document.getElementById('service-en') as HTMLSelectElement | null;
     if (!form || !statusEl || !submitBtn) return;
+
+    const params = new URLSearchParams(window.location.search);
+    const preselected = params.get('service');
+    if (preselected && serviceSelect) {
+      const match = Array.from(serviceSelect.options).find(
+        (opt) => opt.value.toLowerCase() === preselected.toLowerCase()
+      );
+      if (match) {
+        serviceSelect.value = match.value;
+      } else {
+        const customOpt = new Option(preselected, preselected, true, true);
+        serviceSelect.add(customOpt);
+      }
+    }
 
     form.addEventListener('submit', async (e) => {
       e.preventDefault();
       const fd = new FormData(form);
+      const service = String(fd.get('service') || '').trim();
+      const rawMensaje = String(fd.get('mensaje') || '').trim();
       const payload = {
         nombre: String(fd.get('nombre') || '').trim(),
         email: String(fd.get('email') || '').trim(),
         telefono: String(fd.get('telefono') || '').trim(),
         empresa: String(fd.get('empresa') || '').trim(),
-        mensaje: String(fd.get('mensaje') || '').trim(),
+        mensaje: service ? `[Service: ${service}]\n\n${rawMensaje}` : rawMensaje,
         website: String(fd.get('website') || ''),
       };
 

@@ -1,0 +1,152 @@
+---
+import { Image } from 'astro:assets';
+import Layout from '../../layouts/Layout.astro';
+import { IMAGES } from '../../data/images';
+import { SITE } from '../../data/site';
+import { UI } from '../../data/i18n';
+
+const projects = UI.en.projects;
+---
+
+<Layout
+  title="Experience & R&D Projects"
+  lang="en"
+  description="Over 10 years of UAV engineering, European and national R&D projects (ATOM@EDGE, CDTI, E-Fly, MAT Taludes), and drone inspections across 17 countries on 5 continents."
+>
+  <section class="relative py-20 lg:py-28 bg-[#050505] bg-tech-grid overflow-hidden border-b border-white/10">
+    <Image
+      src={IMAGES.heroGlobalMap}
+      alt="Aerotools worldwide operational coverage"
+      width={1920}
+      quality={82}
+      loading="eager"
+      class="absolute inset-0 w-full h-full object-cover opacity-20"
+    />
+    <div class="absolute inset-0 bg-gradient-to-r from-[#050505] via-[#0B0B0B]/85 to-[#0B0B0B]/55"></div>
+
+    <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+      <div class="max-w-3xl space-y-5">
+        <div class="atom-pill">
+          <span class="live-fleet-dot"></span>
+          <span>Since {SITE.metrics.foundedYear} · Worldwide Reach</span>
+        </div>
+        <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-white leading-tight">
+          Experience, <span class="text-gradient-animated">R&amp;D</span> &amp; Global Coverage
+        </h1>
+        <p class="text-base sm:text-lg text-white/75 leading-relaxed">
+          More than a decade developing proprietary drone engineering, standardized inspection workflows,
+          and European &amp; national R&amp;D consortium projects.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-5">
+        <div class="glass-panel border-beam p-6 text-center">
+          <p class="font-mono text-3xl sm:text-4xl font-extrabold text-gradient-animated">{SITE.metrics.mwEn}</p>
+          <p class="text-xs text-white/60 mt-1.5 uppercase tracking-wider">MW inspected</p>
+        </div>
+        <div class="glass-panel p-6 text-center">
+          <p class="font-mono text-3xl sm:text-4xl font-extrabold text-gradient-animated">{SITE.metrics.plants}</p>
+          <p class="text-xs text-white/60 mt-1.5 uppercase tracking-wider">Solar PV plants</p>
+        </div>
+        <div class="glass-panel p-6 text-center">
+          <p class="font-mono text-3xl sm:text-4xl font-extrabold text-gradient-animated">{SITE.metrics.countries}</p>
+          <p class="text-xs text-white/60 mt-1.5 uppercase tracking-wider">Countries</p>
+        </div>
+        <div class="glass-panel p-6 text-center">
+          <p class="font-mono text-3xl sm:text-4xl font-extrabold text-gradient-animated">{SITE.metrics.years}</p>
+          <p class="text-xs text-white/60 mt-1.5 uppercase tracking-wider">Years of track record</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-20 bg-[#0B0B0B] border-b border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-2xl space-y-3 mb-10">
+        <div class="atom-pill">Operational Assurance</div>
+        <h2 class="text-3xl font-extrabold text-white">Standards, licensing &amp; quality</h2>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+        {SITE.certifications.map((cert) => (
+          <div class="glass-card p-6 space-y-2">
+            <p class="font-mono text-base font-bold text-brand-accent">{cert.code}</p>
+            <p class="text-sm text-white/75">{cert.labelEn}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Global Footprint (17 countries across 5 continents) -->
+  <section class="py-20 bg-[#050505] bg-tech-grid border-b border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-3xl space-y-3 mb-10">
+        <div class="atom-pill">Global Footprint</div>
+        <h2 class="text-3xl font-extrabold text-white">17 countries across 5 continents</h2>
+        <p class="text-white/70 text-sm sm:text-base">
+          Operating with standardized inspection procedures and local partners across Europe, the Americas, Africa, Asia, and Oceania.
+        </p>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+        {SITE.regions.map((region) => (
+          <div class="glass-panel p-5 space-y-3">
+            <h3 class="font-mono text-xs font-bold uppercase tracking-widest text-brand-accent">
+              {region.nameEn}
+            </h3>
+            <ul class="space-y-1.5 text-sm text-white/80">
+              {region.countriesEn.map((c) => (
+                <li class="flex items-center gap-2">
+                  <span class="w-1.5 h-1.5 rounded-full bg-brand-accent/70"></span>
+                  <span>{c}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="py-24 bg-[#050505]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-3xl space-y-4">
+        <div class="atom-pill">European &amp; National Consortia</div>
+        <h2 class="text-3xl sm:text-4xl font-extrabold text-white">Featured R&amp;D Projects</h2>
+        <p class="text-white/70 leading-relaxed">
+          Integrating Artificial Intelligence, Computer Vision, Edge Computing, 5G/B5G networks, and
+          advanced payloads into industrial UAV operations.
+        </p>
+      </div>
+
+      <div class="mt-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        {projects.map((project) => (
+          <article class="glass-card group relative overflow-hidden p-0">
+            <Image
+              src={project.image}
+              alt={project.title}
+              width={520}
+              class="w-full h-80 object-cover group-hover:scale-105 transition-transform duration-500"
+            />
+            <div class="absolute inset-0 bg-gradient-to-t from-[#050505]/95 via-[#0B0B0B]/35 to-transparent"></div>
+            <div class="absolute bottom-0 left-0 right-0 p-6">
+              <p class="font-mono text-[11px] font-semibold uppercase tracking-wider text-brand-accent">
+                {project.category}
+              </p>
+              <h3 class="text-xl font-bold text-white mt-1">{project.title}</h3>
+            </div>
+          </article>
+        ))}
+      </div>
+
+      <div class="mt-14 glass-panel p-8 flex flex-col md:flex-row items-center justify-between gap-6">
+        <div class="space-y-2">
+          <h3 class="text-xl font-bold text-white">Need technical references or case dossiers?</h3>
+          <p class="text-sm text-white/70">
+            Contact our engineering team for utility-scale solar inspection credentials, IEC TS 62446-3 workflows, or R&amp;D collaborations.
+          </p>
+        </div>
+        <a href="/en/contact" class="glass-button-cta shrink-0">Contact engineering</a>
+      </div>
+    </div>
+  </section>
+</Layout>

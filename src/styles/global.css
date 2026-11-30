@@ -1,11 +1,11 @@
 @import "tailwindcss";
 
 @theme {
-  /* Official ATOM Design System Tokens (Suite & Results) */
+  /* Official ATOM Suite Design System Tokens (neutral dark, zero blue tint) */
   --color-brand-bg: #0B0B0B;
   --color-brand-darker: #050505;
-  --color-brand-dark: #0D0E12;
-  --color-brand-surface: #13151B;
+  --color-brand-dark: #0F0F11;
+  --color-brand-surface: #161618;
   --color-brand-accent: #EE763C;
   --color-brand-accent-hover: #f98b55;
   --color-brand-muted: rgba(255, 255, 255, 0.68);
@@ -78,10 +78,10 @@
 }
 
 .glass-card {
-  background: rgba(18, 22, 32, 0.55);
+  background: rgba(255, 255, 255, 0.05);
   backdrop-filter: blur(20px);
   -webkit-backdrop-filter: blur(20px);
-  border: 1px solid rgba(255, 255, 255, 0.09);
+  border: 1px solid rgba(255, 255, 255, 0.1);
   border-radius: 20px;
   box-shadow: 0 20px 45px -12px rgba(0, 0, 0, 0.7), 0 0 30px rgba(238, 118, 60, 0.06);
   transition: var(--transition-smooth);

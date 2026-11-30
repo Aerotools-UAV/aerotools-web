@@ -22,6 +22,14 @@ import logoPlanRecuperacion from '../assets/images/logo-plan-recuperacion-transf
 import logoCdtiUe from '../assets/images/cdti-ue.jpg';
 import logoPymeInnovadora from '../assets/images/pyme-innovadora.webp';
 import logoIcex from '../assets/images/ICEX.jpeg';
+import atomMapaInteractivo from '../assets/images/atom-mapa-interactivo.jpg';
+import atomDetalleTermico from '../assets/images/atom-detalle-termico.jpg';
+import atomGisGraficos from '../assets/images/atom-gis-graficos.jpg';
+import atomComparativaAnual from '../assets/images/atom-comparativa-anual.jpg';
+import atomFieldMapa from '../assets/images/atom-field-mapa.jpg';
+import atomFieldActuar from '../assets/images/atom-field-actuar.jpg';
+import atomFieldEstadisticas from '../assets/images/atom-field-estadisticas.jpg';
+import atomFieldTermica from '../assets/images/atom-field-termica.jpg';
 
 export const IMAGES = {
   aerotoolsLogo,
@@ -48,4 +56,12 @@ export const IMAGES = {
   logoCdtiUe,
   logoPymeInnovadora,
   logoIcex,
+  atomMapaInteractivo,
+  atomDetalleTermico,
+  atomGisGraficos,
+  atomComparativaAnual,
+  atomFieldMapa,
+  atomFieldActuar,
+  atomFieldEstadisticas,
+  atomFieldTermica,
 };

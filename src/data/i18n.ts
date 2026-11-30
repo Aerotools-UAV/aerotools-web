@@ -4,6 +4,9 @@ export type Lang = 'es' | 'en';
 
 export const ROUTE_PAIRS: Array<{ es: string; en: string }> = [
   { es: '/', en: '/en/' },
+  { es: '/inspeccion-plantas-fotovoltaicas', en: '/en/solar-pv-inspection' },
+  { es: '/atom', en: '/en/atom' },
+  { es: '/experiencia', en: '/en/experience' },
   { es: '/contacto', en: '/en/contact' },
   { es: '/aviso-legal', en: '/en/legal-notice' },
   { es: '/politica-de-privacidad', en: '/en/privacy-policy' },
@@ -30,8 +33,9 @@ export const UI = {
       'Aerotools UAV — Ingeniería con drones para aplicaciones industriales, desarrollo de proyectos I+D y operaciones automatizadas con drones.',
     tagline: 'Ingeniería con Drones para aplicaciones industriales',
     nav: [
-      { label: 'Drones', href: '/#drones' },
-      { label: 'Proyectos', href: '/#proyectos' },
+      { label: 'Fotovoltaica', href: '/inspeccion-plantas-fotovoltaicas' },
+      { label: 'ATOM', href: '/atom' },
+      { label: 'Experiencia', href: '/experiencia' },
       { label: 'Servicios', href: '/#servicios' },
       { label: 'Contacto', href: '/contacto' },
     ],
@@ -85,7 +89,7 @@ export const UI = {
         {
           eyebrow: 'ALCANCE GLOBAL CON PARTNERS LOCALES Y PROCEDIMIENTOS ESTANDARIZADOS',
           title: 'Cobertura mundial de operaciones e inspecciones',
-          description: 'Amplia experiencia en más de 12 países.',
+          description: 'Experiencia operativa demostrada en 17 países de los 5 continentes.',
           image: IMAGES.heroGlobalMap,
           ctaLabel: '+ info',
           ctaHref: '/contacto',
@@ -118,7 +122,8 @@ export const UI = {
       {
         title: 'Inspección de Plantas Fotovoltaicas',
         description:
-          'Más de 900 MW inspeccionados en varios países y continentes. Contamos con nuestro Sistema Avanzado para la inspección de grandes plantas fotovoltaicas.',
+          'Termografía aérea radiométrica bajo norma IEC TS 62446-3, detección de anomalías con IA, electroluminiscencia y trazabilidad de módulos con nuestro sistema ATOM.',
+        href: '/inspeccion-plantas-fotovoltaicas',
       },
       {
         title: 'Fotogrametría',
@@ -133,7 +138,7 @@ export const UI = {
       {
         title: 'Inspección de Infraestructuras',
         description:
-          'Operaciones de vuelo para la captura de datos con una amplia variedad de sensores.',
+          'Inspecciones visuales RGB y técnicas con drones en viaductos, grúas portuarias, aerogeneradores e infraestructuras industriales complejas.',
       },
       {
         title: 'Aplicaciones Agroforestales',
@@ -153,8 +158,9 @@ export const UI = {
       'Aerotools UAV — Drone engineering for industrial applications, R&D projects, and automated UAV inspections worldwide.',
     tagline: 'Drone Engineering for Industrial Applications',
     nav: [
-      { label: 'Drones', href: '/en/#drones' },
-      { label: 'Projects', href: '/en/#projects' },
+      { label: 'Solar PV', href: '/en/solar-pv-inspection' },
+      { label: 'ATOM', href: '/en/atom' },
+      { label: 'Experience', href: '/en/experience' },
       { label: 'Services', href: '/en/#services' },
       { label: 'Contact', href: '/en/contact' },
     ],
@@ -208,7 +214,7 @@ export const UI = {
         {
           eyebrow: 'GLOBAL REACH WITH LOCAL PARTNERS & STANDARDIZED PROCEDURES',
           title: 'Worldwide operations & inspection coverage',
-          description: 'Proven operational track record across more than 12 countries.',
+          description: 'Proven operational track record across 17 countries on 5 continents.',
           image: IMAGES.heroGlobalMap,
           ctaLabel: 'Learn more',
           ctaHref: '/en/contact',
@@ -241,7 +247,8 @@ export const UI = {
       {
         title: 'Solar PV Plant Inspection',
         description:
-          'Extensive international experience inspecting utility-scale photovoltaic plants with our proprietary ATOM Advanced Inspection System.',
+          'Radiometric aerial thermography under IEC TS 62446-3, AI anomaly classification, electroluminescence, and module traceability powered by ATOM.',
+        href: '/en/solar-pv-inspection',
       },
       {
         title: 'Photogrammetry',
@@ -256,7 +263,7 @@ export const UI = {
       {
         title: 'Infrastructure Inspection',
         description:
-          'Specialized flight operations for data acquisition using a wide variety of radiometric, RGB, and LiDAR sensors.',
+          'High-resolution RGB and technical drone inspections for viaducts, port cranes, wind turbines, and complex industrial structures.',
       },
       {
         title: 'Agroforestry Applications',
