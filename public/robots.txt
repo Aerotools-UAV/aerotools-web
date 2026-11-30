@@ -1,0 +1,20 @@
+# robots.txt — Aerotools UAV (https://www.aerotools.es)
+# Acceso permitido para buscadores tradicionales y rastreadores de búsqueda IA
+
+User-agent: *
+Allow: /
+
+# Rastreadores de búsqueda IA explícitamente permitidos
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Googlebot
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
+Sitemap: https://www.aerotools.es/sitemap-index.xml

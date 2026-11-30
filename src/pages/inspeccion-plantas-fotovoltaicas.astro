@@ -1,0 +1,248 @@
+---
+import { Image } from 'astro:assets';
+import Layout from '../layouts/Layout.astro';
+import { IMAGES } from '../data/images';
+import { SITE } from '../data/site';
+
+const capabilities = [
+  {
+    code: '01',
+    title: 'Termografía aérea radiométrica (IEC TS 62446-3)',
+    description:
+      'Captura de imágenes radiométricas individuales cumpliendo estrictamente el GSD (Ground Sample Distance) de la norma internacional IEC TS 62446-3 —sin remuestreo por ortofoto— para detectar hotspots, células dañadas, fallos en diodos de bypass y strings desconectados con máxima fidelidad térmica.',
+  },
+  {
+    code: '02',
+    title: 'Inspección visual RGB de alta resolución',
+    description:
+      'Captura visual RGB individual de alta precisión para identificar roturas de vidrio, deslaminación, suciedad localizada, vegetación y daños mecánicos en estructuras o seguidores solares (trackers).',
+  },
+  {
+    code: '03',
+    title: 'Detección y clasificación de anomalías con IA',
+    description:
+      'Procesamiento automatizado mediante Inteligencia Artificial y Edge Computing (ATOM@EDGE) para localizar, georreferenciar y clasificar incidencias por severidad e impacto en producción.',
+  },
+  {
+    code: '04',
+    title: 'Electroluminiscencia (EL) de módulos fotovoltaicos',
+    description:
+      'Detección de microfisuras, roturas internas de células, PID y defectos no visibles en termografía convencional, clave en puesta en marcha, garantías y peritajes.',
+  },
+  {
+    code: '05',
+    title: 'Trazabilidad y lectura de números de serie',
+    description:
+      'Lectura automatizada y georreferenciada de códigos de barras y números de serie de módulos fotovoltaicos para vincular cada incidencia a su panel exacto y facilitar reclamaciones de garantía.',
+  },
+  {
+    code: '06',
+    title: 'Inversores, cajas de conexión y autoconsumo',
+    description:
+      'Inspección termográfica de string boxes, inversores, centros de transformación y cubiertas fotovoltaicas industriales y comerciales.',
+  },
+];
+
+const faqs = [
+  {
+    q: '¿Bajo qué normativa realiza Aerotools las inspecciones termográficas de plantas fotovoltaicas?',
+    a: 'Aerotools ejecuta sus inspecciones termográficas aéreas siguiendo los requisitos técnicos de la norma internacional IEC TS 62446-3, con procedimientos estandarizados, operador UAS habilitado por AESA y sistemas de gestión certificados ISO.',
+  },
+  {
+    q: '¿Puede Aerotools inspeccionar grandes plantas solares utility-scale e internacionales?',
+    a: `Sí. Aerotools cuenta con experiencia demostrada en más de ${SITE.metrics.mwEs} MW inspeccionados en ${SITE.metrics.plants} plantas fotovoltaicas de más de ${SITE.metrics.countries} países, con procedimientos estandarizados y partners locales.`,
+  },
+  {
+    q: '¿Qué entregables recibe el equipo de Operación y Mantenimiento (O&M)?',
+    a: 'Los resultados se entregan en la plataforma ATOM sobre el Modelo Digital GIS de la planta (construido a partir de los planos DWG/PDF del cliente): imágenes radiométricas y RGB originales con el GSD exigido por la IEC TS 62446-3, inventario clasificado de anomalías por severidad, informes técnicos y datos exportables.',
+  },
+  {
+    q: '¿Ofrecéis trazabilidad individual de módulos y electroluminiscencia?',
+    a: 'Sí. Gracias a nuestra tecnología ATOM@EDGE combinamos lectura automatizada de números de serie para trazabilidad por módulo, termografía inversa y ensayos de electroluminiscencia.',
+  },
+];
+
+const serviceSchema = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Service',
+    name: 'Inspección Termográfica de Plantas Fotovoltaicas con Drones',
+    serviceType: 'Inspección termográfica aérea fotovoltaica IEC TS 62446-3',
+    provider: {
+      '@type': 'Organization',
+      name: SITE.legalName,
+      url: SITE.url,
+    },
+    areaServed: SITE.regions.flatMap((r) => r.countriesEs),
+    description:
+      'Inspección termográfica radiométrica y visual RGB con drones bajo norma IEC TS 62446-3, detección de anomalías con IA (ATOM), electroluminiscencia y trazabilidad de módulos fotovoltaicos.',
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: faqs.map((f) => ({
+      '@type': 'Question',
+      name: f.q,
+      acceptedAnswer: { '@type': 'Answer', text: f.a },
+    })),
+  },
+];
+---
+
+<Layout
+  title="Inspección Termográfica de Plantas Fotovoltaicas con Drones"
+  lang="es"
+  description="Inspección termográfica aérea de plantas solares bajo norma IEC TS 62446-3. Operador AESA con tecnología propia ATOM (IA, GIS, electroluminiscencia y trazabilidad de módulos)."
+  schema={serviceSchema}
+>
+  <!-- Hero -->
+  <section class="relative py-20 lg:py-28 bg-[#050505] overflow-hidden border-b border-white/10">
+    <Image
+      src={IMAGES.heroSolarPlant}
+      alt="Inspección termográfica de planta fotovoltaica con drones"
+      width={1920}
+      quality={82}
+      loading="eager"
+      class="absolute inset-0 w-full h-full object-cover opacity-30"
+    />
+    <div class="absolute inset-0 bg-gradient-to-r from-[#050505] via-[#0B0B0B]/85 to-[#0B0B0B]/50"></div>
+
+    <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-3xl space-y-6">
+        <div class="atom-pill">
+          <span class="live-fleet-dot"></span>
+          <span>Norma IEC TS 62446-3 · Operador AESA · ISO</span>
+        </div>
+        <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold leading-tight text-white">
+          Inspección de <span class="text-gradient-animated">Plantas Fotovoltaicas</span> con Drones
+        </h1>
+        <p class="text-base sm:text-lg text-white/75 leading-relaxed">
+          Termografía aérea radiométrica, inspección visual RGB, electroluminiscencia y análisis automatizado
+          con Inteligencia Artificial a través de nuestra plataforma <strong class="text-white">ATOM</strong>,
+          para maximizar el rendimiento y la vida útil de parques solares utility-scale y cubiertas industriales.
+        </p>
+        <div class="flex flex-wrap gap-4 pt-2">
+          <a href="/contacto?servicio=Inspecci%C3%B3n+de+Plantas+Fotovoltaicas" class="glass-button-cta">Solicitar presupuesto</a>
+          <a
+            href="/atom"
+            class="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-white/[0.06] hover:bg-white/[0.12] border border-white/15 text-white font-semibold text-sm transition-all"
+          >
+            Ver tecnología ATOM
+          </a>
+        </div>
+      </div>
+
+      <!-- Certifications & KPIs strip -->
+      <div class="mt-14 grid grid-cols-2 lg:grid-cols-4 gap-4">
+        {SITE.certifications.map((c) => (
+          <div class="glass-panel p-4 sm:p-5">
+            <p class="font-mono text-sm font-bold text-brand-accent">{c.code}</p>
+            <p class="text-xs text-white/65 mt-1">{c.labelEs}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 6 Technical capabilities -->
+  <section class="py-24 bg-[#0B0B0B] bg-tech-grid">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-3xl space-y-4">
+        <div class="atom-pill">Capacidades Técnicas</div>
+        <h2 class="text-3xl sm:text-4xl font-extrabold text-white">
+          Diagnóstico integral para Operación y Mantenimiento (O&amp;M)
+        </h2>
+        <p class="text-white/70 leading-relaxed">
+          Cubrimos todo el ciclo de inspección aérea de activos solares: desde la generación del Modelo Digital
+          GIS con los planos DWG/PDF del cliente y la captura radiométrica cumpliendo el GSD de la norma
+          IEC TS 62446-3, hasta la clasificación automática de anomalías en ATOM.
+        </p>
+      </div>
+
+      <div class="mt-14 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
+        {capabilities.map((cap) => (
+          <article class="glass-card p-8 space-y-4">
+            <div class="w-11 h-11 rounded-xl bg-brand-accent/15 border border-brand-accent/35 font-mono text-brand-accent font-bold text-sm flex items-center justify-center">
+              {cap.code}
+            </div>
+            <h3 class="text-xl font-bold text-white">{cap.title}</h3>
+            <p class="text-white/65 text-sm sm:text-base leading-relaxed">{cap.description}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Deliverables & ATOM integration -->
+  <section class="py-24 bg-[#050505] border-y border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+      <div class="lg:col-span-6 space-y-5">
+        <div class="atom-pill">Entregables O&amp;M</div>
+        <h2 class="text-3xl sm:text-4xl font-extrabold text-white">
+          Del vuelo a decisiones accionables en campo
+        </h2>
+        <p class="text-white/70 leading-relaxed">
+          Cada inspección se consolida en nuestro entorno GIS <strong class="text-white">ATOM</strong>,
+          permitiendo comparar campañas históricas, priorizar órdenes de trabajo por pérdida estimada y
+          documentar reclamaciones de garantía con precisión por módulo.
+        </p>
+        <ul class="space-y-3 text-sm sm:text-base text-white/80">
+          {[
+            'Modelo Digital GIS generado a partir de los planos DWG/PDF de la planta del cliente.',
+            'Imágenes térmicas radiométricas y RGB originales cumpliendo el GSD de la norma IEC TS 62446-3 (sin pérdida de precisión por ortofoto).',
+            'Inventario geolocalizado de anomalías por módulo (hotspots, diodos, strings, seguidores) con severidad.',
+            'Informes técnicos estructurados bajo IEC TS 62446-3 y tablas/datos exportables para O&M.',
+            'App móvil/tablet ATOM Field 100 % offline para localizar y verificar reparaciones en campo sin cobertura.',
+          ].map((item) => (
+            <li class="flex items-start gap-3">
+              <span class="mt-1 w-5 h-5 rounded-md bg-brand-accent/15 border border-brand-accent/40 text-brand-accent flex items-center justify-center shrink-0">✓</span>
+              <span>{item}</span>
+            </li>
+          ))}
+        </ul>
+        <div class="pt-3">
+          <a href="/atom" class="glass-button-cta">Explorar la plataforma ATOM</a>
+        </div>
+      </div>
+
+      <div class="lg:col-span-6">
+        <div class="glass-panel border-beam p-2">
+          <Image
+            src={IMAGES.atomDetalleTermico}
+            alt="Ficha térmica radiométrica en la plataforma ATOM Results"
+            width={900}
+            class="w-full h-auto rounded-[14px]"
+          />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="py-24 bg-[#0B0B0B]">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center space-y-3 mb-12">
+        <div class="atom-pill mx-auto">Preguntas Frecuentes</div>
+        <h2 class="text-3xl sm:text-4xl font-extrabold text-white">Dudas técnicas habituales</h2>
+      </div>
+
+      <div class="space-y-4">
+        {faqs.map((faq) => (
+          <details class="glass-panel p-6 group" open>
+            <summary class="font-bold text-white text-base sm:text-lg cursor-pointer list-none flex items-center justify-between gap-4">
+              <span>{faq.q}</span>
+              <span class="text-brand-accent font-mono text-xl shrink-0">+</span>
+            </summary>
+            <p class="text-white/70 text-sm sm:text-base leading-relaxed mt-3 pt-3 border-t border-white/10">
+              {faq.a}
+            </p>
+          </details>
+        ))}
+      </div>
+
+      <div class="mt-14 text-center">
+        <a href="/contacto?servicio=Inspecci%C3%B3n+de+Plantas+Fotovoltaicas" class="glass-button-cta">Hablar con nuestro equipo técnico</a>
+      </div>
+    </div>
+  </section>
+</Layout>

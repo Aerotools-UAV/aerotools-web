@@ -1,0 +1,247 @@
+---
+import { Image } from 'astro:assets';
+import Layout from '../../layouts/Layout.astro';
+import { IMAGES } from '../../data/images';
+import { SITE } from '../../data/site';
+
+const capabilities = [
+  {
+    code: '01',
+    title: 'Radiometric Aerial Thermography (IEC TS 62446-3)',
+    description:
+      'Individual radiometric image capture strictly meeting the GSD (Ground Sample Distance) required by IEC TS 62446-3—without orthomosaic resampling—to detect hotspots, damaged cells, bypass diode failures, and disconnected strings with full radiometric fidelity.',
+  },
+  {
+    code: '02',
+    title: 'High-Resolution RGB Visual Inspection',
+    description:
+      'High-resolution individual RGB imagery to identify glass breakage, delamination, soiling, vegetation encroachment, and mechanical damage on structures or solar trackers.',
+  },
+  {
+    code: '03',
+    title: 'AI Anomaly Detection & Classification',
+    description:
+      'Automated Artificial Intelligence and Edge Computing pipeline (ATOM@EDGE) to detect, georeference, and classify anomalies by severity and energy yield impact.',
+  },
+  {
+    code: '04',
+    title: 'Photovoltaic Electroluminescence (EL)',
+    description:
+      'Detection of microcracks, internal cell fractures, PID, and hidden defects not visible via standard thermography—critical for commissioning, warranty claims, and audits.',
+  },
+  {
+    code: '05',
+    title: 'Module Serial Number Traceability',
+    description:
+      'Automated georeferenced barcode and serial-number reading to link each thermal or EL anomaly directly to its exact module for streamlined warranty management.',
+  },
+  {
+    code: '06',
+    title: 'Inverters, Combiner Boxes & Industrial Rooftops',
+    description:
+      'Thermal inspections of combiner boxes, inverters, substations, and commercial & industrial rooftop PV installations.',
+  },
+];
+
+const faqs = [
+  {
+    q: 'Which international standard does Aerotools follow for PV aerial thermography?',
+    a: 'Aerotools conducts aerial thermographic inspections in accordance with IEC TS 62446-3, operated by an AESA-licensed UAS operator under certified ISO quality management systems.',
+  },
+  {
+    q: 'Can Aerotools inspect large utility-scale solar farms internationally?',
+    a: `Yes. Aerotools has inspected over ${SITE.metrics.mwEn} MW across ${SITE.metrics.plants} solar PV plants in more than ${SITE.metrics.countries} countries using standardized procedures and local operational partners.`,
+  },
+  {
+    q: 'What deliverables do O&M teams receive?',
+    a: 'All results are delivered inside our ATOM platform over the plant’s GIS Digital Twin (built from the client’s DWG/PDF drawings): native radiometric thermal and RGB images complying with IEC TS 62446-3 GSD requirements, classified anomaly inventories, technical reports, and exportable O&M data.',
+  },
+  {
+    q: 'Do you provide individual module traceability and electroluminescence?',
+    a: 'Yes. Through ATOM@EDGE we combine automated serial-number reading for per-module traceability, reverse thermography, and electroluminescence inspections.',
+  },
+];
+
+const serviceSchema = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Service',
+    name: 'Drone-Based Solar PV Plant Thermographic Inspection',
+    serviceType: 'IEC TS 62446-3 Aerial PV Thermography',
+    provider: {
+      '@type': 'Organization',
+      name: SITE.legalName,
+      url: SITE.url,
+    },
+    areaServed: SITE.regions.flatMap((r) => r.countriesEn),
+    description:
+      'Radiometric aerial thermography and RGB drone inspections under IEC TS 62446-3, AI anomaly classification (ATOM), electroluminescence, and module traceability.',
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: faqs.map((f) => ({
+      '@type': 'Question',
+      name: f.q,
+      acceptedAnswer: { '@type': 'Answer', text: f.a },
+    })),
+  },
+];
+---
+
+<Layout
+  title="Solar PV Plant Drone Inspection (IEC TS 62446-3)"
+  lang="en"
+  description="Aerial radiometric thermography for utility-scale solar farms under IEC TS 62446-3. AESA-licensed UAV operator powered by ATOM AI & GIS platform."
+  schema={serviceSchema}
+>
+  <!-- Hero -->
+  <section class="relative py-20 lg:py-28 bg-[#050505] overflow-hidden border-b border-white/10">
+    <Image
+      src={IMAGES.heroSolarPlant}
+      alt="Drone thermographic inspection of a solar PV plant"
+      width={1920}
+      quality={82}
+      loading="eager"
+      class="absolute inset-0 w-full h-full object-cover opacity-30"
+    />
+    <div class="absolute inset-0 bg-gradient-to-r from-[#050505] via-[#0B0B0B]/85 to-[#0B0B0B]/50"></div>
+
+    <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-3xl space-y-6">
+        <div class="atom-pill">
+          <span class="live-fleet-dot"></span>
+          <span>IEC TS 62446-3 · AESA Licensed Operator · ISO</span>
+        </div>
+        <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold leading-tight text-white">
+          <span class="text-gradient-animated">Solar PV Plant</span> Drone Inspections
+        </h1>
+        <p class="text-base sm:text-lg text-white/75 leading-relaxed">
+          Radiometric aerial thermography, high-resolution RGB mapping, electroluminescence, and AI-powered
+          anomaly classification through our proprietary <strong class="text-white">ATOM</strong> platform—built
+          for utility-scale solar farms and industrial rooftops worldwide.
+        </p>
+        <div class="flex flex-wrap gap-4 pt-2">
+          <a href="/en/contact?service=Solar+PV+Plant+Inspection" class="glass-button-cta">Request a quote</a>
+          <a
+            href="/en/atom"
+            class="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-white/[0.06] hover:bg-white/[0.12] border border-white/15 text-white font-semibold text-sm transition-all"
+          >
+            Explore ATOM platform
+          </a>
+        </div>
+      </div>
+
+      <div class="mt-14 grid grid-cols-2 lg:grid-cols-4 gap-4">
+        {SITE.certifications.map((c) => (
+          <div class="glass-panel p-4 sm:p-5">
+            <p class="font-mono text-sm font-bold text-brand-accent">{c.code}</p>
+            <p class="text-xs text-white/65 mt-1">{c.labelEn}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Capabilities -->
+  <section class="py-24 bg-[#0B0B0B] bg-tech-grid">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-3xl space-y-4">
+        <div class="atom-pill">Technical Capabilities</div>
+        <h2 class="text-3xl sm:text-4xl font-extrabold text-white">
+          End-to-end diagnostics for Solar O&amp;M teams
+        </h2>
+        <p class="text-white/70 leading-relaxed">
+          We manage the complete aerial inspection workflow—from building the GIS Digital Twin from the
+          client’s DWG/PDF layouts and capturing calibrated radiometric frames at IEC TS 62446-3 GSD,
+          to AI anomaly classification and interactive delivery in ATOM.
+        </p>
+      </div>
+
+      <div class="mt-14 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
+        {capabilities.map((cap) => (
+          <article class="glass-card p-8 space-y-4">
+            <div class="w-11 h-11 rounded-xl bg-brand-accent/15 border border-brand-accent/35 font-mono text-brand-accent font-bold text-sm flex items-center justify-center">
+              {cap.code}
+            </div>
+            <h3 class="text-xl font-bold text-white">{cap.title}</h3>
+            <p class="text-white/65 text-sm sm:text-base leading-relaxed">{cap.description}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Deliverables -->
+  <section class="py-24 bg-[#050505] border-y border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+      <div class="lg:col-span-6 space-y-5">
+        <div class="atom-pill">O&amp;M Deliverables</div>
+        <h2 class="text-3xl sm:text-4xl font-extrabold text-white">
+          From aerial capture to actionable field maintenance
+        </h2>
+        <p class="text-white/70 leading-relaxed">
+          Every inspection is delivered in our <strong class="text-white">ATOM</strong> GIS environment,
+          enabling multi-year historical comparison, work-order prioritization by estimated yield loss, and
+          module-level warranty documentation.
+        </p>
+        <ul class="space-y-3 text-sm sm:text-base text-white/80">
+          {[
+            'GIS Digital Twin built directly from the client’s plant DWG/PDF engineering drawings.',
+            'Native radiometric thermal and RGB frames meeting IEC TS 62446-3 GSD (no orthomosaic degradation).',
+            'Interactive per-module geolocated anomaly inventory (hotspots, diodes, strings, trackers) with severity.',
+            'Structured IEC TS 62446-3 technical reports and exportable O&M datasets.',
+            '100% offline ATOM Field mobile/tablet app for GPS-guided field repairs without cellular signal.',
+          ].map((item) => (
+            <li class="flex items-start gap-3">
+              <span class="mt-1 w-5 h-5 rounded-md bg-brand-accent/15 border border-brand-accent/40 text-brand-accent flex items-center justify-center shrink-0">✓</span>
+              <span>{item}</span>
+            </li>
+          ))}
+        </ul>
+        <div class="pt-3">
+          <a href="/en/atom" class="glass-button-cta">Explore ATOM platform</a>
+        </div>
+      </div>
+
+      <div class="lg:col-span-6">
+        <div class="glass-panel border-beam p-2">
+          <Image
+            src={IMAGES.atomDetalleTermico}
+            alt="Radiometric thermal anomaly view inside ATOM Results platform"
+            width={900}
+            class="w-full h-auto rounded-[14px]"
+          />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="py-24 bg-[#0B0B0B]">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center space-y-3 mb-12">
+        <div class="atom-pill mx-auto">Technical FAQ</div>
+        <h2 class="text-3xl sm:text-4xl font-extrabold text-white">Frequently Asked Questions</h2>
+      </div>
+
+      <div class="space-y-4">
+        {faqs.map((faq) => (
+          <details class="glass-panel p-6 group" open>
+            <summary class="font-bold text-white text-base sm:text-lg cursor-pointer list-none flex items-center justify-between gap-4">
+              <span>{faq.q}</span>
+              <span class="text-brand-accent font-mono text-xl shrink-0">+</span>
+            </summary>
+            <p class="text-white/70 text-sm sm:text-base leading-relaxed mt-3 pt-3 border-t border-white/10">
+              {faq.a}
+            </p>
+          </details>
+        ))}
+      </div>
+
+      <div class="mt-14 text-center">
+        <a href="/en/contact?service=Solar+PV+Plant+Inspection" class="glass-button-cta">Talk to our engineering team</a>
+      </div>
+    </div>
+  </section>
+</Layout>

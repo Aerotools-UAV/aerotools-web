@@ -1,0 +1,73 @@
+export const SITE = {
+  name: 'Aerotools UAV',
+  legalName: 'AeroTools – UAV S.L.',
+  nif: 'B86734522',
+  url: 'https://www.aerotools.es',
+  atomPortalUrl: 'https://atom-uas.com',
+  tagline: 'Ingeniería con Drones para aplicaciones industriales',
+  phone: '+34 722 233 458',
+  phoneHref: 'tel:+34722233458',
+  email: 'info@aerotools.es',
+  addressLines: ['Avenida de Bruselas, 31', '28108, Alcobendas', 'Madrid'],
+  address: {
+    streetAddress: 'Avenida de Bruselas, 31',
+    postalCode: '28108',
+    addressLocality: 'Alcobendas',
+    addressRegion: 'Madrid',
+    addressCountry: 'ES',
+  },
+  // Cifras oficiales auditadas (excluyendo inspecciones canceladas)
+  metrics: {
+    mwEs: '11.700+',
+    mwEn: '11,700+',
+    plants: '310+',
+    countries: '17+',
+    continents: 5,
+    years: '10+',
+    foundedYear: 2013,
+  },
+  regions: [
+    {
+      nameEs: 'Europa',
+      nameEn: 'Europe',
+      countriesEs: ['España', 'Portugal', 'Francia', 'Italia', 'Reino Unido', 'Irlanda', 'Grecia', 'Bulgaria', 'Rumanía'],
+      countriesEn: ['Spain', 'Portugal', 'France', 'Italy', 'United Kingdom', 'Ireland', 'Greece', 'Bulgaria', 'Romania'],
+    },
+    {
+      nameEs: 'América',
+      nameEn: 'Americas',
+      countriesEs: ['Chile', 'Panamá', 'Puerto Rico'],
+      countriesEn: ['Chile', 'Panama', 'Puerto Rico'],
+    },
+    {
+      nameEs: 'África',
+      nameEn: 'Africa',
+      countriesEs: ['Marruecos'],
+      countriesEn: ['Morocco'],
+    },
+    {
+      nameEs: 'Asia',
+      nameEn: 'Asia',
+      countriesEs: ['Uzbekistán', 'Vietnam'],
+      countriesEn: ['Uzbekistan', 'Vietnam'],
+    },
+    {
+      nameEs: 'Oceanía',
+      nameEn: 'Oceania',
+      countriesEs: ['Australia', 'Nueva Zelanda'],
+      countriesEn: ['Australia', 'New Zealand'],
+    },
+  ],
+  certifications: [
+    { code: 'IEC TS 62446-3', labelEs: 'Termografía aérea fotovoltaica', labelEn: 'PV Aerial Thermography Standard' },
+    { code: 'AESA', labelEs: 'Operador UAS habilitado', labelEn: 'Licensed UAS Operator' },
+    { code: 'ISO', labelEs: 'Sistemas de gestión certificados', labelEn: 'Certified Management Systems' },
+    { code: 'PYME Innovadora', labelEs: 'Ministerio de Ciencia e Innovación', labelEn: 'Innovative SME Seal (Spain)' },
+  ],
+  socials: [
+    { name: 'LinkedIn', icon: 'linkedin', href: 'https://www.linkedin.com/company/aerotools-uav' },
+    { name: 'YouTube', icon: 'youtube', href: 'https://www.youtube.com/channel/UC1a19x8dhnfMl77feJYMacA' },
+    { name: 'X', icon: 'x', href: 'https://twitter.com/AeroToolsUAV' },
+    { name: 'Facebook', icon: 'facebook', href: 'https://www.facebook.com/pages/AeroTools-UAV/332098320274392' },
+  ],
+};
