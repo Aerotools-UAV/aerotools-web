@@ -82,14 +82,17 @@ const projects = UI.en.projects;
   <!-- Global Footprint (16 countries across 5 continents) -->
   <section class="py-20 bg-[#050505] bg-tech-grid border-b border-white/10">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="max-w-3xl space-y-3 mb-10">
+      <div class="max-w-3xl space-y-3 mb-2">
         <div class="atom-pill">Global Footprint</div>
         <h2 class="text-3xl font-extrabold text-white">16 countries across 5 continents</h2>
         <p class="text-white/70 text-sm sm:text-base">
           Operating with standardised inspection procedures and local partners across Europe, the Americas, Africa, Asia, and Oceania.
         </p>
       </div>
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+
+      <GlobalPlantsGlobe lang="en" />
+
+      <div class="mt-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
         {SITE.regions.map((region) => (
           <div class="glass-panel p-5 space-y-3">
             <h3 class="font-mono text-xs font-bold uppercase tracking-widest text-brand-accent">
@@ -106,8 +109,6 @@ const projects = UI.en.projects;
           </div>
         ))}
       </div>
-
-      <GlobalPlantsGlobe lang="en" />
     </div>
   </section>
 

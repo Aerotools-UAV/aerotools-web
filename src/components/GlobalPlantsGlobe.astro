@@ -208,6 +208,10 @@ const ui = isEs
     const mod = await import('maplibre-gl');
     const maplibregl = (mod as any).default?.Map ? (mod as any).default : mod;
 
+    if (typeof maplibregl.setWorkerUrl === 'function') {
+      maplibregl.setWorkerUrl(new URL('/vendor/maplibre-gl-worker.js', window.location.origin).href);
+    }
+
     const globalZoom = window.innerWidth >= 640 ? 1.85 : 1.35;
 
     const map = new maplibregl.Map({
