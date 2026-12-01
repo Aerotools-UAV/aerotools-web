@@ -3,20 +3,26 @@ import { Image } from 'astro:assets';
 import { SITE } from '../data/site';
 import { IMAGES } from '../data/images';
 import { getAlternatePath, UI, type Lang } from '../data/i18n';
+import { SERVICES_CATALOG } from '../data/services';
 
 interface Props {
   lang?: Lang;
 }
 
 const { lang = 'es' } = Astro.props;
+const isEs = lang === 'es';
 const t = UI[lang];
 const currentPath = Astro.url.pathname;
-const homeHref = lang === 'es' ? '/' : '/en/';
+const homeHref = isEs ? '/' : '/en/';
 const esPath = getAlternatePath(currentPath, 'es');
 const enPath = getAlternatePath(currentPath, 'en');
+
+const isServiceRouteActive = SERVICES_CATALOG.some((s) =>
+  currentPath.startsWith(isEs ? s.hrefEs : s.hrefEn),
+);
 ---
 
-<header class="sticky top-0 z-40 bg-[#0B0B0B]/75 backdrop-blur-xl border-b border-white/10">
+<header class="sticky top-0 z-40 bg-[#0B0B0B]/80 backdrop-blur-xl border-b border-white/10">
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
     <div class="flex items-center justify-between h-20">
       <a href={homeHref} class="flex items-center shrink-0" aria-label={SITE.name}>
@@ -32,10 +38,70 @@ const enPath = getAlternatePath(currentPath, 'en');
       <!-- ATOM Glass Navigation Pill -->
       <nav
         class="hidden md:flex items-center gap-1 px-2.5 py-1.5 rounded-full bg-white/[0.04] backdrop-blur-xl border border-white/10 shadow-[0_8px_32px_rgba(0,0,0,0.5)]"
-        aria-label={lang === 'es' ? 'Navegación principal' : 'Main navigation'}
+        aria-label={isEs ? 'Navegación principal' : 'Main navigation'}
       >
         {t.nav.map((link) => {
-          const isActive = !link.href.includes('#') && currentPath.startsWith(link.href);
+          const isServicesItem = link.href.includes('#servicios') || link.href.includes('#services');
+          const isActive = isServicesItem
+            ? isServiceRouteActive
+            : !link.href.includes('#') && currentPath.startsWith(link.href);
+
+          if (isServicesItem) {
+            return (
+              <div class="relative group" data-services-dropdown>
+                <button
+                  type="button"
+                  aria-expanded="false"
+                  aria-haspopup="true"
+                  class:list={[
+                    'js-services-trigger inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full text-sm font-semibold tracking-wide transition-all cursor-pointer',
+                    isActive
+                      ? 'bg-brand-accent/20 text-brand-accent border border-brand-accent/40'
+                      : 'text-white/85 hover:text-white hover:bg-white/[0.07]',
+                  ]}
+                >
+                  <span>{link.label}</span>
+                  <svg class="w-3.5 h-3.5 transition-transform duration-200 group-hover:rotate-180 js-services-chevron" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5" />
+                  </svg>
+                </button>
+
+                <!-- Dropdown Menu -->
+                <div
+                  class="js-services-menu invisible opacity-0 translate-y-1 group-hover:visible group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-200 absolute left-1/2 -translate-x-1/2 top-full pt-3 w-80 z-50"
+                  role="menu"
+                >
+                  <div class="rounded-2xl bg-[#0B0B0B]/95 backdrop-blur-2xl border border-white/15 shadow-[0_24px_60px_rgba(0,0,0,0.85)] p-2 space-y-0.5">
+                    {SERVICES_CATALOG.map((service, idx) => {
+                      const sHref = isEs ? service.hrefEs : service.hrefEn;
+                      const sTitle = isEs ? service.titleEs : service.titleEn;
+                      const sBadge = isEs ? service.badgeEs : service.badgeEn;
+                      const isCurrentService = currentPath.startsWith(sHref);
+                      return (
+                        <a
+                          href={sHref}
+                          role="menuitem"
+                          class:list={[
+                            'flex items-start justify-between gap-3 px-3.5 py-2.5 rounded-xl transition-colors',
+                            isCurrentService
+                              ? 'bg-brand-accent/15 text-brand-accent'
+                              : 'text-white/85 hover:bg-white/[0.07] hover:text-white',
+                          ]}
+                        >
+                          <div class="min-w-0">
+                            <p class="text-sm font-semibold leading-snug">{sTitle}</p>
+                            <p class="text-[11px] font-mono text-white/50 truncate mt-0.5">{sBadge}</p>
+                          </div>
+                          <span class="font-mono text-[11px] text-brand-accent/80 shrink-0 mt-0.5">0{idx + 1}</span>
+                        </a>
+                      );
+                    })}
+                  </div>
+                </div>
+              </div>
+            );
+          }
+
           return (
             <a
               href={link.href}
@@ -56,7 +122,7 @@ const enPath = getAlternatePath(currentPath, 'en');
         <!-- Language switcher -->
         <div
           class="inline-flex items-center rounded-full bg-white/[0.05] backdrop-blur-md border border-white/10 p-0.5 text-xs font-bold"
-          aria-label={lang === 'es' ? 'Selector de idioma' : 'Language selector'}
+          aria-label={isEs ? 'Selector de idioma' : 'Language selector'}
         >
           <a
             href={esPath}
@@ -99,7 +165,7 @@ const enPath = getAlternatePath(currentPath, 'en');
         class="md:hidden inline-flex items-center justify-center w-10 h-10 rounded-full bg-white/[0.06] border border-white/15 text-white hover:border-brand-accent hover:text-brand-accent focus:outline-none transition-colors"
         aria-expanded="false"
         aria-controls="mobile-menu"
-        aria-label={lang === 'es' ? 'Abrir menú' : 'Open menu'}
+        aria-label={isEs ? 'Abrir menú' : 'Open menu'}
       >
         <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
           <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5" />
@@ -108,16 +174,47 @@ const enPath = getAlternatePath(currentPath, 'en');
     </div>
   </div>
 
-  <div id="mobile-menu" class="hidden md:hidden bg-[#0D0E12]/95 backdrop-blur-2xl border-t border-white/10">
+  <!-- Mobile Menu -->
+  <div id="mobile-menu" class="hidden md:hidden bg-[#0B0B0B]/95 backdrop-blur-2xl border-t border-white/10 max-h-[82vh] overflow-y-auto">
     <div class="px-4 pt-3 pb-5 space-y-2">
-      {t.nav.map((link) => (
-        <a
-          href={link.href}
-          class="block px-3.5 py-2.5 rounded-xl text-base font-medium text-white/90 hover:text-brand-accent hover:bg-white/[0.05]"
-        >
-          {link.label}
-        </a>
-      ))}
+      {t.nav.map((link) => {
+        const isServicesItem = link.href.includes('#servicios') || link.href.includes('#services');
+        if (isServicesItem) {
+          return (
+            <div class="space-y-1">
+              <button
+                type="button"
+                id="mobile-services-btn"
+                aria-expanded="false"
+                class="w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-base font-medium text-white/90 hover:text-brand-accent hover:bg-white/[0.05]"
+              >
+                <span>{link.label}</span>
+                <svg class="w-4 h-4 transition-transform" id="mobile-services-chevron" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5" />
+                </svg>
+              </button>
+              <div id="mobile-services-list" class="hidden pl-4 space-y-1 border-l border-white/10 ml-3">
+                {SERVICES_CATALOG.map((service) => (
+                  <a
+                    href={isEs ? service.hrefEs : service.hrefEn}
+                    class="block px-3 py-2 rounded-lg text-sm text-white/75 hover:text-brand-accent hover:bg-white/[0.04]"
+                  >
+                    {isEs ? service.titleEs : service.titleEn}
+                  </a>
+                ))}
+              </div>
+            </div>
+          );
+        }
+        return (
+          <a
+            href={link.href}
+            class="block px-3.5 py-2.5 rounded-xl text-base font-medium text-white/90 hover:text-brand-accent hover:bg-white/[0.05]"
+          >
+            {link.label}
+          </a>
+        );
+      })}
       <div class="flex items-center justify-between px-3 pt-3 border-t border-white/10">
         <a href={SITE.phoneHref} class="text-sm font-semibold text-brand-accent">
           {SITE.phone}
@@ -142,16 +239,62 @@ const enPath = getAlternatePath(currentPath, 'en');
 </header>
 
 <script>
-  function setupMobileMenu() {
+  function setupHeaderNav() {
     const btn = document.getElementById('mobile-menu-btn');
     const menu = document.getElementById('mobile-menu');
-    if (!btn || !menu) return;
-    btn.addEventListener('click', () => {
-      const expanded = btn.getAttribute('aria-expanded') === 'true';
-      btn.setAttribute('aria-expanded', String(!expanded));
-      menu.classList.toggle('hidden');
+    if (btn && menu && btn.dataset.bound !== '1') {
+      btn.dataset.bound = '1';
+      btn.addEventListener('click', () => {
+        const expanded = btn.getAttribute('aria-expanded') === 'true';
+        btn.setAttribute('aria-expanded', String(!expanded));
+        menu.classList.toggle('hidden');
+      });
+    }
+
+    const mobSvcBtn = document.getElementById('mobile-services-btn');
+    const mobSvcList = document.getElementById('mobile-services-list');
+    const mobSvcChevron = document.getElementById('mobile-services-chevron');
+    if (mobSvcBtn && mobSvcList && mobSvcBtn.dataset.bound !== '1') {
+      mobSvcBtn.dataset.bound = '1';
+      mobSvcBtn.addEventListener('click', () => {
+        const expanded = mobSvcBtn.getAttribute('aria-expanded') === 'true';
+        mobSvcBtn.setAttribute('aria-expanded', String(!expanded));
+        mobSvcList.classList.toggle('hidden');
+        mobSvcChevron?.classList.toggle('rotate-180');
+      });
+    }
+
+    document.querySelectorAll<HTMLElement>('[data-services-dropdown]').forEach((wrap) => {
+      const trigger = wrap.querySelector<HTMLButtonElement>('.js-services-trigger');
+      const dropdown = wrap.querySelector<HTMLElement>('.js-services-menu');
+      const chevron = wrap.querySelector<HTMLElement>('.js-services-chevron');
+      if (!trigger || !dropdown || trigger.dataset.bound === '1') return;
+      trigger.dataset.bound = '1';
+
+      const setOpen = (open: boolean) => {
+        trigger.setAttribute('aria-expanded', String(open));
+        dropdown.classList.toggle('!visible', open);
+        dropdown.classList.toggle('!opacity-100', open);
+        dropdown.classList.toggle('!translate-y-0', open);
+        chevron?.classList.toggle('rotate-180', open);
+      };
+
+      trigger.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const isOpen = trigger.getAttribute('aria-expanded') === 'true';
+        setOpen(!isOpen);
+      });
+
+      document.addEventListener('click', (e) => {
+        if (!wrap.contains(e.target as Node)) setOpen(false);
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') setOpen(false);
+      });
     });
   }
-  setupMobileMenu();
-  document.addEventListener('astro:after-swap', setupMobileMenu);
+
+  document.addEventListener('astro:page-load', setupHeaderNav);
+  setupHeaderNav();
 </script>

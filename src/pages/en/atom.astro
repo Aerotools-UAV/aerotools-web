@@ -7,7 +7,7 @@ import { SITE } from '../../data/site';
 const workflow = [
   {
     step: '01',
-    title: 'Standardized Aerial Capture',
+    title: 'Standardised Aerial Capture',
     description:
       'Automated drone operations equipped with calibrated radiometric thermal cameras and high-resolution RGB sensors.',
   },
@@ -21,7 +21,7 @@ const workflow = [
     step: '03',
     title: 'AI & Edge Computing',
     description:
-      'Automated detection, classification, and prioritization via ATOM@EDGE: hotspots, bypass diodes, reverse thermography, electroluminescence, and serial-number reading.',
+      'Automated detection, classification, and prioritisation via ATOM@EDGE: hotspots, bypass diodes, reverse thermography, electroluminescence, and serial-number reading.',
   },
   {
     step: '04',
@@ -109,7 +109,7 @@ const atomSchema = {
           <div class="grid grid-cols-3 gap-3 w-full text-center">
             <div class="p-3 rounded-xl bg-white/[0.04] border border-white/10">
               <p class="font-mono text-lg font-extrabold text-brand-accent">{SITE.metrics.mwEn}</p>
-              <p class="text-[11px] text-white/55">MW</p>
+              <p class="text-[11px] text-white/55">MW ({SITE.metrics.mw2026En} in 2026)</p>
             </div>
             <div class="p-3 rounded-xl bg-white/[0.04] border border-white/10">
               <p class="font-mono text-lg font-extrabold text-brand-accent">{SITE.metrics.plants}</p>
@@ -146,7 +146,7 @@ const atomSchema = {
     </div>
   </section>
 
-  <!-- Real ATOM Results Interface Gallery (anonymized) -->
+  <!-- Real ATOM Results Interface Gallery (anonymised) -->
   <section class="py-24 bg-[#0B0B0B] border-t border-white/10">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="max-w-3xl space-y-3 mb-12">
@@ -155,7 +155,7 @@ const atomSchema = {
           Inside the ATOM O&amp;M Results Platform
         </h2>
         <p class="text-white/70 text-sm sm:text-base">
-          Anonymized screenshots from our live web platform: interactive GIS Digital Twin built from plant
+          Anonymised screenshots from our live web platform: interactive GIS Digital Twin built from plant
           drawings, per-module radiometric analysis, and multi-year historical comparison.
         </p>
       </div>
@@ -183,7 +183,7 @@ const atomSchema = {
           />
           <figcaption class="px-2 pb-1">
             <p class="font-bold text-white text-sm">GIS Digital Twin + Live Analytics</p>
-            <p class="text-xs text-white/60 mt-0.5">Exact module-level localization on DWG/PDF layout with real-time charts.</p>
+            <p class="text-xs text-white/60 mt-0.5">Exact module-level localisation on DWG/PDF layout with real-time charts.</p>
           </figcaption>
         </figure>
 
@@ -209,7 +209,7 @@ const atomSchema = {
           />
           <figcaption class="px-2 pb-1">
             <p class="font-bold text-white text-sm">Multi-Year Historical Comparison</p>
-            <p class="text-xs text-white/60 mt-0.5">Synchronized year-over-year view to track degradation and verify O&amp;M repairs.</p>
+            <p class="text-xs text-white/60 mt-0.5">Synchronised year-over-year view to track degradation and verify O&amp;M repairs.</p>
           </figcaption>
         </figure>
       </div>
@@ -249,7 +249,7 @@ const atomSchema = {
           />
         </div>
         <p class="text-xs text-white/55 leading-relaxed">
-          ATOM@EDGE is co-funded by <strong class="text-white">RED.ES</strong> (Program C005/21-ED),
+          ATOM@EDGE is co-funded by <strong class="text-white">RED.ES</strong> (Programme C005/21-ED),
           <strong class="text-white">NextGenerationEU</strong> funds of the European Union, and the
           <strong class="text-white">Recovery, Transformation and Resilience Plan</strong> of the Government of Spain.
         </p>
@@ -257,7 +257,7 @@ const atomSchema = {
     </div>
   </section>
 
-  <!-- Offline O&M Mobile App: ATOM Field -->
+  <!-- Offline O&M Mobile App: ATOM Field App -->
   <section class="py-24 bg-[#050505] border-t border-white/10">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="glass-panel border-beam p-8 lg:p-12 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
@@ -267,7 +267,7 @@ const atomSchema = {
             <span>Offline O&amp;M Mobile App · 7 Languages</span>
           </div>
           <h2 class="text-3xl sm:text-4xl font-extrabold text-white leading-tight">
-            <span class="text-gradient-animated">ATOM Field</span>: field maintenance with zero signal
+            <span class="text-gradient-animated">ATOM Field App</span>: field maintenance with zero signal
           </h2>
           <p class="text-white/75 text-sm sm:text-base leading-relaxed">
             Utility-scale solar plants are often located in remote areas without mobile coverage. Our native
@@ -311,7 +311,7 @@ const atomSchema = {
               <div class="flex items-center gap-3 p-3 rounded-xl bg-brand-accent/15 border border-brand-accent/40">
                 <span class="font-mono text-xs font-bold text-brand-accent">03</span>
                 <div>
-                  <p class="font-bold text-white">ATOM Field (Offline App)</p>
+                  <p class="font-bold text-white">ATOM Field App (Offline)</p>
                   <p class="text-xs text-white/75">Field O&amp;M execution &amp; repair verification offline</p>
                 </div>
               </div>
@@ -320,13 +320,13 @@ const atomSchema = {
         </div>
       </div>
 
-      <!-- Real ATOM Field Screenshots (anonymized) -->
+      <!-- Real ATOM Field App Screenshots (anonymised) -->
       <div class="mt-10 grid grid-cols-2 lg:grid-cols-4 gap-5">
         <figure class="glass-panel p-3 space-y-3">
           <div class="rounded-[22px] overflow-hidden border border-white/15 bg-black p-1">
             <Image
               src={IMAGES.atomFieldMapa}
-              alt="Offline vector map in ATOM Field with module anomaly popup"
+              alt="Offline vector map in ATOM Field App with module anomaly popup"
               width={472}
               class="w-full h-auto rounded-[18px]"
             />
@@ -341,7 +341,7 @@ const atomSchema = {
           <div class="rounded-[22px] overflow-hidden border border-white/15 bg-black p-1">
             <Image
               src={IMAGES.atomFieldTermica}
-              alt="Radiometric thermal viewer in ATOM Field showing thermal delta"
+              alt="Radiometric thermal viewer in ATOM Field App showing thermal delta"
               width={472}
               class="w-full h-auto rounded-[18px]"
             />
@@ -356,7 +356,7 @@ const atomSchema = {
           <div class="rounded-[22px] overflow-hidden border border-white/15 bg-black p-1">
             <Image
               src={IMAGES.atomFieldActuar}
-              alt="Field work-order action form and serial number scanner in ATOM Field"
+              alt="Field work-order action form and serial number scanner in ATOM Field App"
               width={472}
               class="w-full h-auto rounded-[18px]"
             />
@@ -371,7 +371,7 @@ const atomSchema = {
           <div class="rounded-[22px] overflow-hidden border border-white/15 bg-black p-1">
             <Image
               src={IMAGES.atomFieldEstadisticas}
-              alt="Offline repair progress and plant analytics in ATOM Field"
+              alt="Offline repair progress and plant analytics in ATOM Field App"
               width={472}
               class="w-full h-auto rounded-[18px]"
             />
@@ -385,9 +385,52 @@ const atomSchema = {
     </div>
   </section>
 
-  <section class="py-20 bg-[#0B0B0B] text-center">
+  <!-- ATOM 3D Multi-Sector: Wind, Power Lines & Viaducts -->
+  <section class="py-24 bg-[#0B0B0B] border-t border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+      <div class="max-w-3xl space-y-3">
+        <div class="atom-pill">Multi-Sector 3D Digital Twins</div>
+        <h2 class="text-3xl sm:text-4xl font-extrabold text-white">
+          ATOM beyond solar: Wind Farms, Power Grids &amp; Civil Assets
+        </h2>
+        <p class="text-white/70 text-sm sm:text-base leading-relaxed">
+          Alongside our solar PV deliverables, wind farm, high-voltage power line, and viaduct clients
+          receive direct interactive access to their inspections inside ATOM’s 3D viewer.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <a href="/en/services/wind-farms" class="glass-card group overflow-hidden p-0 flex flex-col">
+          <Image src={IMAGES.atomEolicaAerogenerador} alt="ATOM 3D wind turbine inspector" width={720} class="w-full h-56 object-cover group-hover:scale-105 transition-transform duration-500" />
+          <div class="p-6 space-y-2">
+            <span class="font-mono text-[11px] uppercase tracking-wider text-brand-accent">Wind Farms · 3D</span>
+            <h3 class="text-lg font-bold text-white group-hover:text-brand-accent transition-colors">3D Rotor &amp; Blade Twin</h3>
+            <p class="text-xs sm:text-sm text-white/65">Exact blade-zone pinpointing (lightning strikes, leading-edge erosion) inside our WebGL viewer.</p>
+          </div>
+        </a>
+        <a href="/en/services/power-lines" class="glass-card group overflow-hidden p-0 flex flex-col">
+          <Image src={IMAGES.atomLatTermica} alt="ATOM 3D power line tower and thermography" width={720} class="w-full h-56 object-cover group-hover:scale-105 transition-transform duration-500" />
+          <div class="p-6 space-y-2">
+            <span class="font-mono text-[11px] uppercase tracking-wider text-brand-accent">Power Lines · HV</span>
+            <h3 class="text-lg font-bold text-white group-hover:text-brand-accent transition-colors">Towers, Substations &amp; Thermal ΔT</h3>
+            <p class="text-xs sm:text-sm text-white/65">3D corridor mapping of spans and lattice towers with dual IR/RGB hotspot tagging.</p>
+          </div>
+        </a>
+        <a href="/en/services/civil-infrastructure" class="glass-card group overflow-hidden p-0 flex flex-col">
+          <Image src={IMAGES.atomViaductoGemelo} alt="ATOM 3D structural twin of viaduct" width={720} class="w-full h-56 object-cover group-hover:scale-105 transition-transform duration-500" />
+          <div class="p-6 space-y-2">
+            <span class="font-mono text-[11px] uppercase tracking-wider text-brand-accent">Civil Infrastructure · Viaducts</span>
+            <h3 class="text-lg font-bold text-white group-hover:text-brand-accent transition-colors">Under-Deck Structural Twin</h3>
+            <p class="text-xs sm:text-sm text-white/65">3D indexing across piers, abutments, spans, and elastomeric bearings with defect logs.</p>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-20 bg-[#050505] text-center border-t border-white/10">
     <div class="max-w-3xl mx-auto px-4 space-y-6">
-      <h2 class="text-3xl font-extrabold text-white">Ready to see ATOM on your solar portfolio?</h2>
+      <h2 class="text-3xl font-extrabold text-white">Ready to see ATOM on your assets?</h2>
       <p class="text-white/70">
         Request a technical demonstration or talk to our team about integrating ATOM into your O&amp;M workflow.
       </p>

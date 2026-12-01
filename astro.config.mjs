@@ -11,7 +11,7 @@ export default defineConfig({
         defaultLocale: 'es',
         locales: {
           es: 'es-ES',
-          en: 'en-US',
+          en: 'en-GB',
         },
       },
     }),
@@ -24,6 +24,9 @@ export default defineConfig({
     },
   },
   vite: {
-    plugins: [tailwindcss()],
+    plugins: [/** @type {any} */ (tailwindcss())],
+    optimizeDeps: {
+      exclude: ['maplibre-gl'],
+    },
   },
 });

@@ -1,0 +1,351 @@
+---
+import { Image } from 'astro:assets';
+import Layout from '../layouts/Layout.astro';
+import CaseLightbox from './CaseLightbox.astro';
+import { IMAGES } from '../data/images';
+import { SITE } from '../data/site';
+import type { Lang } from '../data/i18n';
+
+interface Props {
+  lang?: Lang;
+}
+
+const { lang = 'es' } = Astro.props;
+const isEs = lang === 'es';
+
+const copy = isEs
+  ? {
+      pageTitle: 'Castillo de Jadraque — Levantamiento 3D y Nube de Puntos',
+      pageDescription:
+        'Caso técnico real de fotogrametría, modelado 3D y nube de puntos del Castillo de Jadraque (Guadalajara) ejecutado con nuestro dron multirrotor AT8.',
+      breadcrumbRoot: 'Inicio',
+      breadcrumbRootHref: '/',
+      breadcrumbSection: 'Experiencia',
+      breadcrumbSectionHref: '/experiencia',
+      breadcrumbCurrent: 'Castillo de Jadraque',
+      pill: 'Caso Técnico Real · Fotogrametría y Modelado 3D',
+      h1Prefix: 'Levantamiento 3D del ',
+      h1Highlight: 'Castillo de Jadraque',
+      intro:
+        'Reconstrucción tridimensional completa y nube de puntos de alta densidad de la fortaleza medieval de Jadraque (Guadalajara) y su entorno topográfico, ejecutada mediante vuelos de proximidad con nuestra plataforma multirrotor propia AT8.',
+      kpis: [
+        { label: 'Plataforma UAS', value: 'Aerotools AT8' },
+        { label: 'Sistema de captura', value: 'Payload en gimbal estabilizado' },
+        { label: 'Entregables', value: 'Nube de puntos + Modelo 3D' },
+        { label: 'Localización', value: 'Jadraque, Guadalajara' },
+      ],
+      viewerEyebrow: 'Visor 3D · Recorrido virtual sobre modelo y nube de puntos',
+      viewerMeta: 'AT8 UAV · 1280×720 · 00:40',
+      viewerCaption:
+        'Recorrido continuo sobre la reconstrucción 3D texturizada y nube de puntos generada a partir de las capturas aéreas sobre el cerro y los paramentos exteriores e interiores del castillo.',
+      galleryPill: 'Operación en campo',
+      galleryTitle: 'Despliegue del AT8 junto al paramento histórico',
+      gallerySubtitle:
+        'Haz clic sobre cualquiera de las fotografías para inspeccionarla en detalle.',
+      photos: [
+        {
+          image: IMAGES.jadraqueAt8Castillo,
+          badge: 'Vuelo de proximidad',
+          title: 'Captura vertical junto a torre y lienzo de muralla',
+          caption:
+            'El multirrotor AT8 operando en paralelo a la torre cilíndrica y almenas del Castillo de Jadraque para resolver geometría vertical y paramentos con precisión.',
+          alt: 'Dron AT8 de Aerotools volando junto a la torre y muralla del Castillo de Jadraque',
+        },
+        {
+          image: IMAGES.jadraqueAt8Gimbal,
+          badge: 'Carga útil embarcada',
+          title: 'Plataforma AT8 con gimbal estabilizado sobre el valle',
+          caption:
+            'Configuración de vuelo del AT8 con soporte antivibración y carga útil estabilizada en el valle del Henares (Guadalajara).',
+          alt: 'Dron AT8 de Aerotools en vuelo con payload estabilizado en gimbal sobre el entorno de Jadraque',
+        },
+      ],
+      expandLabel: 'Ampliar fotografía',
+      closeLabel: 'Cerrar',
+      methodTitle: 'Metodología de captura y procesado',
+      methodPoints: [
+        'Planificación combinada de pasadas cenitales y vuelos oblicuos de proximidad alrededor de torres, almenas y laderas del cerro.',
+        'Operación con plataforma propia Aerotools AT8 dotada de gimbal estabilizado para mantener el solape y nitidez incluso con viento en altura.',
+        'Procesado fotogramétrico para obtención de nube de puntos densa georreferenciada, malla 3D texturizada y ortoimágenes de alzados.',
+      ],
+      appsTitle: 'De patrimonio a ingeniería civil e industrial',
+      appsIntro:
+        'Esta misma metodología escalable se aplica diariamente a proyectos de topografía e ingeniería mucho más amplios que la estabilización de taludes:',
+      appsList: [
+        'Levantamientos topográficos de precisión, MDT/MDS y cálculo de cubicaciones.',
+        'Documentación 3D de patrimonio histórico, fachadas y arquitectura.',
+        'Control geométrico de taludes, desmontes, canteras y movimientos de tierra.',
+        'Modelado tridimensional previo a inspección o rehabilitación de obra civil.',
+      ],
+      ctaTitle: '¿Necesitas un levantamiento 3D, topografía o nube de puntos?',
+      ctaDesc:
+        'Cuéntanos las dimensiones del emplazamiento y los entregables que necesitas (LAS/LAZ, ortofotos, malla 3D o CAD) y nuestro equipo de ingeniería prepara la campaña.',
+      ctaBtn: 'Solicitar estudio técnico',
+      ctaHref: '/contacto?servicio=Fotogrametr%C3%ADa',
+      backBtn: 'Volver a Experiencia e I+D',
+      backHref: '/experiencia',
+    }
+  : {
+      pageTitle: 'Jadraque Castle — 3D Survey & Point Cloud Modelling',
+      pageDescription:
+        'Real-world photogrammetry, 3D modelling, and point cloud case study of Jadraque Castle (Guadalajara, Spain) captured using our proprietary AT8 multirotor UAV.',
+      breadcrumbRoot: 'Home',
+      breadcrumbRootHref: '/en/',
+      breadcrumbSection: 'Experience',
+      breadcrumbSectionHref: '/en/experience',
+      breadcrumbCurrent: 'Jadraque Castle',
+      pill: 'Applied Case Study · Photogrammetry & 3D Modelling',
+      h1Prefix: '3D Survey & Modelling of ',
+      h1Highlight: 'Jadraque Castle',
+      intro:
+        'Full three-dimensional reconstruction and high-density point cloud of the medieval fortress of Jadraque (Guadalajara, Spain) and its surrounding hilltop terrain, acquired through close-range UAV flights with our proprietary AT8 multirotor.',
+      kpis: [
+        { label: 'UAS Platform', value: 'Aerotools AT8' },
+        { label: 'Capture Payload', value: 'Stabilised gimbal system' },
+        { label: 'Deliverables', value: 'Point cloud + 3D model' },
+        { label: 'Location', value: 'Jadraque, Spain' },
+      ],
+      viewerEyebrow: '3D Viewer · Flythrough over 3D mesh & point cloud',
+      viewerMeta: 'AT8 UAV · 1280×720 · 00:40',
+      viewerCaption:
+        'Continuous flythrough over the textured 3D reconstruction and point cloud generated from aerial surveys covering the hilltop slope as well as exterior and interior fortress walls.',
+      galleryPill: 'Field Operations',
+      galleryTitle: 'AT8 deployment alongside historic stonework',
+      gallerySubtitle: 'Select either photograph to inspect the aircraft and payload in full detail.',
+      photos: [
+        {
+          image: IMAGES.jadraqueAt8Castillo,
+          badge: 'Close-range flight',
+          title: 'Vertical facade capture beside cylindrical tower and battlements',
+          caption:
+            'Aerotools AT8 flying parallel to the circular tower and battlements of Jadraque Castle to resolve vertical stonework geometry cleanly.',
+          alt: 'Aerotools AT8 drone flying alongside the tower and wall of Jadraque Castle',
+        },
+        {
+          image: IMAGES.jadraqueAt8Gimbal,
+          badge: 'Onboard payload',
+          title: 'AT8 airframe with stabilised gimbal above the valley',
+          caption:
+            'Flight configuration of the AT8 multirotor carrying its vibration-damped stabilised payload gimbal over the Henares valley.',
+          alt: 'Aerotools AT8 drone in flight carrying a stabilised gimbal payload over Jadraque',
+        },
+      ],
+      expandLabel: 'Enlarge photo',
+      closeLabel: 'Close',
+      methodTitle: 'Capture & processing methodology',
+      methodPoints: [
+        'Combined nadir grid passes and oblique close-range orbits around towers, battlements, and steep hilltop slopes.',
+        'Flight execution with our proprietary Aerotools AT8 multirotor equipped with a stabilised gimbal to preserve overlap and sharpness in ridge winds.',
+        'Photogrammetric processing to generate a georeferenced dense point cloud, textured 3D mesh, and elevation orthophotos.',
+      ],
+      appsTitle: 'From heritage conservation to civil & industrial engineering',
+      appsIntro:
+        'This scalable workflow supports a wide spectrum of surveying and engineering missions well beyond slope monitoring:',
+      appsList: [
+        'High-accuracy topographic surveys, DTM/DSM generation, and volumetric earthworks analysis.',
+        '3D digital documentation of historic monuments, facades, and architectural heritage.',
+        'Geometric monitoring of rock slopes, cuttings, quarries, and excavation sites.',
+        'As-built 3D modelling prior to structural inspection or civil rehabilitation works.',
+      ],
+      ctaTitle: 'Planning a 3D survey, topographic mapping, or point cloud project?',
+      ctaDesc:
+        'Share your site scope and required deliverables (LAS/LAZ, orthomosaics, 3D meshes, or CAD) and our engineering team will design the capture campaign.',
+      ctaBtn: 'Request technical proposal',
+      ctaHref: '/en/contact?service=Photogrammetry',
+      backBtn: 'Back to Experience & R&D',
+      backHref: '/en/experience',
+    };
+
+const caseSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'CreativeWork',
+  name: copy.pageTitle,
+  description: copy.pageDescription,
+  creator: {
+    '@type': 'Organization',
+    name: SITE.name,
+    url: SITE.url,
+  },
+  locationCreated: {
+    '@type': 'Place',
+    name: 'Castillo de Jadraque, Guadalajara, Spain',
+  },
+};
+---
+
+<Layout title={copy.pageTitle} lang={lang} description={copy.pageDescription} schema={caseSchema}>
+  <!-- Hero -->
+  <section class="relative py-16 lg:py-24 bg-[#050505] bg-tech-grid overflow-hidden border-b border-white/10">
+    <div class="pointer-events-none absolute -top-24 right-0 w-[460px] h-[460px] rounded-full bg-[#EE763C]/12 blur-[130px]"></div>
+
+    <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+      <div class="space-y-4 max-w-4xl">
+        <nav aria-label="Breadcrumb" class="font-mono text-xs uppercase tracking-[0.18em] text-white/55 flex flex-wrap items-center gap-2">
+          <a href={copy.breadcrumbRootHref} class="hover:text-brand-accent transition-colors">{copy.breadcrumbRoot}</a>
+          <span>/</span>
+          <a href={copy.breadcrumbSectionHref} class="hover:text-brand-accent transition-colors">{copy.breadcrumbSection}</a>
+          <span>/</span>
+          <span class="text-brand-accent">{copy.breadcrumbCurrent}</span>
+        </nav>
+
+        <div class="atom-pill">
+          <span class="live-fleet-dot"></span>
+          <span>{copy.pill}</span>
+        </div>
+
+        <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-white leading-tight">
+          {copy.h1Prefix}<span class="text-gradient-animated">{copy.h1Highlight}</span>
+        </h1>
+
+        <p class="text-base sm:text-lg text-white/75 leading-relaxed max-w-3xl">
+          {copy.intro}
+        </p>
+      </div>
+
+      <!-- Technical KPI Strip -->
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
+        {copy.kpis.map((kpi, idx) => (
+          <div class:list={['glass-panel p-5', idx === 0 ? 'border-beam' : '']}>
+            <p class="font-mono text-[11px] uppercase tracking-wider text-brand-accent">{kpi.label}</p>
+            <p class="text-sm sm:text-base font-bold text-white mt-1.5">{kpi.value}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 3D Video Console -->
+  <section class="py-16 lg:py-24 bg-[#0B0B0B] border-b border-white/10">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-5">
+      <div class="glass-panel border-beam p-2.5 sm:p-4 bg-[#050505]">
+        <!-- Viewer status bar -->
+        <div class="flex flex-wrap items-center justify-between gap-3 px-2.5 pb-3 text-xs font-mono text-white/70 border-b border-white/10 mb-3">
+          <div class="flex items-center gap-2.5">
+            <span class="live-fleet-dot"></span>
+            <span class="uppercase tracking-wider text-white font-semibold">{copy.viewerEyebrow}</span>
+          </div>
+          <span class="px-2.5 py-1 rounded-md bg-white/[0.05] border border-white/10 text-brand-accent">
+            {copy.viewerMeta}
+          </span>
+        </div>
+
+        <div class="relative rounded-xl overflow-hidden bg-black aspect-video border border-white/10">
+          <video
+            data-case-video
+            class="w-full h-full object-contain bg-black"
+            poster={IMAGES.jadraqueModelo3d.src}
+            controls
+            autoplay
+            muted
+            loop
+            playsinline
+            preload="auto"
+          >
+            <source src="/videos/jadraque-nube-puntos.webm" type="video/webm" />
+            <source src="/videos/jadraque-nube-puntos.mp4" type="video/mp4" />
+          </video>
+        </div>
+      </div>
+
+      <p class="text-xs sm:text-sm text-white/60 text-center max-w-3xl mx-auto leading-relaxed">
+        {copy.viewerCaption}
+      </p>
+    </div>
+  </section>
+
+  <!-- Field Photos Gallery + Lightbox -->
+  <section class="py-16 lg:py-24 bg-[#050505] bg-tech-grid border-b border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+      <div class="max-w-3xl space-y-3">
+        <div class="atom-pill">{copy.galleryPill}</div>
+        <h2 class="text-3xl sm:text-4xl font-extrabold text-white">{copy.galleryTitle}</h2>
+        <p class="text-sm sm:text-base text-white/65">{copy.gallerySubtitle}</p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-7">
+        {copy.photos.map((photo) => (
+          <figure class="glass-card overflow-hidden p-0 flex flex-col">
+            <button
+              type="button"
+              class="js-lightbox-trigger group relative w-full text-left overflow-hidden bg-[#050505] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#EE763C]"
+              data-full-src={photo.image.src}
+              data-full-alt={photo.alt}
+              data-full-caption={photo.caption}
+              aria-label={`${copy.expandLabel}: ${photo.title}`}
+            >
+              <Image
+                src={photo.image}
+                alt={photo.alt}
+                width={1200}
+                quality={90}
+                class="w-full h-72 sm:h-80 object-cover group-hover:scale-105 transition-transform duration-500"
+              />
+              <div class="absolute inset-0 bg-gradient-to-t from-[#050505]/70 via-transparent to-transparent opacity-80 group-hover:opacity-60 transition-opacity"></div>
+              <span class="absolute top-4 left-4 atom-pill bg-[#050505]/80">{photo.badge}</span>
+              <span class="absolute bottom-4 right-4 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#050505]/80 border border-white/15 text-xs font-mono text-white/90 group-hover:border-[#EE763C] group-hover:text-brand-accent transition-colors">
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 3.75v4.5m0-4.5h4.5m-4.5 0L9 9M3.75 20.25v-4.5m0 4.5h4.5m-4.5 0L9 15M20.25 3.75h-4.5m4.5 0v4.5m0-4.5L15 9m5.25 11.25h-4.5m4.5 0v-4.5m0 4.5L15 15" />
+                </svg>
+                {copy.expandLabel}
+              </span>
+            </button>
+            <figcaption class="p-6 space-y-2 flex-1">
+              <h3 class="text-lg font-bold text-white">{photo.title}</h3>
+              <p class="text-sm text-white/65 leading-relaxed">{photo.caption}</p>
+            </figcaption>
+          </figure>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Methodology & Applications + CTA -->
+  <section class="py-16 lg:py-24 bg-[#0B0B0B]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-7">
+        <div class="glass-panel p-7 sm:p-9 space-y-4">
+          <h2 class="text-2xl font-extrabold text-white">{copy.methodTitle}</h2>
+          <ul class="space-y-3 text-sm sm:text-base text-white/75 leading-relaxed">
+            {copy.methodPoints.map((pt) => (
+              <li class="flex items-start gap-3">
+                <span class="w-2 h-2 rounded-full bg-brand-accent mt-2 shrink-0"></span>
+                <span>{pt}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <div class="glass-panel p-7 sm:p-9 space-y-4">
+          <h2 class="text-2xl font-extrabold text-white">{copy.appsTitle}</h2>
+          <p class="text-sm text-white/65 leading-relaxed">{copy.appsIntro}</p>
+          <ul class="space-y-3 text-sm sm:text-base text-white/75 leading-relaxed">
+            {copy.appsList.map((app) => (
+              <li class="flex items-start gap-3">
+                <span class="w-2 h-2 rounded-full bg-brand-accent mt-2 shrink-0"></span>
+                <span>{app}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+
+      <div class="glass-panel border-beam p-8 sm:p-10 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6">
+        <div class="space-y-2 max-w-2xl">
+          <h2 class="text-2xl font-extrabold text-white">{copy.ctaTitle}</h2>
+          <p class="text-sm sm:text-base text-white/70">{copy.ctaDesc}</p>
+        </div>
+        <div class="flex flex-wrap items-center gap-3 shrink-0">
+          <a href={copy.ctaHref} class="glass-button-cta">{copy.ctaBtn}</a>
+          <a
+            href={copy.backHref}
+            class="inline-flex items-center px-5 py-3.5 rounded-xl bg-white/[0.06] hover:bg-white/[0.12] border border-white/15 text-white text-sm font-semibold transition-all"
+          >
+            {copy.backBtn}
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <CaseLightbox closeLabel={copy.closeLabel} />
+</Layout>

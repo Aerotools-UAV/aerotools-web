@@ -18,10 +18,14 @@ export const SITE = {
   },
   // Cifras oficiales auditadas (excluyendo inspecciones canceladas)
   metrics: {
-    mwEs: '11.700+',
-    mwEn: '11,700+',
-    plants: '310+',
-    countries: '17+',
+    mwEs: '26.214',
+    mwEn: '26,214',
+    mwPre2026Es: '18.614',
+    mwPre2026En: '18,614',
+    mw2026Es: '7.600',
+    mw2026En: '7,600',
+    plants: '471',
+    countries: '16',
     continents: 5,
     years: '10+',
     foundedYear: 2013,
@@ -48,8 +52,8 @@ export const SITE = {
     {
       nameEs: 'Asia',
       nameEn: 'Asia',
-      countriesEs: ['Uzbekistán', 'Vietnam'],
-      countriesEn: ['Uzbekistan', 'Vietnam'],
+      countriesEs: ['Uzbekistán'],
+      countriesEn: ['Uzbekistan'],
     },
     {
       nameEs: 'Oceanía',

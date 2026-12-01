@@ -5,8 +5,16 @@ export type Lang = 'es' | 'en';
 export const ROUTE_PAIRS: Array<{ es: string; en: string }> = [
   { es: '/', en: '/en/' },
   { es: '/inspeccion-plantas-fotovoltaicas', en: '/en/solar-pv-inspection' },
+  { es: '/servicios/parques-eolicos', en: '/en/services/wind-farms' },
+  { es: '/servicios/lineas-electricas', en: '/en/services/power-lines' },
+  { es: '/servicios/infraestructuras-civiles', en: '/en/services/civil-infrastructure' },
+  { es: '/servicios/fotogrametria', en: '/en/services/photogrammetry' },
+  { es: '/servicios/agroforestal', en: '/en/services/agroforestry' },
+  { es: '/servicios/vigilancia-conservacion', en: '/en/services/surveillance-conservation' },
   { es: '/atom', en: '/en/atom' },
   { es: '/experiencia', en: '/en/experience' },
+  { es: '/proyectos/castillo-de-jadraque', en: '/en/projects/jadraque-castle' },
+  { es: '/proyectos/viaducto-mayorazgo', en: '/en/projects/mayorazgo-viaduct' },
   { es: '/contacto', en: '/en/contact' },
   { es: '/aviso-legal', en: '/en/legal-notice' },
   { es: '/politica-de-privacidad', en: '/en/privacy-policy' },
@@ -42,10 +50,10 @@ export const UI = {
     footer: {
       explore: 'Explorar',
       contact: 'Contacto',
-      emailCta: 'Déjanos tu email y hablamos',
-      emailPlaceholder: 'tu@empresa.com',
-      emailLabel: 'Correo electrónico',
-      send: 'Enviar',
+      ctaTitle: '¿Hablamos de tu proyecto?',
+      ctaDesc:
+        'Cuéntanos qué activo necesitas inspeccionar o modelar y nuestro equipo de ingeniería te responde directamente.',
+      ctaButton: 'Contactar con ingeniería',
       legal: [
         { label: 'Aviso Legal', href: '/aviso-legal' },
         { label: 'Privacidad', href: '/politica-de-privacidad' },
@@ -89,10 +97,11 @@ export const UI = {
         {
           eyebrow: 'ALCANCE GLOBAL CON PARTNERS LOCALES Y PROCEDIMIENTOS ESTANDARIZADOS',
           title: 'Cobertura mundial de operaciones e inspecciones',
-          description: 'Experiencia operativa demostrada en 17 países de los 5 continentes.',
+          description: 'Más de 26.214 MW acumulados (7.600 MW solo en 2026) y 471 plantas inspeccionadas en 16 países de los 5 continentes.',
           image: IMAGES.heroGlobalMap,
+          showMetrics: true,
           ctaLabel: '+ info',
-          ctaHref: '/contacto',
+          ctaHref: '/experiencia',
         },
       ],
     },
@@ -105,7 +114,7 @@ export const UI = {
       {
         title: 'E-Fly',
         category: 'I+D · Eficiencia y Vuelo',
-        image: IMAGES.proyectoEFly,
+        image: IMAGES.tecnicoPlanta,
       },
       {
         title: 'MAT Taludes',
@@ -128,7 +137,9 @@ export const UI = {
       {
         title: 'Fotogrametría',
         description:
-          'Contamos con personal cualificado y equipos de procesamiento de altas prestaciones para la elaboración de ortomosaicos, modelos de superficie y levantamientos 3D.',
+          'Personal cualificado y procesamiento de altas prestaciones para ortomosaicos, modelos digitales de superficie, nubes de puntos y levantamientos 3D de alta precisión.',
+        href: '/proyectos/castillo-de-jadraque',
+        ctaLabel: 'Ver caso real · Castillo de Jadraque',
       },
       {
         title: 'Inspección de Líneas Eléctricas',
@@ -138,7 +149,9 @@ export const UI = {
       {
         title: 'Inspección de Infraestructuras',
         description:
-          'Inspecciones visuales RGB y técnicas con drones en viaductos, grúas portuarias, aerogeneradores e infraestructuras industriales complejas.',
+          'Inspecciones visuales RGB y técnicas con drones en viaductos (apoyos de neopreno, pilas y tableros), grúas portuarias, aerogeneradores e infraestructuras industriales complejas.',
+        href: '/proyectos/viaducto-mayorazgo',
+        ctaLabel: 'Ver caso real · Viaducto Mayorazgo',
       },
       {
         title: 'Aplicaciones Agroforestales',
@@ -167,10 +180,10 @@ export const UI = {
     footer: {
       explore: 'Explore',
       contact: 'Contact',
-      emailCta: 'Leave us your email and let’s talk',
-      emailPlaceholder: 'you@company.com',
-      emailLabel: 'Email address',
-      send: 'Send',
+      ctaTitle: 'Ready to discuss your project?',
+      ctaDesc:
+        'Tell us which asset you need inspected or surveyed and our engineering team will get straight back to you.',
+      ctaButton: 'Contact engineering',
       legal: [
         { label: 'Legal Notice', href: '/en/legal-notice' },
         { label: 'Privacy Policy', href: '/en/privacy-policy' },
@@ -188,7 +201,7 @@ export const UI = {
           eyebrow: 'DRONES & ONBOARD SYSTEMS',
           title: 'Fusion of cross-cutting technologies',
           description:
-            'For industrial, agroforestry, security and defense applications. Multirotors, VTOL, Fixed-Wing, tethered drones...',
+            'For industrial, agroforestry, security and defence applications. Multirotors, VTOL, Fixed-Wing, tethered drones...',
           image: IMAGES.heroFixedWing,
           ctaLabel: 'Learn more',
           ctaHref: '/en/contact',
@@ -203,7 +216,7 @@ export const UI = {
           ctaHref: '/en/#projects',
         },
         {
-          eyebrow: 'DATA CAPTURE, PROCESSING, ANALYSIS & VISUALIZATION',
+          eyebrow: 'DATA CAPTURE, PROCESSING, ANALYSIS & VISUALISATION',
           title: 'Automated drone operations',
           description:
             'Inspection and monitoring of industrial assets: utility-scale solar PV plants, power lines, industrial rooftops, roads, ports...',
@@ -212,12 +225,13 @@ export const UI = {
           ctaHref: '/en/#services',
         },
         {
-          eyebrow: 'GLOBAL REACH WITH LOCAL PARTNERS & STANDARDIZED PROCEDURES',
+          eyebrow: 'GLOBAL REACH WITH LOCAL PARTNERS & STANDARDISED PROCEDURES',
           title: 'Worldwide operations & inspection coverage',
-          description: 'Proven operational track record across 17 countries on 5 continents.',
+          description: '26,214 MW inspected all-time (7,600 MW in 2026 alone) across 471 plants in 16 countries on 5 continents.',
           image: IMAGES.heroGlobalMap,
+          showMetrics: true,
           ctaLabel: 'Learn more',
-          ctaHref: '/en/contact',
+          ctaHref: '/en/experience',
         },
       ],
     },
@@ -230,7 +244,7 @@ export const UI = {
       {
         title: 'E-Fly',
         category: 'R&D · Flight Efficiency',
-        image: IMAGES.proyectoEFly,
+        image: IMAGES.tecnicoPlanta,
       },
       {
         title: 'MAT Taludes',
@@ -253,7 +267,9 @@ export const UI = {
       {
         title: 'Photogrammetry',
         description:
-          'Qualified engineering team and high-performance processing systems for orthomosaics, digital surface models, and 3D surveys.',
+          'Qualified engineering team and high-performance processing systems for orthomosaics, digital surface models, point clouds, and high-precision 3D surveys.',
+        href: '/en/projects/jadraque-castle',
+        ctaLabel: 'View case study · Jadraque Castle',
       },
       {
         title: 'Power Line Inspection',
@@ -263,7 +279,9 @@ export const UI = {
       {
         title: 'Infrastructure Inspection',
         description:
-          'High-resolution RGB and technical drone inspections for viaducts, port cranes, wind turbines, and complex industrial structures.',
+          'High-resolution RGB and technical drone inspections for viaducts (elastomeric bearings, piers, and decks), port cranes, wind turbines, and complex civil structures.',
+        href: '/en/projects/mayorazgo-viaduct',
+        ctaLabel: 'View case study · Mayorazgo Viaduct',
       },
       {
         title: 'Agroforestry Applications',

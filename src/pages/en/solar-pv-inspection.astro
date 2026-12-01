@@ -50,7 +50,7 @@ const faqs = [
   },
   {
     q: 'Can Aerotools inspect large utility-scale solar farms internationally?',
-    a: `Yes. Aerotools has inspected over ${SITE.metrics.mwEn} MW across ${SITE.metrics.plants} solar PV plants in more than ${SITE.metrics.countries} countries using standardized procedures and local operational partners.`,
+    a: `Yes. Aerotools has inspected ${SITE.metrics.mwEn} MW all-time (${SITE.metrics.mwPre2026En} MW prior + ${SITE.metrics.mw2026En} MW in 2026) across ${SITE.metrics.plants} solar PV plants in ${SITE.metrics.countries} countries using standardised procedures and local operational partners.`,
   },
   {
     q: 'What deliverables do O&M teams receive?',
@@ -182,7 +182,7 @@ const serviceSchema = [
         </h2>
         <p class="text-white/70 leading-relaxed">
           Every inspection is delivered in our <strong class="text-white">ATOM</strong> GIS environment,
-          enabling multi-year historical comparison, work-order prioritization by estimated yield loss, and
+          enabling multi-year historical comparison, work-order prioritisation by estimated yield loss, and
           module-level warranty documentation.
         </p>
         <ul class="space-y-3 text-sm sm:text-base text-white/80">
@@ -191,7 +191,7 @@ const serviceSchema = [
             'Native radiometric thermal and RGB frames meeting IEC TS 62446-3 GSD (no orthomosaic degradation).',
             'Interactive per-module geolocated anomaly inventory (hotspots, diodes, strings, trackers) with severity.',
             'Structured IEC TS 62446-3 technical reports and exportable O&M datasets.',
-            '100% offline ATOM Field mobile/tablet app for GPS-guided field repairs without cellular signal.',
+            '100% offline ATOM Field App for mobile/tablet GPS-guided field repairs without cellular signal.',
           ].map((item) => (
             <li class="flex items-start gap-3">
               <span class="mt-1 w-5 h-5 rounded-md bg-brand-accent/15 border border-brand-accent/40 text-brand-accent flex items-center justify-center shrink-0">✓</span>

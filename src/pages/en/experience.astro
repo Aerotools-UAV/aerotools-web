@@ -1,6 +1,7 @@
 ---
 import { Image } from 'astro:assets';
 import Layout from '../../layouts/Layout.astro';
+import GlobalPlantsGlobe from '../../components/GlobalPlantsGlobe.astro';
 import { IMAGES } from '../../data/images';
 import { SITE } from '../../data/site';
 import { UI } from '../../data/i18n';
@@ -11,7 +12,7 @@ const projects = UI.en.projects;
 <Layout
   title="Experience & R&D Projects"
   lang="en"
-  description="Over 10 years of UAV engineering, European and national R&D projects (ATOM@EDGE, CDTI, E-Fly, MAT Taludes), and drone inspections across 17 countries on 5 continents."
+  description="Over 10 years of UAV engineering, European and national R&D projects (ATOM@EDGE, CDTI, E-Fly, MAT Taludes), and 26,214 MW cumulative (7,600 MW in 2026) across 471 plants in 16 countries."
 >
   <section class="relative py-20 lg:py-28 bg-[#050505] bg-tech-grid overflow-hidden border-b border-white/10">
     <Image
@@ -34,7 +35,7 @@ const projects = UI.en.projects;
           Experience, <span class="text-gradient-animated">R&amp;D</span> &amp; Global Coverage
         </h1>
         <p class="text-base sm:text-lg text-white/75 leading-relaxed">
-          More than a decade developing proprietary drone engineering, standardized inspection workflows,
+          More than a decade developing proprietary drone engineering, standardised inspection workflows,
           and European &amp; national R&amp;D consortium projects.
         </p>
       </div>
@@ -42,7 +43,8 @@ const projects = UI.en.projects;
       <div class="grid grid-cols-2 lg:grid-cols-4 gap-5">
         <div class="glass-panel border-beam p-6 text-center">
           <p class="font-mono text-3xl sm:text-4xl font-extrabold text-gradient-animated">{SITE.metrics.mwEn}</p>
-          <p class="text-xs text-white/60 mt-1.5 uppercase tracking-wider">MW inspected</p>
+          <p class="text-xs text-white/60 mt-1.5 uppercase tracking-wider">MW cumulative ({SITE.metrics.mwPre2026En} prior)</p>
+          <p class="font-mono text-[11px] text-brand-accent mt-1">{SITE.metrics.mw2026En} MW in 2026</p>
         </div>
         <div class="glass-panel p-6 text-center">
           <p class="font-mono text-3xl sm:text-4xl font-extrabold text-gradient-animated">{SITE.metrics.plants}</p>
@@ -77,14 +79,14 @@ const projects = UI.en.projects;
     </div>
   </section>
 
-  <!-- Global Footprint (17 countries across 5 continents) -->
+  <!-- Global Footprint (16 countries across 5 continents) -->
   <section class="py-20 bg-[#050505] bg-tech-grid border-b border-white/10">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="max-w-3xl space-y-3 mb-10">
         <div class="atom-pill">Global Footprint</div>
-        <h2 class="text-3xl font-extrabold text-white">17 countries across 5 continents</h2>
+        <h2 class="text-3xl font-extrabold text-white">16 countries across 5 continents</h2>
         <p class="text-white/70 text-sm sm:text-base">
-          Operating with standardized inspection procedures and local partners across Europe, the Americas, Africa, Asia, and Oceania.
+          Operating with standardised inspection procedures and local partners across Europe, the Americas, Africa, Asia, and Oceania.
         </p>
       </div>
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
@@ -104,13 +106,15 @@ const projects = UI.en.projects;
           </div>
         ))}
       </div>
+
+      <GlobalPlantsGlobe lang="en" />
     </div>
   </section>
 
   <section class="py-24 bg-[#050505]">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="max-w-3xl space-y-4">
-        <div class="atom-pill">European &amp; National Consortia</div>
+      <div class="text-center max-w-3xl mx-auto space-y-4">
+        <div class="atom-pill mx-auto">European &amp; National Consortia</div>
         <h2 class="text-3xl sm:text-4xl font-extrabold text-white">Featured R&amp;D Projects</h2>
         <p class="text-white/70 leading-relaxed">
           Integrating Artificial Intelligence, Computer Vision, Edge Computing, 5G/B5G networks, and

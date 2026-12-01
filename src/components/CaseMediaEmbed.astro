@@ -1,0 +1,228 @@
+---
+import { Image } from 'astro:assets';
+import CaseLightbox from './CaseLightbox.astro';
+import { IMAGES } from '../data/images';
+import type { Lang } from '../data/i18n';
+
+interface Props {
+  caseId: 'jadraque' | 'viaducto';
+  lang?: Lang;
+  includeLightbox?: boolean;
+}
+
+const { caseId, lang = 'es', includeLightbox = true } = Astro.props;
+const isEs = lang === 'es';
+
+const media =
+  caseId === 'jadraque'
+    ? isEs
+      ? {
+          pill: 'Caso Real Integrado · AT8 UAV',
+          title: 'Castillo de Jadraque — Levantamiento 3D y Nube de Puntos',
+          viewerEyebrow: 'Visor 3D · Recorrido virtual sobre modelo y nube de puntos',
+          viewerMeta: 'AT8 UAV · 1280×720 · 00:40',
+          webm: '/videos/jadraque-nube-puntos.webm',
+          mp4: '/videos/jadraque-nube-puntos.mp4',
+          poster: IMAGES.jadraqueModelo3d.src,
+          viewerCaption:
+            'Recorrido continuo sobre la reconstrucción 3D texturizada y nube de puntos generada con vuelos de proximidad de nuestro multirrotor AT8.',
+          expandLabel: 'Ampliar fotografía',
+          closeLabel: 'Cerrar',
+          photos: [
+            {
+              image: IMAGES.jadraqueAt8Castillo,
+              badge: 'Vuelo de proximidad',
+              title: 'Captura vertical junto a torre y lienzo de muralla',
+              caption:
+                'AT8 operando en paralelo a la torre cilíndrica y almenas del Castillo de Jadraque para resolver geometría vertical.',
+              alt: 'Dron AT8 de Aerotools volando junto al Castillo de Jadraque',
+            },
+            {
+              image: IMAGES.jadraqueAt8Gimbal,
+              badge: 'Carga útil embarcada',
+              title: 'Plataforma AT8 con gimbal estabilizado sobre el valle',
+              caption:
+                'Configuración de vuelo del AT8 con soporte antivibración y carga útil estabilizada en el valle del Henares.',
+              alt: 'Dron AT8 de Aerotools en vuelo con payload en gimbal sobre Jadraque',
+            },
+          ],
+        }
+      : {
+          pill: 'Featured Case Study · AT8 UAV',
+          title: 'Jadraque Castle — 3D Survey & Point Cloud Modelling',
+          viewerEyebrow: '3D Viewer · Flythrough over 3D mesh & point cloud',
+          viewerMeta: 'AT8 UAV · 1280×720 · 00:40',
+          webm: '/videos/jadraque-nube-puntos.webm',
+          mp4: '/videos/jadraque-nube-puntos.mp4',
+          poster: IMAGES.jadraqueModelo3d.src,
+          viewerCaption:
+            'Continuous flythrough over the textured 3D reconstruction and point cloud captured through close-range AT8 flights.',
+          expandLabel: 'Enlarge photo',
+          closeLabel: 'Close',
+          photos: [
+            {
+              image: IMAGES.jadraqueAt8Castillo,
+              badge: 'Close-range flight',
+              title: 'Vertical capture beside tower and battlements',
+              caption:
+                'Aerotools AT8 flying parallel to the circular tower and battlements of Jadraque Castle.',
+              alt: 'Aerotools AT8 drone flying alongside Jadraque Castle wall',
+            },
+            {
+              image: IMAGES.jadraqueAt8Gimbal,
+              badge: 'Onboard payload',
+              title: 'AT8 airframe with stabilised gimbal above the valley',
+              caption:
+                'Flight configuration of the AT8 multirotor with vibration-damped gimbal payload.',
+              alt: 'Aerotools AT8 drone in flight carrying stabilised gimbal payload',
+            },
+          ],
+        }
+    : isEs
+      ? {
+          pill: 'Caso Real Integrado · A-7 PK 244+250',
+          title: 'Viaducto Mayorazgo (Málaga) — Inspección de Neoprenos',
+          viewerEyebrow: 'Visor de Inspección · Pasada aérea bajo tablero',
+          viewerMeta: 'A-7 PK 244+250 · 00:18 · HD',
+          webm: '/videos/viaducto-mayorazgo-neoprenos.webm',
+          mp4: '/videos/viaducto-mayorazgo-neoprenos.mp4',
+          poster: IMAGES.viaductoNeopreno.src,
+          viewerCaption:
+            'Secuencia real bajo tablero en el Viaducto Mayorazgo verificando apoyos elastoméricos de neopreno y vigas sin cortes de tráfico.',
+          expandLabel: 'Ampliar fotografía',
+          closeLabel: 'Cerrar',
+          photos: [
+            {
+              image: IMAGES.viaductoNeopreno,
+              badge: 'Inspección de detalle',
+              title: 'Estado del apoyo de neopreno bajo viga y sobre dintel',
+              caption:
+                'Captura de alta resolución centrada en el apoyo elastomérico de neopreno en Viaducto Mayorazgo (A-7 PK 244+250).',
+              alt: 'Detalle de apoyo elastomérico de neopreno bajo tablero del Viaducto Mayorazgo A-7',
+            },
+            {
+              image: IMAGES.viaductoTablero,
+              badge: 'Entorno estructural',
+              title: 'Alzado inferior de vigas y zona de asiento en estribo',
+              caption:
+                'Encuadre de inspección del contacto entre viga pretensada, apoyo de neopreno y dintel de hormigón.',
+              alt: 'Inspección aérea de viga y asiento en Viaducto Mayorazgo A-7',
+            },
+          ],
+        }
+      : {
+          pill: 'Featured Case Study · A-7 PK 244+250',
+          title: 'Mayorazgo Viaduct (Málaga) — Elastomeric Bearing Inspection',
+          viewerEyebrow: 'Inspection Viewer · Under-deck UAV pass',
+          viewerMeta: 'A-7 PK 244+250 · 00:18 · HD',
+          webm: '/videos/viaducto-mayorazgo-neoprenos.webm',
+          mp4: '/videos/viaducto-mayorazgo-neoprenos.mp4',
+          poster: IMAGES.viaductoNeopreno.src,
+          viewerCaption:
+            'Actual under-deck sequence at the Mayorazgo Viaduct verifying elastomeric bearings and girders with zero road closures.',
+          expandLabel: 'Enlarge photo',
+          closeLabel: 'Close',
+          photos: [
+            {
+              image: IMAGES.viaductoNeopreno,
+              badge: 'Close-range detail',
+              title: 'Elastomeric neoprene bearing condition under beam',
+              caption:
+                'High-resolution frame centred on the neoprene bearing pad at Mayorazgo Viaduct (A-7 PK 244+250).',
+              alt: 'Close-up of elastomeric neoprene bearing beneath Mayorazgo Viaduct A-7',
+            },
+            {
+              image: IMAGES.viaductoTablero,
+              badge: 'Structural context',
+              title: 'Underside view of prestressed beam and pier cap',
+              caption:
+                'Inspection frame across girder soffit, bearing pad, and concrete pier cap seat.',
+              alt: 'Aerial inspection of bridge girder and bearing seat at Mayorazgo Viaduct A-7',
+            },
+          ],
+        };
+---
+
+<section class="py-16 lg:py-24 bg-[#0B0B0B] border-y border-white/10">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+    <div class="max-w-3xl space-y-3">
+      <div class="atom-pill">
+        <span class="live-fleet-dot"></span>
+        <span>{media.pill}</span>
+      </div>
+      <h2 class="text-3xl sm:text-4xl font-extrabold text-white">{media.title}</h2>
+    </div>
+
+    <div class="space-y-4">
+      <div class="glass-panel border-beam p-2.5 sm:p-4 bg-[#050505]">
+        <div class="flex flex-wrap items-center justify-between gap-3 px-2.5 pb-3 text-xs font-mono text-white/70 border-b border-white/10 mb-3">
+          <div class="flex items-center gap-2.5">
+            <span class="live-fleet-dot"></span>
+            <span class="uppercase tracking-wider text-white font-semibold">{media.viewerEyebrow}</span>
+          </div>
+          <span class="px-2.5 py-1 rounded-md bg-white/[0.05] border border-white/10 text-brand-accent">
+            {media.viewerMeta}
+          </span>
+        </div>
+
+        <div class="relative rounded-xl overflow-hidden bg-black aspect-video border border-white/10">
+          <video
+            data-case-video
+            class="w-full h-full object-contain bg-black"
+            poster={media.poster}
+            controls
+            autoplay
+            muted
+            loop
+            playsinline
+            preload="auto"
+          >
+            <source src={media.webm} type="video/webm" />
+            <source src={media.mp4} type="video/mp4" />
+          </video>
+        </div>
+      </div>
+
+      <p class="text-xs sm:text-sm text-white/60 text-center max-w-3xl mx-auto leading-relaxed">
+        {media.viewerCaption}
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-7">
+      {media.photos.map((photo) => (
+        <figure class="glass-card overflow-hidden p-0 flex flex-col">
+          <button
+            type="button"
+            class="js-lightbox-trigger group relative w-full text-left overflow-hidden bg-[#050505] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#EE763C] cursor-pointer"
+            data-full-src={photo.image.src}
+            data-full-alt={photo.alt}
+            data-full-caption={photo.caption}
+            aria-label={`${media.expandLabel}: ${photo.title}`}
+          >
+            <Image
+              src={photo.image}
+              alt={photo.alt}
+              width={1200}
+              quality={90}
+              class="w-full h-72 sm:h-80 object-cover group-hover:scale-105 transition-transform duration-500"
+            />
+            <div class="absolute inset-0 bg-gradient-to-t from-[#050505]/70 via-transparent to-transparent opacity-80 group-hover:opacity-60 transition-opacity"></div>
+            <span class="absolute top-4 left-4 atom-pill bg-[#050505]/80">{photo.badge}</span>
+            <span class="absolute bottom-4 right-4 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#050505]/80 border border-white/15 text-xs font-mono text-white/90 group-hover:border-[#EE763C] group-hover:text-brand-accent transition-colors">
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 3.75v4.5m0-4.5h4.5m-4.5 0L9 9M3.75 20.25v-4.5m0 4.5h4.5m-4.5 0L9 15M20.25 3.75h-4.5m4.5 0v4.5m0-4.5L15 9m5.25 11.25h-4.5m4.5 0v-4.5m0 4.5L15 15" />
+              </svg>
+              {media.expandLabel}
+            </span>
+          </button>
+          <figcaption class="p-6 space-y-2 flex-1">
+            <h3 class="text-lg font-bold text-white">{photo.title}</h3>
+            <p class="text-sm text-white/65 leading-relaxed">{photo.caption}</p>
+          </figcaption>
+        </figure>
+      ))}
+    </div>
+  </div>
+
+  {includeLightbox && <CaseLightbox closeLabel={media.closeLabel} />}
+</section>

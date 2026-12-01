@@ -1,6 +1,7 @@
 ---
 import { Image } from 'astro:assets';
 import Layout from '../layouts/Layout.astro';
+import GlobalPlantsGlobe from '../components/GlobalPlantsGlobe.astro';
 import { IMAGES } from '../data/images';
 import { SITE } from '../data/site';
 import { UI } from '../data/i18n';
@@ -11,7 +12,7 @@ const projects = UI.es.projects;
 <Layout
   title="Experiencia y Proyectos I+D"
   lang="es"
-  description="Más de 10 años de ingeniería con drones, proyectos I+D (ATOM@EDGE, CDTI, E-Fly, MAT Taludes) y operaciones internacionales en 17 países de los 5 continentes."
+  description="Más de 10 años de ingeniería con drones, proyectos I+D (ATOM@EDGE, CDTI, E-Fly, MAT Taludes) y 26.214 MW acumulados (7.600 MW en 2026) en 471 plantas de 16 países."
 >
   <section class="relative py-20 lg:py-28 bg-[#050505] bg-tech-grid overflow-hidden border-b border-white/10">
     <Image
@@ -42,7 +43,8 @@ const projects = UI.es.projects;
       <div class="grid grid-cols-2 lg:grid-cols-4 gap-5">
         <div class="glass-panel border-beam p-6 text-center">
           <p class="font-mono text-3xl sm:text-4xl font-extrabold text-gradient-animated">{SITE.metrics.mwEs}</p>
-          <p class="text-xs text-white/60 mt-1.5 uppercase tracking-wider">MW inspeccionados</p>
+          <p class="text-xs text-white/60 mt-1.5 uppercase tracking-wider">MW totales ({SITE.metrics.mwPre2026Es} previos)</p>
+          <p class="font-mono text-[11px] text-brand-accent mt-1">+{SITE.metrics.mw2026Es} MW en 2026</p>
         </div>
         <div class="glass-panel p-6 text-center">
           <p class="font-mono text-3xl sm:text-4xl font-extrabold text-gradient-animated">{SITE.metrics.plants}</p>
@@ -78,12 +80,12 @@ const projects = UI.es.projects;
     </div>
   </section>
 
-  <!-- Presencia Internacional (17 países en 5 continentes) -->
+  <!-- Presencia Internacional (16 países en 5 continentes) -->
   <section class="py-20 bg-[#050505] bg-tech-grid border-b border-white/10">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="max-w-3xl space-y-3 mb-10">
         <div class="atom-pill">Presencia Internacional</div>
-        <h2 class="text-3xl font-extrabold text-white">17 países en los 5 continentes</h2>
+        <h2 class="text-3xl font-extrabold text-white">16 países en los 5 continentes</h2>
         <p class="text-white/70 text-sm sm:text-base">
           Operamos con procedimientos estandarizados y red de partners locales en proyectos solares e industriales alrededor del mundo.
         </p>
@@ -105,14 +107,16 @@ const projects = UI.es.projects;
           </div>
         ))}
       </div>
+
+      <GlobalPlantsGlobe lang="es" />
     </div>
   </section>
 
   <!-- Proyectos I+D -->
   <section class="py-24 bg-[#050505]">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="max-w-3xl space-y-4">
-        <div class="atom-pill">Consorcios Nacionales y Europeos</div>
+      <div class="text-center max-w-3xl mx-auto space-y-4">
+        <div class="atom-pill mx-auto">Consorcios Nacionales y Europeos</div>
         <h2 class="text-3xl sm:text-4xl font-extrabold text-white">Proyectos I+D destacados</h2>
         <p class="text-white/70 leading-relaxed">
           Integramos Inteligencia Artificial, Computer Vision, Edge Computing, redes 5G/B5G y sensórica avanzada

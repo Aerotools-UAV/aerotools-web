@@ -1,0 +1,166 @@
+---
+import { Image } from 'astro:assets';
+import { SERVICES_CATALOG, type ServiceIcon } from '../data/services';
+import { SITE } from '../data/site';
+import type { Lang } from '../data/i18n';
+
+interface Props {
+  lang?: Lang;
+}
+
+const { lang = 'es' } = Astro.props;
+const isEs = lang === 'es';
+
+const sectionPill = isEs ? 'Operaciones y servicios' : 'Operations & Services';
+const sectionTitle = isEs ? 'Inspección con drones' : 'Drone Inspection';
+const sectionSubtitle = isEs
+  ? 'Siete líneas operativas especializadas con plataformas propias, sensórica radiométrica/óptica y plataforma GIS ATOM.'
+  : 'Seven specialised operational lines combining proprietary UAV platforms, radiometric/optical payloads, and our ATOM GIS platform.';
+
+const flagship = SERVICES_CATALOG[0];
+const secondary = SERVICES_CATALOG.slice(1);
+
+const iconPaths: Record<ServiceIcon, string> = {
+  solar: 'M12 3v2.25m6.364.386l-1.591 1.591M21 12h-2.25m-.386 6.364l-1.591-1.591M12 18.75V21m-4.773-4.227l-1.591 1.591M5.25 12H3m4.227-4.773L5.636 5.636M15.75 12a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0z',
+  wind: 'M12 12c0-3 2.25-6 2.25-8.25a2.25 2.25 0 10-4.5 0C9.75 6 12 9 12 12zm0 0c-2.6 1.5-6.2 1.2-8.1 2.3a2.25 2.25 0 102.25 3.9C8.05 17.1 9.4 13.5 12 12zm0 0c2.6 1.5 3.95 5.1 5.85 6.2a2.25 2.25 0 102.25-3.9C18.2 13.2 14.6 13.5 12 12zm0 0v9',
+  powerline: 'M3.75 13.5l10.5-11.25L12 10.5h8.25L9.75 21.75 12 13.5H3.75z',
+  civil: 'M2.25 21h19.5m-18-18v18m10.5-18v18m6-13.5V21M6.75 6.75h.75m-.75 3h.75m-.75 3h.75m3-6h.75m-.75 3h.75m-.75 3h.75',
+  photogrammetry: 'M21 7.5l-9-5.25L3 7.5m18 0l-9 5.25m9-5.25v9l-9 5.25M3 7.5l9 5.25M3 7.5v9l9 5.25m0-9v9',
+  agro: 'M12 21a9.004 9.004 0 008.716-6.747M12 21a9.004 9.004 0 01-8.716-6.747M12 21c2.485 0 4.5-4.03 4.5-9S14.485 3 12 3m0 18c-2.485 0-4.5-4.03-4.5-9S9.515 3 12 3m0 0a8.997 8.997 0 017.843 4.582M12 3a8.997 8.997 0 00-7.843 4.582',
+  surveillance: 'M2.036 12.322a1.012 1.012 0 010-.639C3.423 7.51 7.36 4.5 12 4.5c4.638 0 8.573 3.007 9.963 7.178.07.207.07.431 0 .639C20.577 16.49 16.64 19.5 12 19.5c-4.638 0-8.573-3.007-9.963-7.178z M15 12a3 3 0 11-6 0 3 3 0 016 0z',
+};
+---
+
+<section id={isEs ? 'servicios' : 'services'} class="relative py-20 lg:py-28 bg-[#0B0B0B] bg-tech-grid overflow-hidden border-b border-white/10">
+  <div class="pointer-events-none absolute top-1/3 left-1/2 -translate-x-1/2 w-[560px] h-[340px] rounded-full bg-[#EE763C]/10 blur-[130px]"></div>
+
+  <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="text-center max-w-3xl mx-auto space-y-3">
+      <div class="atom-pill mx-auto">
+        <span class="live-fleet-dot"></span>
+        <span>{sectionPill}</span>
+      </div>
+      <h2 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white">
+        {sectionTitle}
+      </h2>
+      <p class="text-sm sm:text-base text-white/65 leading-relaxed">
+        {sectionSubtitle}
+      </p>
+    </div>
+
+    <div class="mt-14 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-7">
+      <!-- 01 Flagship Full-Width Card (Solar PV) -->
+      <a
+        href={isEs ? flagship.hrefEs : flagship.hrefEn}
+        class="md:col-span-2 lg:col-span-3 glass-panel border-beam group overflow-hidden p-0 grid grid-cols-1 lg:grid-cols-12 items-stretch hover:border-brand-accent/60 transition-all"
+      >
+        <div class="lg:col-span-5 relative min-h-[230px] sm:min-h-[260px] overflow-hidden bg-[#050505]">
+          {flagship.image && (
+            <Image
+              src={flagship.image}
+              alt={isEs ? flagship.titleEs : flagship.titleEn}
+              width={860}
+              quality={85}
+              class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+            />
+          )}
+          <div class="absolute inset-0 bg-gradient-to-t from-[#050505]/90 via-[#050505]/25 to-transparent lg:bg-gradient-to-r lg:from-transparent lg:to-[#0B0B0B]/85"></div>
+          <span class="absolute top-4 left-4 atom-pill bg-[#050505]/85">
+            {isEs ? flagship.badgeEs : flagship.badgeEn}
+          </span>
+        </div>
+
+        <div class="lg:col-span-7 p-7 sm:p-9 flex flex-col justify-between gap-5">
+          <div class="space-y-3">
+            <div class="flex items-center gap-3">
+              <div class="w-11 h-11 rounded-xl bg-brand-accent/15 border border-brand-accent/40 font-mono text-brand-accent font-bold text-sm flex items-center justify-center group-hover:bg-brand-accent group-hover:text-white transition-all">
+                01
+              </div>
+              <h3 class="text-2xl sm:text-3xl font-extrabold text-white group-hover:text-brand-accent transition-colors">
+                {isEs ? flagship.titleEs : flagship.titleEn}
+              </h3>
+            </div>
+            <p class="text-white/75 text-sm sm:text-base leading-relaxed">
+              {isEs ? flagship.shortDescEs : flagship.shortDescEn}
+            </p>
+            <div class="flex flex-wrap gap-2.5 pt-1 font-mono text-xs text-white/80">
+              <span class="px-3 py-1 rounded-full bg-white/[0.05] border border-white/10">
+                {isEs ? `${SITE.metrics.mwEs} MW acumulados` : `${SITE.metrics.mwEn} MW cumulative`}
+              </span>
+              <span class="px-3 py-1 rounded-full bg-white/[0.05] border border-white/10 text-brand-accent">
+                {isEs ? `${SITE.metrics.mw2026Es} MW en 2026` : `${SITE.metrics.mw2026En} MW in 2026`}
+              </span>
+              <span class="px-3 py-1 rounded-full bg-white/[0.05] border border-white/10">
+                {isEs ? `${SITE.metrics.plants} plantas · ${SITE.metrics.countries} países` : `${SITE.metrics.plants} plants · ${SITE.metrics.countries} countries`}
+              </span>
+            </div>
+          </div>
+
+          <div class="inline-flex items-center gap-2 text-sm font-bold text-brand-accent group-hover:text-white transition-colors">
+            <span>{isEs ? flagship.ctaLabelEs : flagship.ctaLabelEn}</span>
+            <svg class="w-4 h-4 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
+            </svg>
+          </div>
+        </div>
+      </a>
+
+      <!-- 02..07 Balanced 3x2 Visual Cards Grid -->
+      {secondary.map((op, i) => (
+        <a
+          href={isEs ? op.hrefEs : op.hrefEn}
+          class="glass-card group overflow-hidden p-0 flex flex-col justify-between"
+        >
+          <div>
+            <!-- Visual preview header -->
+            <div class="relative h-36 overflow-hidden bg-[#050505] border-b border-white/10">
+              {op.image && (
+                <Image
+                  src={op.image}
+                  alt={isEs ? op.titleEs : op.titleEn}
+                  width={560}
+                  quality={82}
+                  class="w-full h-full object-cover opacity-70 group-hover:opacity-90 group-hover:scale-105 transition-all duration-500"
+                />
+              )}
+              <div class="absolute inset-0 bg-gradient-to-t from-[#0B0B0B] via-[#0B0B0B]/45 to-transparent"></div>
+              <div class="absolute top-3.5 left-4 right-4 flex items-center justify-between gap-2">
+                <div class="flex items-center gap-2">
+                  <span class="w-9 h-9 rounded-lg bg-[#050505]/85 border border-brand-accent/45 font-mono text-brand-accent font-bold text-xs flex items-center justify-center group-hover:bg-brand-accent group-hover:text-white transition-all">
+                    0{i + 2}
+                  </span>
+                  <span class="w-9 h-9 rounded-lg bg-[#050505]/85 border border-white/15 text-white/85 flex items-center justify-center">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" d={iconPaths[op.icon]} />
+                    </svg>
+                  </span>
+                </div>
+                <span class="px-2.5 py-1 rounded-full bg-[#050505]/80 backdrop-blur-md border border-white/15 font-mono text-[10px] uppercase tracking-wider text-brand-accent">
+                  {isEs ? op.badgeEs : op.badgeEn}
+                </span>
+              </div>
+            </div>
+
+            <div class="p-6 sm:p-7 space-y-3">
+              <h3 class="text-xl font-bold text-white group-hover:text-brand-accent transition-colors">
+                {isEs ? op.titleEs : op.titleEn}
+              </h3>
+              <p class="text-white/65 text-sm leading-relaxed">
+                {isEs ? op.shortDescEs : op.shortDescEn}
+              </p>
+            </div>
+          </div>
+
+          <div class="px-6 sm:px-7 pb-6 pt-1">
+            <span class="inline-flex items-center gap-1.5 text-sm font-semibold text-brand-accent group-hover:text-white transition-colors">
+              <span>{isEs ? op.ctaLabelEs : op.ctaLabelEn}</span>
+              <svg class="w-4 h-4 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
+              </svg>
+            </span>
+          </div>
+        </a>
+      ))}
+    </div>
+  </div>
+</section>

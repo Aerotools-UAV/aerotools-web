@@ -97,34 +97,16 @@ const year = new Date().getFullYear();
         </div>
       </div>
 
-      <!-- Quick email CTA -->
-      <div>
-        <h3 class="text-white font-bold text-base mb-4">{t.footer.emailCta}</h3>
-        <form
-          id="footer-contact-form"
-          action="/api/contacto"
-          method="post"
-          class="space-y-3"
-          data-lang={lang}
+      <!-- Direct Engineering CTA -->
+      <div class="glass-panel p-5 space-y-3 self-start">
+        <h3 class="text-white font-bold text-base">{t.footer.ctaTitle}</h3>
+        <p class="text-xs text-white/65 leading-relaxed">{t.footer.ctaDesc}</p>
+        <a
+          href={lang === 'es' ? '/contacto' : '/en/contact'}
+          class="glass-button-cta w-full text-center text-xs py-2.5 px-4"
         >
-          <input type="text" name="website" class="hidden" tabindex="-1" autocomplete="off" value="" />
-          <label for="footer-email" class="sr-only">{t.footer.emailLabel}</label>
-          <input
-            id="footer-email"
-            name="email"
-            type="email"
-            required
-            placeholder={t.footer.emailPlaceholder}
-            class="w-full px-4 py-2.5 rounded-lg bg-white/5 border border-white/15 text-sm text-white placeholder:text-white/40 focus:outline-none focus:border-brand-accent"
-          />
-          <button
-            type="submit"
-            class="w-full px-4 py-2.5 rounded-lg bg-brand-accent hover:bg-brand-accent-hover text-white text-sm font-semibold transition-colors cursor-pointer"
-          >
-            {t.footer.send}
-          </button>
-          <p id="footer-contact-status" class="hidden text-xs"></p>
-        </form>
+          {t.footer.ctaButton}
+        </a>
       </div>
     </div>
 
@@ -207,54 +189,3 @@ const year = new Date().getFullYear();
     </div>
   </div>
 </footer>
-
-<script>
-  function initFooterForm() {
-    const form = document.getElementById('footer-contact-form') as HTMLFormElement | null;
-    const status = document.getElementById('footer-contact-status');
-    if (!form || !status) return;
-    const isEn = form.dataset.lang === 'en';
-
-    form.addEventListener('submit', async (e) => {
-      e.preventDefault();
-      const fd = new FormData(form);
-      const email = String(fd.get('email') || '').trim();
-      const website = String(fd.get('website') || '');
-      status.classList.remove('hidden');
-      status.className = 'text-xs text-white/70';
-      status.textContent = isEn ? 'Sending...' : 'Enviando...';
-
-      try {
-        const res = await fetch('/api/contacto', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-          body: JSON.stringify({
-            nombre: isEn ? 'Quick Footer Request' : 'Contacto rápido desde web',
-            email,
-            mensaje: isEn
-              ? `User requested contact via footer quick form (${email}).`
-              : `Solicitud de contacto rápido desde el pie de página (${email}).`,
-            website,
-          }),
-        });
-        const data = await res.json().catch(() => ({ ok: false }));
-        if (res.ok && data.ok) {
-          status.className = 'text-xs text-emerald-300';
-          status.textContent = isEn ? 'Sent! We will contact you soon.' : '¡Enviado! Te contactaremos pronto.';
-          form.reset();
-        } else {
-          status.className = 'text-xs text-red-300';
-          status.textContent = data.error || (isEn ? 'Could not send.' : 'No se pudo enviar.');
-        }
-      } catch {
-        status.className = 'text-xs text-amber-300';
-        status.textContent = isEn
-          ? 'API /api/contacto requires Cloudflare Pages.'
-          : 'La API /api/contacto requiere Cloudflare Pages.';
-      }
-    });
-  }
-
-  initFooterForm();
-  document.addEventListener('astro:after-swap', initFooterForm);
-</script>

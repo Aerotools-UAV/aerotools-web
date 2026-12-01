@@ -1,0 +1,350 @@
+---
+import { Image } from 'astro:assets';
+import Layout from '../layouts/Layout.astro';
+import CaseLightbox from './CaseLightbox.astro';
+import { IMAGES } from '../data/images';
+import { SITE } from '../data/site';
+import type { Lang } from '../data/i18n';
+
+interface Props {
+  lang?: Lang;
+}
+
+const { lang = 'es' } = Astro.props;
+const isEs = lang === 'es';
+
+const copy = isEs
+  ? {
+      pageTitle: 'Viaducto Mayorazgo (A-7 Málaga) — Inspección de Neoprenos con Dron',
+      pageDescription:
+        'Caso técnico real de inspección aérea con dron bajo tablero del Viaducto Mayorazgo en la A-7 PK 244+250 (Málaga): verificación de apoyos elastoméricos de neopreno y estructura sin cortes de tráfico.',
+      breadcrumbRoot: 'Inicio',
+      breadcrumbRootHref: '/',
+      breadcrumbSection: 'Experiencia',
+      breadcrumbSectionHref: '/experiencia',
+      breadcrumbCurrent: 'Viaducto Mayorazgo (A-7)',
+      pill: 'Caso Técnico Real · Inspección de Infraestructuras Viarias',
+      h1Prefix: 'Inspección de Neoprenos en ',
+      h1Highlight: 'Viaducto Mayorazgo',
+      intro:
+        'Inspección visual de alta resolución bajo el tablero del Viaducto Mayorazgo en la autovía A-7 (PK 244+250, Málaga) mediante UAS para documentar el estado de los apoyos elastoméricos de neopreno, dinteles y vigas sin interrumpir la circulación.',
+      kpis: [
+        { label: 'Infraestructura', value: 'Viaducto Mayorazgo (A-7)' },
+        { label: 'Ubicación exacta', value: 'PK 244+250 · Málaga' },
+        { label: 'Elemento crítico', value: 'Apoyos de neopreno y vigas' },
+        { label: 'Ventaja operativa', value: 'Cero cortes de tráfico' },
+      ],
+      viewerEyebrow: 'Visor de Inspección · Pasada aérea bajo tablero (apoyos de neopreno)',
+      viewerMeta: 'A-7 PK 244+250 · 00:18 · HD',
+      viewerCaption:
+        'Secuencia real de inspección bajo el tablero del viaducto mostrando la aproximación controlada del dron para revisar el apoyo elastomérico de neopreno, las caras de asiento y los posibles restos o fisuración en hormigón.',
+      galleryPill: 'Documentación entregada',
+      galleryTitle: 'Detalle de apoyos elastoméricos e intradós del tablero',
+      gallerySubtitle:
+        'Haz clic en cualquiera de las fotografías técnicas para ampliarla en pantalla completa.',
+      photos: [
+        {
+          image: IMAGES.viaductoNeopreno,
+          badge: 'Inspección de detalle',
+          title: 'Estado del apoyo de neopreno bajo viga y sobre dintel',
+          caption:
+            'Captura de alta resolución centrada en el aparato de apoyo elastomérico de neopreno en Viaducto Mayorazgo (A-7 PK 244+250), permitiendo verificar aplastamientos, desplazamientos o degradación sin medios auxiliares.',
+          alt: 'Detalle de apoyo elastomérico de neopreno bajo tablero del Viaducto Mayorazgo A-7 Málaga',
+        },
+        {
+          image: IMAGES.viaductoTablero,
+          badge: 'Entorno estructural',
+          title: 'Alzado inferior de vigas y zona de asiento en estribo / pila',
+          caption:
+            'Encuadre de inspección del contacto entre viga pretensada, apoyo de neopreno y dintel de hormigón para evaluación de fisuras, humedad o desprendimientos.',
+          alt: 'Inspección aérea de viga y zona de apoyo en el Viaducto Mayorazgo A-7 Málaga',
+        },
+      ],
+      expandLabel: 'Ampliar fotografía',
+      closeLabel: 'Cerrar',
+      methodTitle: 'Ventajas operativas frente a medios convencionales',
+      methodPoints: [
+        'Acceso directo a la cara inferior del tablero y los aparatos de apoyo sin desplegar camión cesta ni pasarelas sobre la calzada.',
+        'Operación ejecutada sin cortes de carril ni afección al tráfico en un tramo de alta densidad de la autovía A-7.',
+        'Documentación visual HD y 4K trazable por pila, estribo y vano para seguimiento histórico de patologías en conservación de carreteras.',
+      ],
+      appsTitle: 'Inspección UAV en obra civil y carreteras',
+      appsIntro:
+        'Aplicamos esta misma metodología de vuelo confinado bajo tablero y junto a pilas en toda clase de infraestructuras críticas:',
+      appsList: [
+        'Revisión periódica e inventario de apoyos de neopreno, juntas y estribos en viaductos y puentes.',
+        'Detección de fisuras, humedades, armaduras vistas y carbonatación en pilas y tableros.',
+        'Acompañamiento técnico a ingenierías, constructoras y concesionarias de autovías.',
+        'Modelado 3D y levantamiento geométrico de carreteras, desmontes y enlaces viarios.',
+      ],
+      ctaTitle: '¿Necesitas inspeccionar un viaducto, puente o estructura viaria?',
+      ctaDesc:
+        'Cuéntanos la tipología de la estructura y el alcance técnico requerido para preparar la operación sin afección al servicio.',
+      ctaBtn: 'Solicitar inspección de infraestructura',
+      ctaHref: '/contacto?servicio=Infraestructuras+Civiles',
+      backBtn: 'Volver a Experiencia e I+D',
+      backHref: '/experiencia',
+    }
+  : {
+      pageTitle: 'Mayorazgo Viaduct (A-7 Málaga) — Drone Elastomeric Bearing Inspection',
+      pageDescription:
+        'Real-world under-deck UAV inspection of the Mayorazgo Viaduct on the A-7 motorway (PK 244+250, Málaga, Spain): high-resolution verification of neoprene bearings and girders with zero traffic closures.',
+      breadcrumbRoot: 'Home',
+      breadcrumbRootHref: '/en/',
+      breadcrumbSection: 'Experience',
+      breadcrumbSectionHref: '/en/experience',
+      breadcrumbCurrent: 'Mayorazgo Viaduct (A-7)',
+      pill: 'Applied Case Study · Civil Infrastructure Inspection',
+      h1Prefix: 'Bearing Inspection at ',
+      h1Highlight: 'Mayorazgo Viaduct',
+      intro:
+        'High-resolution under-deck drone inspection at the Mayorazgo Viaduct on the A-7 motorway (PK 244+250, Málaga, Spain) to assess elastomeric neoprene bearings, pier caps, and concrete girders without interrupting road traffic.',
+      kpis: [
+        { label: 'Structure', value: 'Mayorazgo Viaduct (A-7)' },
+        { label: 'Location', value: 'PK 244+250 · Málaga' },
+        { label: 'Critical element', value: 'Neoprene bearings & girders' },
+        { label: 'Operational edge', value: 'Zero road closures' },
+      ],
+      viewerEyebrow: 'Inspection Viewer · Under-deck UAV pass (elastomeric bearings)',
+      viewerMeta: 'A-7 PK 244+250 · 00:18 · HD',
+      viewerCaption:
+        'Actual under-deck flight sequence showing controlled drone positioning beneath the viaduct spans to inspect the elastomeric neoprene bearing, seating surfaces, and surrounding concrete.',
+      galleryPill: 'Inspection Deliverables',
+      galleryTitle: 'Elastomeric bearing and girder soffit details',
+      gallerySubtitle: 'Select either technical photograph to inspect it at full screen.',
+      photos: [
+        {
+          image: IMAGES.viaductoNeopreno,
+          badge: 'Close-range detail',
+          title: 'Condition of elastomeric neoprene bearing under beam',
+          caption:
+            'High-resolution inspection frame centred on the neoprene bearing pad at Mayorazgo Viaduct (A-7 PK 244+250), checking compression, alignment, and surface condition without access platforms.',
+          alt: 'Close-up of elastomeric neoprene bearing beneath Mayorazgo Viaduct A-7 Málaga',
+        },
+        {
+          image: IMAGES.viaductoTablero,
+          badge: 'Structural context',
+          title: 'Underside view of prestressed beam and pier cap seating',
+          caption:
+            'Structural inspection angle across the girder soffit, bearing pad, and pier cap seat to identify cracking, moisture staining, or debris accumulation.',
+          alt: 'Aerial inspection of bridge girder and bearing seat at Mayorazgo Viaduct A-7',
+        },
+      ],
+      expandLabel: 'Enlarge photo',
+      closeLabel: 'Close',
+      methodTitle: 'Operational advantages over conventional access',
+      methodPoints: [
+        'Direct access to bridge soffits and elastomeric bearings without deploying under-bridge inspection trucks or scaffolding.',
+        'Executed with zero lane closures or traffic disruption on a busy corridor of the A-7 motorway.',
+        'Indexed HD and 4K visual records per pier, abutment, and span to track structural condition over successive maintenance cycles.',
+      ],
+      appsTitle: 'UAV inspection for civil & highway engineering',
+      appsIntro:
+        'We apply this confined-space under-deck inspection methodology across complex civil assets:',
+      appsList: [
+        'Scheduled verification of elastomeric bearings, expansion joints, and abutments on viaducts and bridges.',
+        'Detection of concrete spalling, cracking, seepage, and exposed reinforcement on piers and decks.',
+        'Technical inspection support for civil engineering consultancies, contractors, and highway concessionaires.',
+        '3D modelling and geometric surveys of road corridors, cuttings, and motorway interchanges.',
+      ],
+      ctaTitle: 'Planning an inspection on a viaduct, bridge, or highway structure?',
+      ctaDesc:
+        'Share the structure type and inspection scope so our engineering team can prepare an operation with minimal service disruption.',
+      ctaBtn: 'Request infrastructure inspection',
+      ctaHref: '/en/contact?service=Civil+Infrastructure',
+      backBtn: 'Back to Experience & R&D',
+      backHref: '/en/experience',
+    };
+
+const caseSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'CreativeWork',
+  name: copy.pageTitle,
+  description: copy.pageDescription,
+  creator: {
+    '@type': 'Organization',
+    name: SITE.name,
+    url: SITE.url,
+  },
+  locationCreated: {
+    '@type': 'Place',
+    name: 'Viaducto Mayorazgo, A-7 PK 244+250, Málaga, Spain',
+  },
+};
+---
+
+<Layout title={copy.pageTitle} lang={lang} description={copy.pageDescription} schema={caseSchema}>
+  <!-- Hero -->
+  <section class="relative py-16 lg:py-24 bg-[#050505] bg-tech-grid overflow-hidden border-b border-white/10">
+    <div class="pointer-events-none absolute -top-24 right-0 w-[460px] h-[460px] rounded-full bg-[#EE763C]/12 blur-[130px]"></div>
+
+    <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+      <div class="space-y-4 max-w-4xl">
+        <nav aria-label="Breadcrumb" class="font-mono text-xs uppercase tracking-[0.18em] text-white/55 flex flex-wrap items-center gap-2">
+          <a href={copy.breadcrumbRootHref} class="hover:text-brand-accent transition-colors">{copy.breadcrumbRoot}</a>
+          <span>/</span>
+          <a href={copy.breadcrumbSectionHref} class="hover:text-brand-accent transition-colors">{copy.breadcrumbSection}</a>
+          <span>/</span>
+          <span class="text-brand-accent">{copy.breadcrumbCurrent}</span>
+        </nav>
+
+        <div class="atom-pill">
+          <span class="live-fleet-dot"></span>
+          <span>{copy.pill}</span>
+        </div>
+
+        <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-white leading-tight">
+          {copy.h1Prefix}<span class="text-gradient-animated">{copy.h1Highlight}</span>
+        </h1>
+
+        <p class="text-base sm:text-lg text-white/75 leading-relaxed max-w-3xl">
+          {copy.intro}
+        </p>
+      </div>
+
+      <!-- Technical KPI Strip -->
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
+        {copy.kpis.map((kpi, idx) => (
+          <div class:list={['glass-panel p-5', idx === 0 ? 'border-beam' : '']}>
+            <p class="font-mono text-[11px] uppercase tracking-wider text-brand-accent">{kpi.label}</p>
+            <p class="text-sm sm:text-base font-bold text-white mt-1.5">{kpi.value}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Inspection Video Console -->
+  <section class="py-16 lg:py-24 bg-[#0B0B0B] border-b border-white/10">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-5">
+      <div class="glass-panel border-beam p-2.5 sm:p-4 bg-[#050505]">
+        <div class="flex flex-wrap items-center justify-between gap-3 px-2.5 pb-3 text-xs font-mono text-white/70 border-b border-white/10 mb-3">
+          <div class="flex items-center gap-2.5">
+            <span class="live-fleet-dot"></span>
+            <span class="uppercase tracking-wider text-white font-semibold">{copy.viewerEyebrow}</span>
+          </div>
+          <span class="px-2.5 py-1 rounded-md bg-white/[0.05] border border-white/10 text-brand-accent">
+            {copy.viewerMeta}
+          </span>
+        </div>
+
+        <div class="relative rounded-xl overflow-hidden bg-black aspect-video border border-white/10">
+          <video
+            data-case-video
+            class="w-full h-full object-contain bg-black"
+            poster={IMAGES.viaductoNeopreno.src}
+            controls
+            autoplay
+            muted
+            loop
+            playsinline
+            preload="auto"
+          >
+            <source src="/videos/viaducto-mayorazgo-neoprenos.webm" type="video/webm" />
+            <source src="/videos/viaducto-mayorazgo-neoprenos.mp4" type="video/mp4" />
+          </video>
+        </div>
+      </div>
+
+      <p class="text-xs sm:text-sm text-white/60 text-center max-w-3xl mx-auto leading-relaxed">
+        {copy.viewerCaption}
+      </p>
+    </div>
+  </section>
+
+  <!-- Gallery + Lightbox -->
+  <section class="py-16 lg:py-24 bg-[#050505] bg-tech-grid border-b border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+      <div class="max-w-3xl space-y-3">
+        <div class="atom-pill">{copy.galleryPill}</div>
+        <h2 class="text-3xl sm:text-4xl font-extrabold text-white">{copy.galleryTitle}</h2>
+        <p class="text-sm sm:text-base text-white/65">{copy.gallerySubtitle}</p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-7">
+        {copy.photos.map((photo) => (
+          <figure class="glass-card overflow-hidden p-0 flex flex-col">
+            <button
+              type="button"
+              class="js-lightbox-trigger group relative w-full text-left overflow-hidden bg-[#050505] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#EE763C] cursor-pointer"
+              data-full-src={photo.image.src}
+              data-full-alt={photo.alt}
+              data-full-caption={photo.caption}
+              aria-label={`${copy.expandLabel}: ${photo.title}`}
+            >
+              <Image
+                src={photo.image}
+                alt={photo.alt}
+                width={1200}
+                quality={90}
+                class="w-full h-72 sm:h-80 object-cover group-hover:scale-105 transition-transform duration-500"
+              />
+              <div class="absolute inset-0 bg-gradient-to-t from-[#050505]/70 via-transparent to-transparent opacity-80 group-hover:opacity-60 transition-opacity"></div>
+              <span class="absolute top-4 left-4 atom-pill bg-[#050505]/80">{photo.badge}</span>
+              <span class="absolute bottom-4 right-4 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#050505]/80 border border-white/15 text-xs font-mono text-white/90 group-hover:border-[#EE763C] group-hover:text-brand-accent transition-colors">
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 3.75v4.5m0-4.5h4.5m-4.5 0L9 9M3.75 20.25v-4.5m0 4.5h4.5m-4.5 0L9 15M20.25 3.75h-4.5m4.5 0v4.5m0-4.5L15 9m5.25 11.25h-4.5m4.5 0v-4.5m0 4.5L15 15" />
+                </svg>
+                {copy.expandLabel}
+              </span>
+            </button>
+            <figcaption class="p-6 space-y-2 flex-1">
+              <h3 class="text-lg font-bold text-white">{photo.title}</h3>
+              <p class="text-sm text-white/65 leading-relaxed">{photo.caption}</p>
+            </figcaption>
+          </figure>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Methodology & Applications + CTA -->
+  <section class="py-16 lg:py-24 bg-[#0B0B0B]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-7">
+        <div class="glass-panel p-7 sm:p-9 space-y-4">
+          <h2 class="text-2xl font-extrabold text-white">{copy.methodTitle}</h2>
+          <ul class="space-y-3 text-sm sm:text-base text-white/75 leading-relaxed">
+            {copy.methodPoints.map((pt) => (
+              <li class="flex items-start gap-3">
+                <span class="w-2 h-2 rounded-full bg-brand-accent mt-2 shrink-0"></span>
+                <span>{pt}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <div class="glass-panel p-7 sm:p-9 space-y-4">
+          <h2 class="text-2xl font-extrabold text-white">{copy.appsTitle}</h2>
+          <p class="text-sm text-white/65 leading-relaxed">{copy.appsIntro}</p>
+          <ul class="space-y-3 text-sm sm:text-base text-white/75 leading-relaxed">
+            {copy.appsList.map((app) => (
+              <li class="flex items-start gap-3">
+                <span class="w-2 h-2 rounded-full bg-brand-accent mt-2 shrink-0"></span>
+                <span>{app}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+
+      <div class="glass-panel border-beam p-8 sm:p-10 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6">
+        <div class="space-y-2 max-w-2xl">
+          <h2 class="text-2xl font-extrabold text-white">{copy.ctaTitle}</h2>
+          <p class="text-sm sm:text-base text-white/70">{copy.ctaDesc}</p>
+        </div>
+        <div class="flex flex-wrap items-center gap-3 shrink-0">
+          <a href={copy.ctaHref} class="glass-button-cta">{copy.ctaBtn}</a>
+          <a
+            href={copy.backHref}
+            class="inline-flex items-center px-5 py-3.5 rounded-xl bg-white/[0.06] hover:bg-white/[0.12] border border-white/15 text-white text-sm font-semibold transition-all"
+          >
+            {copy.backBtn}
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <CaseLightbox closeLabel={copy.closeLabel} />
+</Layout>

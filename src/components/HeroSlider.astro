@@ -1,6 +1,7 @@
 ---
 import { Image } from 'astro:assets';
 import { UI, type Lang } from '../data/i18n';
+import { SITE } from '../data/site';
 
 interface Props {
   lang?: Lang;
@@ -8,6 +9,20 @@ interface Props {
 
 const { lang = 'es' } = Astro.props;
 const hero = UI[lang].hero;
+const isEs = lang === 'es';
+const globalStats = isEs
+  ? [
+      { value: `${SITE.metrics.mwEs} MW`, label: 'Acumulados totales' },
+      { value: `${SITE.metrics.mw2026Es} MW`, label: 'En 2026 (vs 18.614 previos)' },
+      { value: SITE.metrics.plants, label: 'Plantas totales' },
+      { value: SITE.metrics.countries, label: 'Países (5 continentes)' },
+    ]
+  : [
+      { value: `${SITE.metrics.mwEn} MW`, label: 'Cumulative total' },
+      { value: `${SITE.metrics.mw2026En} MW`, label: 'In 2026 (18,614 prior)' },
+      { value: SITE.metrics.plants, label: 'Total plants' },
+      { value: SITE.metrics.countries, label: 'Countries (5 continents)' },
+    ];
 ---
 
 <section class="relative bg-[#050505] text-white overflow-hidden">
@@ -43,6 +58,23 @@ const hero = UI[lang].hero;
             <p class="text-base sm:text-lg text-white/75 leading-relaxed max-w-2xl">
               {slide.description}
             </p>
+            {'showMetrics' in slide && slide.showMetrics && (
+              <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-1 max-w-3xl">
+                {globalStats.map((stat, statIdx) => (
+                  <div
+                    class:list={[
+                      'glass-panel px-4 py-3 bg-[#0B0B0B]/80',
+                      statIdx === 0 ? 'border-beam' : '',
+                    ]}
+                  >
+                    <p class="font-mono text-xl sm:text-2xl font-extrabold text-gradient-animated">
+                      {stat.value}
+                    </p>
+                    <p class="text-[11px] text-white/70 mt-0.5 leading-tight">{stat.label}</p>
+                  </div>
+                ))}
+              </div>
+            )}
             <div class="pt-2 flex flex-wrap gap-4">
               <a href={slide.ctaHref} class="glass-button-cta">
                 {slide.ctaLabel}

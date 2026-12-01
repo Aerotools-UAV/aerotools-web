@@ -1,0 +1,280 @@
+---
+import { Image } from 'astro:assets';
+import Layout from '../layouts/Layout.astro';
+import CaseMediaEmbed from './CaseMediaEmbed.astro';
+import CaseLightbox from './CaseLightbox.astro';
+import { SITE } from '../data/site';
+import { SERVICES_CATALOG, type ServiceDetailContent } from '../data/services';
+import type { Lang } from '../data/i18n';
+
+interface Props {
+  service: ServiceDetailContent;
+  lang?: Lang;
+}
+
+const { service, lang = 'es' } = Astro.props;
+const isEs = lang === 'es';
+
+const title = isEs ? service.titleEs : service.titleEn;
+const description = isEs ? service.metaDescEs : service.metaDescEn;
+const pill = isEs ? service.pillEs : service.pillEn;
+const heroDesc = isEs ? service.heroDescEs : service.heroDescEn;
+const kpis = isEs ? service.kpisEs : service.kpisEn;
+const scopeTitle = isEs ? service.scopeTitleEs : service.scopeTitleEn;
+const scope = isEs ? service.scopeEs : service.scopeEn;
+const deliverablesTitle = isEs ? service.deliverablesTitleEs : service.deliverablesTitleEn;
+const deliverables = isEs ? service.deliverablesEs : service.deliverablesEn;
+const contactParam = encodeURIComponent(isEs ? service.contactServiceEs : service.contactServiceEn);
+const contactHref = isEs
+  ? `/contacto?servicio=${contactParam}`
+  : `/en/contact?service=${contactParam}`;
+
+const serviceSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Service',
+  name: title,
+  description,
+  provider: {
+    '@type': 'Organization',
+    name: SITE.name,
+    url: SITE.url,
+  },
+  areaServed: SITE.regions.flatMap((r) => (isEs ? r.countriesEs : r.countriesEn)),
+};
+---
+
+<Layout title={title} lang={lang} description={description} schema={serviceSchema}>
+  <!-- Hero -->
+  <section class="relative py-18 lg:py-24 bg-[#050505] bg-tech-grid overflow-hidden border-b border-white/10">
+    <Image
+      src={service.heroImage}
+      alt={title}
+      width={1920}
+      quality={82}
+      loading="eager"
+      class="absolute inset-0 w-full h-full object-cover opacity-20"
+    />
+    <div class="absolute inset-0 bg-gradient-to-r from-[#050505] via-[#0B0B0B]/88 to-[#0B0B0B]/60"></div>
+
+    <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+      <div class="max-w-4xl space-y-4">
+        <nav aria-label="Breadcrumb" class="font-mono text-xs uppercase tracking-[0.18em] text-white/55 flex flex-wrap items-center gap-2">
+          <a href={isEs ? '/' : '/en/'} class="hover:text-brand-accent transition-colors">
+            {isEs ? 'Inicio' : 'Home'}
+          </a>
+          <span>/</span>
+          <a href={isEs ? '/#servicios' : '/en/#services'} class="hover:text-brand-accent transition-colors">
+            {isEs ? 'Servicios' : 'Services'}
+          </a>
+          <span>/</span>
+          <span class="text-brand-accent">{title}</span>
+        </nav>
+
+        <div class="atom-pill">
+          <span class="live-fleet-dot"></span>
+          <span>{pill}</span>
+        </div>
+
+        <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-white leading-tight">
+          {title}
+        </h1>
+
+        <p class="text-base sm:text-lg text-white/75 leading-relaxed max-w-3xl">
+          {heroDesc}
+        </p>
+
+        <div class="pt-2 flex flex-wrap gap-3">
+          <a href={contactHref} class="glass-button-cta">
+            {isEs ? 'Solicitar propuesta técnica' : 'Request technical proposal'}
+          </a>
+          <a
+            href={isEs ? '/experiencia' : '/en/experience'}
+            class="inline-flex items-center px-5 py-3.5 rounded-xl bg-white/[0.06] hover:bg-white/[0.12] border border-white/15 text-white text-sm font-semibold transition-all"
+          >
+            {isEs ? 'Ver experiencia internacional' : 'View global track record'}
+          </a>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
+        {kpis.map((kpi, idx) => (
+          <div class:list={['glass-panel p-5', idx === 0 ? 'border-beam' : '']}>
+            <p class="font-mono text-[11px] uppercase tracking-wider text-brand-accent">{kpi.label}</p>
+            <p class="text-sm sm:text-base font-bold text-white mt-1.5">{kpi.value}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Scope & Deliverables -->
+  <section class="py-16 lg:py-24 bg-[#0B0B0B] border-b border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-2 gap-7">
+      <div class="glass-panel p-7 sm:p-9 space-y-4">
+        <h2 class="text-2xl font-extrabold text-white">{scopeTitle}</h2>
+        <ul class="space-y-3 text-sm sm:text-base text-white/75 leading-relaxed">
+          {scope.map((item) => (
+            <li class="flex items-start gap-3">
+              <span class="w-2 h-2 rounded-full bg-brand-accent mt-2 shrink-0"></span>
+              <span>{item}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <div class="glass-panel p-7 sm:p-9 space-y-4">
+        <h2 class="text-2xl font-extrabold text-white">{deliverablesTitle}</h2>
+        <ul class="space-y-3 text-sm sm:text-base text-white/75 leading-relaxed">
+          {deliverables.map((item) => (
+            <li class="flex items-start gap-3">
+              <span class="w-2 h-2 rounded-full bg-brand-accent mt-2 shrink-0"></span>
+              <span>{item}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ATOM Platform 3D Visualisation Gallery -->
+  {service.atomGallery && service.atomGallery.length > 0 && (
+    <section class="py-16 lg:py-24 bg-[#050505] bg-tech-grid border-b border-white/10">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+          <div class="max-w-3xl space-y-3">
+            <div class="atom-pill">
+              <span class="live-fleet-dot"></span>
+              <span>{isEs ? 'Entregable Digital · Plataforma ATOM' : 'Digital Deliverable · ATOM Platform'}</span>
+            </div>
+            <h2 class="text-3xl sm:text-4xl font-extrabold text-white">
+              {isEs ? service.atomSectionTitleEs : service.atomSectionTitleEn}
+            </h2>
+            <p class="text-sm sm:text-base text-white/70 leading-relaxed">
+              {isEs ? service.atomSectionDescEs : service.atomSectionDescEn}
+            </p>
+          </div>
+          <a
+            href={isEs ? '/atom' : '/en/atom'}
+            class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-white/[0.06] hover:bg-brand-accent/20 border border-white/15 hover:border-brand-accent/50 text-white text-sm font-semibold transition-all shrink-0"
+          >
+            <span>{isEs ? 'Conocer plataforma ATOM' : 'Explore ATOM platform'}</span>
+            <svg class="w-4 h-4 text-brand-accent" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
+            </svg>
+          </a>
+        </div>
+
+        <div
+          class:list={[
+            'grid grid-cols-1 gap-7',
+            service.atomGallery.length === 5
+              ? 'lg:grid-cols-6'
+              : service.atomGallery.length === 3
+                ? 'lg:grid-cols-3'
+                : 'lg:grid-cols-2',
+          ]}
+        >
+          {service.atomGallery.map((shot, idx) => {
+            const shotTitle = isEs ? shot.titleEs : shot.titleEn;
+            const shotBadge = isEs ? shot.badgeEs : shot.badgeEn;
+            const shotCaption = isEs ? shot.captionEs : shot.captionEn;
+            const shotAlt = isEs ? shot.altEs : shot.altEn;
+            const expandLabel = isEs ? 'Ampliar captura' : 'Enlarge screen';
+            const spanClass =
+              service.atomGallery && service.atomGallery.length === 5
+                ? idx < 2
+                  ? 'lg:col-span-3'
+                  : 'lg:col-span-2'
+                : '';
+            return (
+              <figure class:list={['glass-card overflow-hidden p-0 flex flex-col', spanClass]}>
+                <button
+                  type="button"
+                  class="js-lightbox-trigger group relative w-full text-left overflow-hidden bg-[#050505] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#EE763C] cursor-pointer"
+                  data-full-src={shot.image.src}
+                  data-full-alt={shotAlt}
+                  data-full-caption={shotCaption}
+                  aria-label={`${expandLabel}: ${shotTitle}`}
+                >
+                  <Image
+                    src={shot.image}
+                    alt={shotAlt}
+                    width={1024}
+                    quality={90}
+                    class="w-full h-64 sm:h-72 object-cover group-hover:scale-105 transition-transform duration-500"
+                  />
+                  <div class="absolute inset-0 bg-gradient-to-t from-[#050505]/70 via-transparent to-transparent opacity-75 group-hover:opacity-50 transition-opacity"></div>
+                  <span class="absolute top-3.5 left-3.5 atom-pill bg-[#050505]/85">{shotBadge}</span>
+                  <span class="absolute bottom-3.5 right-3.5 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#050505]/85 border border-white/15 text-xs font-mono text-white/90 group-hover:border-[#EE763C] group-hover:text-brand-accent transition-colors">
+                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 3.75v4.5m0-4.5h4.5m-4.5 0L9 9M3.75 20.25v-4.5m0 4.5h4.5m-4.5 0L9 15M20.25 3.75h-4.5m4.5 0v4.5m0-4.5L15 9m5.25 11.25h-4.5m4.5 0v-4.5m0 4.5L15 15" />
+                    </svg>
+                    {expandLabel}
+                  </span>
+                </button>
+                <figcaption class="p-6 space-y-2 flex-1">
+                  <h3 class="text-lg font-bold text-white">{shotTitle}</h3>
+                  <p class="text-sm text-white/65 leading-relaxed">{shotCaption}</p>
+                </figcaption>
+              </figure>
+            );
+          })}
+        </div>
+      </div>
+    </section>
+  )}
+
+  <!-- Embedded Real Case Study when applicable (Jadraque for Photogrammetry / Mayorazgo for Civil) -->
+  {service.embeddedCase && <CaseMediaEmbed caseId={service.embeddedCase} lang={lang} includeLightbox={false} />}
+
+  <!-- Explore other services + CTA -->
+  <section class="py-16 lg:py-20 bg-[#050505]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+      <div class="glass-panel border-beam p-8 sm:p-10 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6">
+        <div class="space-y-2 max-w-2xl">
+          <h2 class="text-2xl font-extrabold text-white">
+            {isEs ? '¿Preparamos una campaña para tu instalación o proyecto?' : 'Planning a campaign for your facility or asset?'}
+          </h2>
+          <p class="text-sm sm:text-base text-white/70">
+            {isEs
+              ? `Operamos en ${SITE.metrics.countries} países con procedimientos certificados y equipo propio.`
+              : `We operate across ${SITE.metrics.countries} countries with certified procedures and our own engineering team.`}
+          </p>
+        </div>
+        <a href={contactHref} class="glass-button-cta shrink-0">
+          {isEs ? 'Contactar con ingeniería' : 'Contact engineering'}
+        </a>
+      </div>
+
+      <div class="space-y-4">
+        <p class="font-mono text-xs uppercase tracking-widest text-white/55">
+          {isEs ? 'Otros servicios de inspección con drones' : 'Other drone inspection services'}
+        </p>
+        <div class="flex flex-wrap gap-2.5">
+          {SERVICES_CATALOG.map((item) => {
+            const href = isEs ? item.hrefEs : item.hrefEn;
+            const currentSlug = isEs ? service.slugEs : service.slugEn;
+            const isCurrent = (isEs ? item.slugEs : item.slugEn) === currentSlug;
+            return (
+              <a
+                href={href}
+                class:list={[
+                  'px-4 py-2 rounded-full text-xs font-semibold border transition-all',
+                  isCurrent
+                    ? 'bg-brand-accent/20 border-brand-accent text-brand-accent'
+                    : 'bg-white/[0.04] border-white/10 text-white/75 hover:border-brand-accent/50 hover:text-white',
+                ]}
+              >
+                {isEs ? item.titleEs : item.titleEn}
+              </a>
+            );
+          })}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  {(service.embeddedCase || (service.atomGallery && service.atomGallery.length > 0)) && (
+    <CaseLightbox closeLabel={isEs ? 'Cerrar' : 'Close'} />
+  )}
+</Layout>

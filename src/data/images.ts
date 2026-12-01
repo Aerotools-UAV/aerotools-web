@@ -30,6 +30,23 @@ import atomFieldMapa from '../assets/images/atom-field-mapa.jpg';
 import atomFieldActuar from '../assets/images/atom-field-actuar.jpg';
 import atomFieldEstadisticas from '../assets/images/atom-field-estadisticas.jpg';
 import atomFieldTermica from '../assets/images/atom-field-termica.jpg';
+import jadraqueAt8Castillo from '../assets/images/jadraque-at8-castillo.jpg';
+import jadraqueAt8Gimbal from '../assets/images/jadraque-at8-gimbal.jpg';
+import jadraqueModelo3d from '../assets/images/jadraque-modelo-3d.jpg';
+import viaductoNeopreno from '../assets/images/viaducto-mayorazgo-neopreno.jpg';
+import viaductoTablero from '../assets/images/viaducto-mayorazgo-tablero.jpg';
+import dronAritech from '../assets/images/dron-aritech.jpg';
+import tecnicoPlanta from '../assets/images/tecnico-aerotools-planta.jpg';
+import atomEolicaParque from '../assets/images/atom-eolica-parque.jpg';
+import atomEolicaAerogenerador from '../assets/images/atom-eolica-aerogenerador.jpg';
+import atomLatTrazado from '../assets/images/atom-lat-trazado.jpg';
+import atomLatApoyo from '../assets/images/atom-lat-apoyo.jpg';
+import atomLatTermica from '../assets/images/atom-lat-termica.jpg';
+import atomLatSubestacion from '../assets/images/atom-lat-subestacion.jpg';
+import atomLatSubestacion3d from '../assets/images/atom-lat-subestacion-3d.jpg';
+import atomViaductoGeneral from '../assets/images/atom-viaducto-general.jpg';
+import atomViaductoBajoTablero from '../assets/images/atom-viaducto-bajo-tablero.jpg';
+import atomViaductoGemelo from '../assets/images/atom-viaducto-gemelo.jpg';
 
 export const IMAGES = {
   aerotoolsLogo,
@@ -64,4 +81,21 @@ export const IMAGES = {
   atomFieldActuar,
   atomFieldEstadisticas,
   atomFieldTermica,
+  jadraqueAt8Castillo,
+  jadraqueAt8Gimbal,
+  jadraqueModelo3d,
+  viaductoNeopreno,
+  viaductoTablero,
+  dronAritech,
+  tecnicoPlanta,
+  atomEolicaParque,
+  atomEolicaAerogenerador,
+  atomLatTrazado,
+  atomLatApoyo,
+  atomLatTermica,
+  atomLatSubestacion,
+  atomLatSubestacion3d,
+  atomViaductoGeneral,
+  atomViaductoBajoTablero,
+  atomViaductoGemelo,
 };

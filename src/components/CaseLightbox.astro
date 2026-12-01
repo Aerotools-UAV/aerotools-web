@@ -1,0 +1,76 @@
+---
+interface Props {
+  closeLabel: string;
+}
+
+const { closeLabel } = Astro.props;
+---
+
+<dialog
+  id="case-lightbox"
+  class="m-auto max-w-5xl w-[calc(100%-2rem)] bg-[#0B0B0B]/95 backdrop-blur-2xl text-white border border-white/15 rounded-2xl p-3 sm:p-5 shadow-2xl backdrop:bg-black/85 backdrop:backdrop-blur-md"
+>
+  <div class="flex items-center justify-between gap-4 pb-3 mb-3 border-b border-white/10">
+    <p id="case-lightbox-caption" class="text-xs sm:text-sm text-white/80 font-medium"></p>
+    <button
+      type="button"
+      id="case-lightbox-close"
+      class="px-3 py-1.5 rounded-lg bg-white/[0.08] hover:bg-[#EE763C] text-xs font-mono uppercase tracking-wider text-white transition-colors shrink-0 cursor-pointer"
+    >
+      {closeLabel} ✕
+    </button>
+  </div>
+  <img
+    id="case-lightbox-img"
+    src=""
+    alt=""
+    class="w-full max-h-[78vh] object-contain rounded-xl bg-black"
+  />
+</dialog>
+
+<script>
+  function initCaseLightbox() {
+    const dialog = document.getElementById('case-lightbox') as HTMLDialogElement | null;
+    const img = document.getElementById('case-lightbox-img') as HTMLImageElement | null;
+    const caption = document.getElementById('case-lightbox-caption');
+    const closeBtn = document.getElementById('case-lightbox-close');
+    if (!dialog || !img || !caption || !closeBtn) return;
+
+    document.querySelectorAll<HTMLButtonElement>('.js-lightbox-trigger').forEach((btn) => {
+      if (btn.dataset.bound === '1') return;
+      btn.dataset.bound = '1';
+      btn.addEventListener('click', () => {
+        img.src = btn.dataset.fullSrc || '';
+        img.alt = btn.dataset.fullAlt || '';
+        caption.textContent = btn.dataset.fullCaption || '';
+        dialog.showModal();
+      });
+    });
+
+    if (closeBtn.dataset.bound !== '1') {
+      closeBtn.dataset.bound = '1';
+      closeBtn.addEventListener('click', () => dialog.close());
+    }
+
+    if (dialog.dataset.bound !== '1') {
+      dialog.dataset.bound = '1';
+      dialog.addEventListener('click', (e) => {
+        if (e.target === dialog) dialog.close();
+      });
+    }
+  }
+
+  function initCaseVideos() {
+    document.querySelectorAll<HTMLVideoElement>('video[data-case-video]').forEach((vid) => {
+      if (vid.readyState === 0) {
+        vid.load();
+      }
+      vid.play().catch(() => {});
+    });
+  }
+
+  document.addEventListener('astro:page-load', initCaseLightbox);
+  document.addEventListener('astro:page-load', initCaseVideos);
+  initCaseLightbox();
+  initCaseVideos();
+</script>

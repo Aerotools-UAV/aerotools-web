@@ -52,7 +52,7 @@ const allSchemas = [organizationSchema, ...extraSchemas];
 ---
 
 <!doctype html>
-<html lang={lang} class="dark">
+<html lang={lang === 'es' ? 'es' : 'en-GB'} class="dark">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -71,7 +71,7 @@ const allSchemas = [organizationSchema, ...extraSchemas];
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonicalUrl} />
-    <meta property="og:locale" content={lang === 'es' ? 'es_ES' : 'en_US'} />
+    <meta property="og:locale" content={lang === 'es' ? 'es_ES' : 'en_GB'} />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={fullTitle} />
     <meta name="twitter:description" content={description} />
