@@ -3,6 +3,7 @@ import { Image } from 'astro:assets';
 import Layout from '../layouts/Layout.astro';
 import CaseMediaEmbed from './CaseMediaEmbed.astro';
 import CaseLightbox from './CaseLightbox.astro';
+import Model3DViewer from './Model3DViewer.astro';
 import { SITE } from '../data/site';
 import { SERVICES_CATALOG, type ServiceDetailContent } from '../data/services';
 import type { Lang } from '../data/i18n';
@@ -188,30 +189,34 @@ const serviceSchema = {
                 : '';
             return (
               <figure class:list={['glass-card overflow-hidden p-0 flex flex-col', spanClass]}>
-                <button
-                  type="button"
-                  class="js-lightbox-trigger group relative w-full text-left overflow-hidden bg-[#050505] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#EE763C] cursor-pointer"
-                  data-full-src={shot.image.src}
-                  data-full-alt={shotAlt}
-                  data-full-caption={shotCaption}
-                  aria-label={`${expandLabel}: ${shotTitle}`}
-                >
-                  <Image
-                    src={shot.image}
-                    alt={shotAlt}
-                    width={1024}
-                    quality={90}
-                    class="w-full h-64 sm:h-72 object-cover group-hover:scale-105 transition-transform duration-500"
-                  />
-                  <div class="absolute inset-0 bg-gradient-to-t from-[#050505]/70 via-transparent to-transparent opacity-75 group-hover:opacity-50 transition-opacity"></div>
-                  <span class="absolute top-3.5 left-3.5 atom-pill bg-[#050505]/85">{shotBadge}</span>
-                  <span class="absolute bottom-3.5 right-3.5 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#050505]/85 border border-white/15 text-xs font-mono text-white/90 group-hover:border-[#EE763C] group-hover:text-brand-accent transition-colors">
-                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                      <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 3.75v4.5m0-4.5h4.5m-4.5 0L9 9M3.75 20.25v-4.5m0 4.5h4.5m-4.5 0L9 15M20.25 3.75h-4.5m4.5 0v4.5m0-4.5L15 9m5.25 11.25h-4.5m4.5 0v-4.5m0 4.5L15 15" />
-                    </svg>
-                    {expandLabel}
-                  </span>
-                </button>
+                {shot.interactive3d ? (
+                  <Model3DViewer preset={shot.interactive3d} lang={lang} badge={shotBadge} />
+                ) : (
+                  <button
+                    type="button"
+                    class="js-lightbox-trigger group relative w-full text-left overflow-hidden bg-[#050505] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#EE763C] cursor-pointer"
+                    data-full-src={shot.image.src}
+                    data-full-alt={shotAlt}
+                    data-full-caption={shotCaption}
+                    aria-label={`${expandLabel}: ${shotTitle}`}
+                  >
+                    <Image
+                      src={shot.image}
+                      alt={shotAlt}
+                      width={1024}
+                      quality={90}
+                      class="w-full h-64 sm:h-72 object-cover group-hover:scale-105 transition-transform duration-500"
+                    />
+                    <div class="absolute inset-0 bg-gradient-to-t from-[#050505]/70 via-transparent to-transparent opacity-75 group-hover:opacity-50 transition-opacity"></div>
+                    <span class="absolute top-3.5 left-3.5 atom-pill bg-[#050505]/85">{shotBadge}</span>
+                    <span class="absolute bottom-3.5 right-3.5 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#050505]/85 border border-white/15 text-xs font-mono text-white/90 group-hover:border-[#EE763C] group-hover:text-brand-accent transition-colors">
+                      <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 3.75v4.5m0-4.5h4.5m-4.5 0L9 9M3.75 20.25v-4.5m0 4.5h4.5m-4.5 0L9 15M20.25 3.75h-4.5m4.5 0v4.5m0-4.5L15 9m5.25 11.25h-4.5m4.5 0v-4.5m0 4.5L15 15" />
+                      </svg>
+                      {expandLabel}
+                    </span>
+                  </button>
+                )}
                 <figcaption class="p-6 space-y-2 flex-1">
                   <h3 class="text-lg font-bold text-white">{shotTitle}</h3>
                   <p class="text-sm text-white/65 leading-relaxed">{shotCaption}</p>

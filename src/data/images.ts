@@ -47,6 +47,7 @@ import atomLatSubestacion3d from '../assets/images/atom-lat-subestacion-3d.jpg';
 import atomViaductoGeneral from '../assets/images/atom-viaducto-general.jpg';
 import atomViaductoBajoTablero from '../assets/images/atom-viaducto-bajo-tablero.jpg';
 import atomViaductoGemelo from '../assets/images/atom-viaducto-gemelo.jpg';
+import atomPortalLogin from '../assets/images/atom-portal-login.jpg';
 
 export const IMAGES = {
   aerotoolsLogo,
@@ -98,4 +99,5 @@ export const IMAGES = {
   atomViaductoGeneral,
   atomViaductoBajoTablero,
   atomViaductoGemelo,
+  atomPortalLogin,
 };

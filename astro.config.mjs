@@ -26,7 +26,7 @@ export default defineConfig({
   vite: {
     plugins: [/** @type {any} */ (tailwindcss())],
     optimizeDeps: {
-      exclude: ['maplibre-gl'],
+      exclude: ['maplibre-gl', 'three'],
     },
   },
 });

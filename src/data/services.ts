@@ -31,6 +31,7 @@ export interface ServiceCardItem {
 
 export interface AtomGalleryItem {
   image: ImageMetadata;
+  interactive3d?: 'wind' | 'power-tower';
   badgeEs: string;
   badgeEn: string;
   titleEs: string;
@@ -290,14 +291,15 @@ export const SERVICE_DETAILS: Record<string, ServiceDetailContent> = {
       },
       {
         image: IMAGES.atomEolicaAerogenerador,
-        badgeEs: 'Gemelo 3D · Rotor y Palas',
-        badgeEn: '3D Twin · Rotor & Blades',
+        interactive3d: 'wind',
+        badgeEs: 'Gemelo 3D Interactivo · Rotor y Palas',
+        badgeEn: 'Interactive 3D Twin · Rotor & Blades',
         titleEs: 'Localización exacta de daños en Pala A, B y C',
         titleEn: 'Exact defect pinpointing on Blade A, B & C',
         captionEs:
-          'Modelo 3D interactivo en Three.js WebGL con hotspots navegables por incidencia (impactos de rayo, erosión de borde de ataque, posición % desde raíz).',
+          'Modelo 3D interactivo real en Three.js WebGL: gira el aerogenerador 360°, haz zoom, pausa el rotor, alterna incidencias sobre las palas o amplía el visor.',
         captionEn:
-          'Interactive Three.js WebGL model with clickable defect hotspots (lightning strikes, leading-edge erosion, % span from root).',
+          'Live Three.js WebGL 3D turbine model: orbit 360°, zoom in, pause rotor blades, toggle blade defect markers, or expand full-screen.',
         altEs: 'Modelo 3D interactivo de aerogenerador en ATOM con incidencias en palas',
         altEn: 'Interactive 3D wind turbine model in ATOM highlighting blade defects',
       },
@@ -382,6 +384,20 @@ export const SERVICE_DETAILS: Record<string, ServiceDetailContent> = {
         altEn: 'Full 3D power line and substation corridor inside ATOM (anonymised)',
       },
       {
+        image: IMAGES.atomLatTermica,
+        interactive3d: 'power-tower',
+        badgeEs: 'Gemelo 3D Interactivo · Apoyos LAT',
+        badgeEn: 'Interactive 3D Twin · HV Towers',
+        titleEs: 'Modelos 3D interactivos de apoyos: Celosía, PAS y 30 kV',
+        titleEn: 'Interactive 3D tower twins: Lattice, OH-UG & 30 kV',
+        captionEs:
+          'Explora en Three.js WebGL nuestras tres tipologías reales de apoyo (Celosía LAT, Paso Aéreo-Subterráneo PAS y Hormigón 30 kV Bóveda): rota 360°, enfoca aisladores y alterna puntos térmicos ΔT.',
+        captionEn:
+          'Explore three real overhead tower models in Three.js WebGL (HV Lattice, Overhead-to-Underground PAS, and 30 kV Concrete): orbit 360°, zoom to insulators, and toggle thermal ΔT markers.',
+        altEs: 'Visor 3D interactivo de apoyo eléctrico en ATOM',
+        altEn: 'Interactive 3D power tower viewer inside ATOM',
+      },
+      {
         image: IMAGES.atomLatApoyo,
         badgeEs: 'Detalle de Apoyo',
         badgeEn: 'Tower Alignment',
@@ -393,19 +409,6 @@ export const SERVICE_DETAILS: Record<string, ServiceDetailContent> = {
           'Smooth 3D terrain navigation to check insulator strings, clamps, and conductors with per-tower status markers.',
         altEs: 'Detalle 3D de apoyo eléctrico y vanos en ATOM (anonimizado)',
         altEn: '3D view of lattice transmission tower in ATOM (anonymised)',
-      },
-      {
-        image: IMAGES.atomLatTermica,
-        badgeEs: 'Visor 3D + Termografía IR',
-        badgeEn: '3D Twin + IR Thermography',
-        titleEs: 'Modelo 3D de torre con disparos IR y salto térmico ΔT',
-        titleEn: '3D tower twin with radiometric IR frames & ΔT',
-        captionEs:
-          'Cada disparo térmico y RGB queda posicionado alrededor de la torre 3D mostrando Tmáx, Tref y ΔT para localizar anomalías al instante.',
-        captionEn:
-          'Every thermal and RGB frame is spatially mapped around the 3D tower with Tmax, Tref, and ΔT readings.',
-        altEs: 'Visor 3D de apoyo eléctrico con fotografía térmica radiométrica en ATOM',
-        altEn: '3D lattice tower viewer paired with radiometric thermal image in ATOM',
       },
       {
         image: IMAGES.atomLatSubestacion,

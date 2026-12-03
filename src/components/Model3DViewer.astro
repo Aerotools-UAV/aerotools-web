@@ -1,0 +1,681 @@
+---
+import type { Lang } from '../data/i18n';
+
+export type Model3DPreset = 'wind' | 'power-tower';
+
+interface Props {
+  preset: Model3DPreset;
+  lang?: Lang;
+  badge?: string;
+}
+
+const { preset, lang = 'es', badge } = Astro.props;
+const isEs = lang === 'es';
+const isWind = preset === 'wind';
+
+const variants = isWind
+  ? [
+      {
+        id: 'vestas-v90',
+        label: 'Vestas V90',
+        url: '/models/wind_turbine_vestas_v90.glb',
+      },
+    ]
+  : [
+      {
+        id: 'lattice',
+        label: isEs ? 'Celosía LAT' : 'HV Lattice',
+        url: '/models/lat_tower.glb',
+      },
+      {
+        id: 'pas',
+        label: isEs ? 'Paso PAS' : 'OH-UG (PAS)',
+        url: '/models/lat_tower_pas.glb',
+      },
+      {
+        id: 'concrete-30kv',
+        label: isEs ? '30 kV Bóveda' : '30 kV Concrete',
+        url: '/models/lat_tower_30kv_hv_boveda.glb',
+      },
+    ];
+
+const defaultBadge = isWind
+  ? isEs
+    ? 'Gemelo 3D Interactivo · Rotor y Palas'
+    : 'Interactive 3D Twin · Rotor & Blades'
+  : isEs
+    ? 'Gemelo 3D Interactivo · Apoyos LAT'
+    : 'Interactive 3D Twin · HV Towers';
+
+const ui = isEs
+  ? {
+      badge: badge ?? defaultBadge,
+      loading: 'Cargando gemelo 3D…',
+      pause: 'Pausar',
+      spin: isWind ? 'Girar' : 'Auto-giro',
+      defects: isWind ? 'Incidencias' : 'Puntos ΔT',
+      reset: 'General',
+      detail: isWind ? 'Rotor' : 'Aisladores',
+      expand: 'Ampliar 3D',
+      close: 'Cerrar 3D',
+      hint: 'Arrastra 360° · Rueda para zoom',
+    }
+  : {
+      badge: badge ?? defaultBadge,
+      loading: 'Loading 3D twin…',
+      pause: 'Pause',
+      spin: isWind ? 'Spin' : 'Auto-orbit',
+      defects: isWind ? 'Defects' : 'ΔT Hotspots',
+      reset: 'Overview',
+      detail: isWind ? 'Rotor' : 'Insulators',
+      expand: 'Expand 3D',
+      close: 'Close 3D',
+      hint: 'Drag 360° · Scroll to zoom',
+    };
+---
+
+<div
+  class="js-m3d-shell relative w-full h-64 sm:h-72 bg-[#050505] select-none overflow-hidden"
+  data-preset={preset}
+  data-lang={lang}
+  data-variants={JSON.stringify(variants)}
+  data-label-pause={ui.pause}
+  data-label-spin={ui.spin}
+  data-label-expand={ui.expand}
+  data-label-close={ui.close}
+>
+  <canvas class="js-m3d-canvas block w-full h-full cursor-grab active:cursor-grabbing outline-none"></canvas>
+
+  <!-- Loading overlay -->
+  <div class="js-m3d-loading absolute inset-0 flex flex-col items-center justify-center gap-2 bg-[#050505]/90 text-xs font-mono text-white/70 pointer-events-none transition-opacity duration-500">
+    <span class="live-fleet-dot"></span>
+    <span>{ui.loading}</span>
+  </div>
+
+  <!-- Top-left pill (plus variant selector for multi-model towers) -->
+  <div class="absolute top-3 left-3 right-28 z-10 flex flex-wrap items-center gap-1.5 pointer-events-none">
+    <div class="atom-pill bg-[#050505]/85 backdrop-blur-md">
+      <span class="live-fleet-dot"></span>
+      <span>{ui.badge}</span>
+    </div>
+
+    {variants.length > 1 && (
+      <div
+        class="pointer-events-auto inline-flex flex-wrap items-center gap-1 p-0.5 rounded-full bg-[#0B0B0B]/88 backdrop-blur-md border border-white/15 shadow-lg"
+        role="group"
+        aria-label={isEs ? 'Tipo de apoyo' : 'Tower type'}
+      >
+        {variants.map((v, idx) => (
+          <button
+            type="button"
+            class:list={[
+              'js-m3d-variant px-2.5 py-0.5 rounded-full font-mono text-[10px] transition-all cursor-pointer',
+              idx === 0
+                ? 'bg-[#EE763C] text-white font-bold'
+                : 'text-white/70 hover:text-white',
+            ]}
+            data-variant-id={v.id}
+            data-variant-url={v.url}
+          >
+            {v.label}
+          </button>
+        ))}
+      </div>
+    )}
+  </div>
+
+  <!-- Top-right expand button -->
+  <button
+    type="button"
+    class="js-m3d-expand absolute top-3 right-3 z-10 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#050505]/85 backdrop-blur-md border border-white/15 text-xs font-mono text-white/90 hover:border-[#EE763C] hover:text-brand-accent transition-colors cursor-pointer"
+  >
+    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 3.75v4.5m0-4.5h4.5m-4.5 0L9 9M3.75 20.25v-4.5m0 4.5h4.5m-4.5 0L9 15M20.25 3.75h-4.5m4.5 0v4.5m0-4.5L15 9m5.25 11.25h-4.5m4.5 0v-4.5m0 4.5L15 15" />
+    </svg>
+    <span class="js-m3d-expand-label">{ui.expand}</span>
+  </button>
+
+  <!-- Bottom interactive toolbar -->
+  <div class="absolute bottom-3 left-3 right-3 z-10 flex flex-wrap items-center justify-between gap-2 pointer-events-none">
+    <div class="pointer-events-auto inline-flex flex-wrap items-center gap-1 p-1 rounded-full bg-[#0B0B0B]/88 backdrop-blur-md border border-white/15 shadow-lg">
+      <button
+        type="button"
+        class="js-m3d-spin px-2.5 py-1 rounded-full font-mono text-[11px] font-bold bg-[#EE763C] text-white transition-all cursor-pointer"
+      >
+        {ui.pause}
+      </button>
+      <button
+        type="button"
+        class="js-m3d-defects px-2.5 py-1 rounded-full font-mono text-[11px] text-white bg-white/15 border border-white/15 hover:border-[#EE763C]/60 transition-all cursor-pointer"
+      >
+        {ui.defects}
+      </button>
+      <button
+        type="button"
+        class="js-m3d-view px-2.5 py-1 rounded-full font-mono text-[11px] text-white/75 hover:text-white hover:bg-white/10 transition-all cursor-pointer"
+        data-view="overview"
+      >
+        {ui.reset}
+      </button>
+      <button
+        type="button"
+        class="js-m3d-view px-2.5 py-1 rounded-full font-mono text-[11px] text-white/75 hover:text-white hover:bg-white/10 transition-all cursor-pointer"
+        data-view="detail"
+      >
+        {ui.detail}
+      </button>
+    </div>
+
+    <span class="hidden sm:inline-block px-2.5 py-1 rounded-full bg-[#0B0B0B]/80 backdrop-blur-md border border-white/10 font-mono text-[10px] text-white/65">
+      {ui.hint}
+    </span>
+  </div>
+</div>
+
+<script>
+  import type * as ThreeTypes from 'three';
+
+  interface VariantSpec {
+    id: string;
+    label: string;
+    url: string;
+  }
+
+  interface CameraViews {
+    overview: { pos: ThreeTypes.Vector3; target: ThreeTypes.Vector3 };
+    detail: { pos: ThreeTypes.Vector3; target: ThreeTypes.Vector3 };
+  }
+
+  const activeCleanups: Array<() => void> = [];
+
+  function destroyAllModelViewers() {
+    while (activeCleanups.length > 0) {
+      const fn = activeCleanups.pop();
+      fn?.();
+    }
+  }
+
+  async function initModelShell(shell: HTMLElement) {
+    if (shell.dataset.init === '1') return;
+    shell.dataset.init = '1';
+
+    const canvas = shell.querySelector<HTMLCanvasElement>('.js-m3d-canvas');
+    const loadingEl = shell.querySelector<HTMLElement>('.js-m3d-loading');
+    const spinBtn = shell.querySelector<HTMLButtonElement>('.js-m3d-spin');
+    const defectsBtn = shell.querySelector<HTMLButtonElement>('.js-m3d-defects');
+    const expandBtn = shell.querySelector<HTMLButtonElement>('.js-m3d-expand');
+    const expandLabel = shell.querySelector<HTMLElement>('.js-m3d-expand-label');
+    const viewBtns = shell.querySelectorAll<HTMLButtonElement>('.js-m3d-view');
+    const variantBtns = shell.querySelectorAll<HTMLButtonElement>('.js-m3d-variant');
+
+    if (!canvas) return;
+
+    const preset = shell.dataset.preset === 'power-tower' ? 'power-tower' : 'wind';
+    let variants: VariantSpec[] = [];
+    try {
+      variants = JSON.parse(shell.dataset.variants || '[]');
+    } catch {
+      return;
+    }
+    if (variants.length === 0) return;
+
+    let THREE: typeof import('three');
+    let OrbitControlsCtor: typeof import('three/examples/jsm/controls/OrbitControls.js').OrbitControls;
+    let GLTFLoaderCtor: typeof import('three/examples/jsm/loaders/GLTFLoader.js').GLTFLoader;
+    let RoomEnvironmentCtor: typeof import('three/examples/jsm/environments/RoomEnvironment.js').RoomEnvironment;
+    let renderer: ThreeTypes.WebGLRenderer;
+
+    try {
+      const [threeMod, orbitMod, gltfMod, roomMod] = await Promise.all([
+        import('three'),
+        import('three/examples/jsm/controls/OrbitControls.js'),
+        import('three/examples/jsm/loaders/GLTFLoader.js'),
+        import('three/examples/jsm/environments/RoomEnvironment.js'),
+      ]);
+      THREE = threeMod;
+      OrbitControlsCtor = orbitMod.OrbitControls;
+      GLTFLoaderCtor = gltfMod.GLTFLoader;
+      RoomEnvironmentCtor = roomMod.RoomEnvironment;
+    } catch {
+      if (loadingEl) loadingEl.textContent = 'Error cargando módulo 3D';
+      return;
+    }
+
+    const width = Math.max(shell.clientWidth, 300);
+    const height = Math.max(shell.clientHeight, 240);
+
+    try {
+      renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
+    } catch {
+      if (loadingEl) loadingEl.textContent = 'WebGL no disponible';
+      return;
+    }
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    renderer.setSize(width, height, false);
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    renderer.toneMappingExposure = 1.15;
+    renderer.outputColorSpace = THREE.SRGBColorSpace;
+
+    const scene = new THREE.Scene();
+    scene.background = new THREE.Color(0x050505);
+    scene.fog = new THREE.FogExp2(0x050505, 0.009);
+
+    const pmrem = new THREE.PMREMGenerator(renderer);
+    const envTex = pmrem.fromScene(new RoomEnvironmentCtor(), 0.04).texture;
+    scene.environment = envTex;
+
+    const camera = new THREE.PerspectiveCamera(40, width / height, 0.2, 250);
+    const controls = new OrbitControlsCtor(camera, canvas);
+    controls.enableDamping = true;
+    controls.dampingFactor = 0.07;
+    controls.maxPolarAngle = Math.PI * 0.51;
+    controls.autoRotate = preset === 'power-tower';
+    controls.autoRotateSpeed = 1.3;
+
+    // Studio + warm ATOM edge lighting
+    scene.add(new THREE.HemisphereLight(0xf3f4f6, 0x18181b, 0.78));
+
+    const keyLight = new THREE.DirectionalLight(0xffffff, 2.05);
+    keyLight.position.set(16, 28, 20);
+    scene.add(keyLight);
+
+    const rimLight = new THREE.DirectionalLight(0xee763c, 0.85);
+    rimLight.position.set(-18, 12, -16);
+    scene.add(rimLight);
+
+    // ATOM radar circular ground
+    const gridRadius = preset === 'wind' ? 8.5 : 7.5;
+    const polar = new THREE.PolarGridHelper(gridRadius, 12, 5, 64, 0x3f3f46, 0x27272a);
+    polar.position.y = 0.01;
+    scene.add(polar);
+
+    const groundMat = new THREE.MeshBasicMaterial({
+      color: 0x0b0b0e,
+      transparent: true,
+      opacity: 0.75,
+    });
+    const ground = new THREE.Mesh(new THREE.CircleGeometry(gridRadius, 48), groundMat);
+    ground.rotation.x = -Math.PI / 2;
+    scene.add(ground);
+
+    const modelStage = new THREE.Group();
+    scene.add(modelStage);
+
+    const loader = new GLTFLoaderCtor();
+    const modelCache = new Map<string, { group: ThreeTypes.Group; views: CameraViews; defects: ThreeTypes.Mesh[]; rotor: ThreeTypes.Object3D | null }>();
+
+    let activeRotor: ThreeTypes.Object3D | null = null;
+    let activeDefects: ThreeTypes.Mesh[] = [];
+    let currentViews: CameraViews | null = null;
+    let isSpinning = true;
+    let showDefects = true;
+    let camLerpTarget: { pos: ThreeTypes.Vector3; target: ThreeTypes.Vector3 } | null = null;
+    let loadingToken = 0;
+
+    function createMarker(colorHex: number, radius: number, store: ThreeTypes.Mesh[]) {
+      const mat = new THREE.MeshBasicMaterial({
+        color: colorHex,
+        transparent: true,
+        opacity: 0.42,
+        depthWrite: false,
+      });
+      const sphere = new THREE.Mesh(new THREE.SphereGeometry(radius, 18, 18), mat);
+      const core = new THREE.Mesh(
+        new THREE.SphereGeometry(radius * 0.38, 12, 12),
+        new THREE.MeshBasicMaterial({ color: colorHex }),
+      );
+      sphere.add(core);
+      store.push(sphere);
+      return sphere;
+    }
+
+    function buildEntry(variantId: string, root: ThreeTypes.Group) {
+      const defects: ThreeTypes.Mesh[] = [];
+      let rotor: ThreeTypes.Object3D | null = null;
+
+      // Normalize X/Z centre and ground Y=0 before computing bounds
+      const rawBox = new THREE.Box3().setFromObject(root);
+      const rawCentre = rawBox.getCenter(new THREE.Vector3());
+      root.position.x -= rawCentre.x;
+      root.position.z -= rawCentre.z;
+      root.position.y -= rawBox.min.y;
+      root.updateMatrixWorld(true);
+
+      const box = new THREE.Box3().setFromObject(root);
+      const size = box.getSize(new THREE.Vector3());
+
+      if (preset === 'wind') {
+        rotor = root.getObjectByName('RotorGroup') ?? null;
+        const bladeA = root.getObjectByName('Blade_A');
+        const bladeC = root.getObjectByName('Blade_C');
+
+        if (bladeA) {
+          const tip = createMarker(0xef4444, 0.34, defects);
+          tip.position.set(0, 5.45, 0.02);
+          bladeA.add(tip);
+        }
+        if (bladeC) {
+          const edge = createMarker(0xf59e0b, 0.32, defects);
+          edge.position.set(-0.08, 4.15, 0.02);
+          bladeC.add(edge);
+        }
+
+        const hubY = size.y * 0.64;
+        const dist = size.y * 1.48;
+        return {
+          group: root,
+          rotor,
+          defects,
+          views: {
+            overview: {
+              pos: new THREE.Vector3(dist * 0.56, hubY * 1.05, dist * 0.92),
+              target: new THREE.Vector3(0, size.y * 0.5, 0.2),
+            },
+            detail: {
+              pos: new THREE.Vector3(dist * 0.3, hubY + size.y * 0.12, dist * 0.52),
+              target: new THREE.Vector3(0, hubY + 0.5, 0.5),
+            },
+          },
+        };
+      }
+
+      // Power line towers: add radiometric thermal ΔT hotspot markers scaled to each tower's bounds
+      const markerScale = Math.max(size.y * 0.017, 0.24);
+      const hotspotPositions: Array<[number, number, number, number]> =
+        variantId === 'concrete-30kv'
+          ? [
+              [-size.x * 0.36, size.y * 0.94, 0, 0xef4444],
+              [size.x * 0.36, size.y * 0.94, 0, 0xf59e0b],
+            ]
+          : variantId === 'pas'
+            ? [
+                [-size.x * 0.34, size.y * 0.87, size.z * 0.18, 0xef4444],
+                [size.x * 0.34, size.y * 0.78, -size.z * 0.16, 0xf59e0b],
+              ]
+            : [
+                [-size.x * 0.43, size.y * 0.72, 0, 0xef4444],
+                [size.x * 0.43, size.y * 0.86, 0, 0xf59e0b],
+              ];
+
+      for (const [x, y, z, color] of hotspotPositions) {
+        const m = createMarker(color, markerScale, defects);
+        m.position.set(x, y, z);
+        root.add(m);
+      }
+
+      const maxDim = Math.max(size.y, size.x * 1.2);
+      const fovRad = (camera.fov * Math.PI) / 180;
+      const dist = (maxDim / (2 * Math.tan(fovRad / 2))) * 1.24;
+
+      return {
+        group: root,
+        rotor: null,
+        defects,
+        views: {
+          overview: {
+            pos: new THREE.Vector3(dist * 0.52, size.y * 0.56, dist * 0.9),
+            target: new THREE.Vector3(0, size.y * 0.49, 0),
+          },
+          detail: {
+            pos: new THREE.Vector3(dist * 0.34, size.y * 0.84, dist * 0.46),
+            target: new THREE.Vector3(0, size.y * 0.8, 0),
+          },
+        },
+      };
+    }
+
+    function applyCameraImmediate(view: { pos: ThreeTypes.Vector3; target: ThreeTypes.Vector3 }, sizeY: number) {
+      camera.position.copy(view.pos);
+      controls.target.copy(view.target);
+      controls.minDistance = Math.max(sizeY * 0.22, 3.2);
+      controls.maxDistance = Math.max(sizeY * 3.0, 35);
+      controls.update();
+    }
+
+    function activateVariant(variant: VariantSpec) {
+      const token = ++loadingToken;
+      if (loadingEl && !modelCache.has(variant.id)) {
+        loadingEl.style.display = 'flex';
+        loadingEl.style.opacity = '1';
+      }
+
+      const cached = modelCache.get(variant.id);
+      if (cached) {
+        modelStage.clear();
+        modelStage.add(cached.group);
+        activeRotor = cached.rotor;
+        activeDefects = cached.defects;
+        currentViews = cached.views;
+        for (const m of activeDefects) m.visible = showDefects;
+        camLerpTarget = null;
+        const sizeY = new THREE.Box3().setFromObject(cached.group).getSize(new THREE.Vector3()).y;
+        applyCameraImmediate(cached.views.overview, sizeY);
+        if (loadingEl) loadingEl.style.opacity = '0';
+        return;
+      }
+
+      loader.load(
+        variant.url,
+        (gltf) => {
+          if (token !== loadingToken) return;
+          const entry = buildEntry(variant.id, gltf.scene);
+          modelCache.set(variant.id, entry);
+
+          modelStage.clear();
+          modelStage.add(entry.group);
+          activeRotor = entry.rotor;
+          activeDefects = entry.defects;
+          currentViews = entry.views;
+          for (const m of activeDefects) m.visible = showDefects;
+          camLerpTarget = null;
+
+          const sizeY = new THREE.Box3().setFromObject(entry.group).getSize(new THREE.Vector3()).y;
+          applyCameraImmediate(entry.views.overview, sizeY);
+
+          if (loadingEl) {
+            loadingEl.style.opacity = '0';
+            setTimeout(() => {
+              if (loadingEl.style.opacity === '0') loadingEl.style.display = 'none';
+            }, 450);
+          }
+        },
+        undefined,
+        () => {
+          if (token === loadingToken && loadingEl) {
+            loadingEl.style.display = 'flex';
+            loadingEl.style.opacity = '1';
+            loadingEl.textContent = 'WebGL / GLB load error';
+          }
+        },
+      );
+    }
+
+    activateVariant(variants[0]);
+
+    // Variant selector pills (for 3 tower types)
+    variantBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const id = btn.dataset.variantId || '';
+        const url = btn.dataset.variantUrl || '';
+        const targetVariant = variants.find((v) => v.id === id) || (url ? { id, label: id, url } : null);
+        if (!targetVariant) return;
+
+        variantBtns.forEach((b) => {
+          const active = b === btn;
+          b.classList.toggle('bg-[#EE763C]', active);
+          b.classList.toggle('text-white', active);
+          b.classList.toggle('font-bold', active);
+          b.classList.toggle('text-white/70', !active);
+        });
+        activateVariant(targetVariant);
+      });
+    });
+
+    // Spin / Auto-orbit toggle
+    spinBtn?.addEventListener('click', () => {
+      isSpinning = !isSpinning;
+      if (preset === 'power-tower') {
+        controls.autoRotate = isSpinning;
+      }
+      spinBtn.textContent = isSpinning ? (shell.dataset.labelPause || 'Pause') : (shell.dataset.labelSpin || 'Spin');
+      spinBtn.classList.toggle('bg-[#EE763C]', isSpinning);
+      spinBtn.classList.toggle('bg-white/15', !isSpinning);
+    });
+
+    // Defect / thermal hotspot toggle
+    defectsBtn?.addEventListener('click', () => {
+      showDefects = !showDefects;
+      for (const m of activeDefects) m.visible = showDefects;
+      defectsBtn.classList.toggle('bg-white/15', showDefects);
+      defectsBtn.classList.toggle('text-white', showDefects);
+      defectsBtn.classList.toggle('text-white/50', !showDefects);
+    });
+
+    // Camera view presets
+    viewBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        if (!currentViews) return;
+        const targetView = btn.dataset.view === 'detail' ? currentViews.detail : currentViews.overview;
+        camLerpTarget = {
+          pos: targetView.pos.clone(),
+          target: targetView.target.clone(),
+        };
+      });
+    });
+
+    const stopLerp = () => {
+      camLerpTarget = null;
+    };
+    controls.addEventListener('start', stopLerp);
+
+    // Full-viewport expand modal
+    let isExpanded = false;
+    let placeholder: Comment | null = null;
+    let backdrop: HTMLDivElement | null = null;
+
+    function syncSize() {
+      const w = Math.max(shell.clientWidth, 280);
+      const h = Math.max(shell.clientHeight, 220);
+      camera.aspect = w / h;
+      camera.updateProjectionMatrix();
+      renderer.setSize(w, h, false);
+    }
+
+    function toggleExpand(forceClose = false) {
+      const next = forceClose ? false : !isExpanded;
+      if (next === isExpanded) return;
+      isExpanded = next;
+
+      if (isExpanded) {
+        placeholder = document.createComment('m3d-placeholder');
+        shell.parentNode?.insertBefore(placeholder, shell);
+
+        backdrop = document.createElement('div');
+        backdrop.className = 'fixed inset-0 z-50 bg-black/85 backdrop-blur-md p-4 sm:p-8 flex items-center justify-center';
+        shell.classList.remove('h-64', 'sm:h-72');
+        shell.classList.add('w-full', 'h-full', 'max-w-6xl', 'max-h-[86vh]', 'rounded-2xl', 'border', 'border-white/20', 'shadow-2xl');
+        backdrop.appendChild(shell);
+        document.body.appendChild(backdrop);
+        document.body.style.overflow = 'hidden';
+
+        backdrop.addEventListener('click', (e) => {
+          if (e.target === backdrop) toggleExpand(true);
+        });
+      } else {
+        shell.classList.remove('max-w-6xl', 'max-h-[86vh]', 'rounded-2xl', 'border', 'border-white/20', 'shadow-2xl');
+        shell.classList.add('h-64', 'sm:h-72');
+        if (placeholder?.parentNode) {
+          placeholder.parentNode.insertBefore(shell, placeholder);
+          placeholder.remove();
+        }
+        backdrop?.remove();
+        backdrop = null;
+        document.body.style.overflow = '';
+      }
+
+      if (expandLabel) {
+        expandLabel.textContent = isExpanded
+          ? (shell.dataset.labelClose || 'Close 3D')
+          : (shell.dataset.labelExpand || 'Expand 3D');
+      }
+      requestAnimationFrame(syncSize);
+    }
+
+    expandBtn?.addEventListener('click', () => toggleExpand());
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape' && isExpanded) toggleExpand(true);
+    };
+    window.addEventListener('keydown', onKeyDown);
+
+    const ro = new ResizeObserver(syncSize);
+    ro.observe(shell);
+
+    let rafId = 0;
+    let lastTime = performance.now();
+
+    function animate(now: number) {
+      rafId = requestAnimationFrame(animate);
+      const dt = Math.min((now - lastTime) / 1000, 0.05);
+      lastTime = now;
+
+      if (activeRotor && isSpinning) {
+        activeRotor.rotation.z -= dt * 0.62;
+      }
+
+      if (showDefects && activeDefects.length > 0) {
+        const pulse = 0.92 + Math.sin(now * 0.0045) * 0.14;
+        for (const m of activeDefects) m.scale.setScalar(pulse);
+      }
+
+      if (camLerpTarget) {
+        camera.position.lerp(camLerpTarget.pos, 0.09);
+        controls.target.lerp(camLerpTarget.target, 0.09);
+        if (camera.position.distanceTo(camLerpTarget.pos) < 0.08) {
+          camLerpTarget = null;
+        }
+      }
+
+      controls.update();
+      renderer.render(scene, camera);
+    }
+
+    rafId = requestAnimationFrame(animate);
+
+    activeCleanups.push(() => {
+      if (isExpanded) toggleExpand(true);
+      cancelAnimationFrame(rafId);
+      ro.disconnect();
+      window.removeEventListener('keydown', onKeyDown);
+      controls.removeEventListener('start', stopLerp);
+      controls.dispose();
+      envTex.dispose();
+      pmrem.dispose();
+      renderer.dispose();
+      delete shell.dataset.init;
+    });
+  }
+
+  function observeModelViewers() {
+    const shells = document.querySelectorAll<HTMLElement>('.js-m3d-shell');
+    shells.forEach((shell) => {
+      if ('IntersectionObserver' in window) {
+        const io = new IntersectionObserver(
+          (entries) => {
+            if (entries.some((e) => e.isIntersecting)) {
+              io.disconnect();
+              initModelShell(shell);
+            }
+          },
+          { rootMargin: '250px' },
+        );
+        io.observe(shell);
+      } else {
+        initModelShell(shell);
+      }
+    });
+  }
+
+  document.addEventListener('astro:before-swap', destroyAllModelViewers);
+  document.addEventListener('astro:page-load', observeModelViewers);
+  observeModelViewers();
+</script>
