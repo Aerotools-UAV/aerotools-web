@@ -11,6 +11,7 @@ interface Props {
   description?: string;
   lang?: Lang;
   schema?: Record<string, unknown> | Array<Record<string, unknown>>;
+  noindex?: boolean;
 }
 
 const {
@@ -18,14 +19,17 @@ const {
   lang = 'es',
   description = UI[lang].defaultDescription,
   schema,
+  noindex = false,
 } = Astro.props;
 
 const t = UI[lang];
 const fullTitle = `${title} - ${SITE.name}`;
 const baseUrl = Astro.site ?? new URL(SITE.url);
-const canonicalUrl = new URL(Astro.url.pathname, baseUrl).toString();
-const esHref = new URL(getAlternatePath(Astro.url.pathname, 'es'), baseUrl).toString();
-const enHref = new URL(getAlternatePath(Astro.url.pathname, 'en'), baseUrl).toString();
+const withSlash = (p: string) => (p.endsWith('/') ? p : `${p}/`);
+const absUrl = (p: string) => new URL(withSlash(p), baseUrl).toString();
+const canonicalUrl = absUrl(Astro.url.pathname);
+const esHref = absUrl(getAlternatePath(Astro.url.pathname, 'es'));
+const enHref = absUrl(getAlternatePath(Astro.url.pathname, 'en'));
 
 const organizationSchema = {
   '@context': 'https://schema.org',
@@ -60,17 +64,22 @@ const allSchemas = [organizationSchema, ...extraSchemas];
     <title>{fullTitle}</title>
 
     <!-- Canonical & International SEO (hreflang) -->
-    <link rel="canonical" href={canonicalUrl} />
-    <link rel="alternate" hreflang="es" href={esHref} />
-    <link rel="alternate" hreflang="en" href={enHref} />
-    <link rel="alternate" hreflang="x-default" href={esHref} />
+    {noindex && <meta name="robots" content="noindex" />}
+    {!noindex && (
+      <>
+        <link rel="canonical" href={canonicalUrl} />
+        <link rel="alternate" hreflang="es" href={esHref} />
+        <link rel="alternate" hreflang="en" href={enHref} />
+        <link rel="alternate" hreflang="x-default" href={esHref} />
+      </>
+    )}
 
     <!-- Open Graph & Twitter -->
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content={SITE.name} />
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={description} />
-    <meta property="og:url" content={canonicalUrl} />
+    {!noindex && <meta property="og:url" content={canonicalUrl} />}
     <meta property="og:locale" content={lang === 'es' ? 'es_ES' : 'en_GB'} />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={fullTitle} />

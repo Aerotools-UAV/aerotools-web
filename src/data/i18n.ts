@@ -4,22 +4,22 @@ export type Lang = 'es' | 'en';
 
 export const ROUTE_PAIRS: Array<{ es: string; en: string }> = [
   { es: '/', en: '/en/' },
-  { es: '/inspeccion-plantas-fotovoltaicas', en: '/en/solar-pv-inspection' },
-  { es: '/servicios/parques-eolicos', en: '/en/services/wind-farms' },
-  { es: '/servicios/lineas-electricas', en: '/en/services/power-lines' },
-  { es: '/servicios/infraestructuras-civiles', en: '/en/services/civil-infrastructure' },
-  { es: '/servicios/fotogrametria', en: '/en/services/photogrammetry' },
-  { es: '/servicios/agroforestal', en: '/en/services/agroforestry' },
-  { es: '/servicios/vigilancia-conservacion', en: '/en/services/surveillance-conservation' },
-  { es: '/atom', en: '/en/atom' },
-  { es: '/experiencia', en: '/en/experience' },
-  { es: '/proyectos/castillo-de-jadraque', en: '/en/projects/jadraque-castle' },
-  { es: '/proyectos/viaducto-mayorazgo', en: '/en/projects/mayorazgo-viaduct' },
-  { es: '/contacto', en: '/en/contact' },
-  { es: '/aviso-legal', en: '/en/legal-notice' },
-  { es: '/politica-de-privacidad', en: '/en/privacy-policy' },
-  { es: '/accesibilidad', en: '/en/accessibility' },
-  { es: '/mapa-web', en: '/en/sitemap' },
+  { es: '/inspeccion-plantas-fotovoltaicas/', en: '/en/solar-pv-inspection/' },
+  { es: '/servicios/parques-eolicos/', en: '/en/services/wind-farms/' },
+  { es: '/servicios/lineas-electricas/', en: '/en/services/power-lines/' },
+  { es: '/servicios/infraestructuras-civiles/', en: '/en/services/civil-infrastructure/' },
+  { es: '/servicios/fotogrametria/', en: '/en/services/photogrammetry/' },
+  { es: '/servicios/agroforestal/', en: '/en/services/agroforestry/' },
+  { es: '/servicios/vigilancia-conservacion/', en: '/en/services/surveillance-conservation/' },
+  { es: '/atom/', en: '/en/atom/' },
+  { es: '/experiencia/', en: '/en/experience/' },
+  { es: '/proyectos/castillo-de-jadraque/', en: '/en/projects/jadraque-castle/' },
+  { es: '/proyectos/viaducto-mayorazgo/', en: '/en/projects/mayorazgo-viaduct/' },
+  { es: '/contacto/', en: '/en/contact/' },
+  { es: '/aviso-legal/', en: '/en/legal-notice/' },
+  { es: '/politica-de-privacidad/', en: '/en/privacy-policy/' },
+  { es: '/accesibilidad/', en: '/en/accessibility/' },
+  { es: '/mapa-web/', en: '/en/sitemap/' },
 ];
 
 export function getAlternatePath(pathname: string, targetLang: Lang): string {
@@ -41,11 +41,11 @@ export const UI = {
       'Aerotools UAV — Ingeniería con drones para aplicaciones industriales, desarrollo de proyectos I+D y operaciones automatizadas con drones.',
     tagline: 'Ingeniería con Drones para aplicaciones industriales',
     nav: [
-      { label: 'Fotovoltaica', href: '/inspeccion-plantas-fotovoltaicas' },
-      { label: 'ATOM', href: '/atom' },
-      { label: 'Experiencia', href: '/experiencia' },
+      { label: 'Fotovoltaica', href: '/inspeccion-plantas-fotovoltaicas/' },
+      { label: 'ATOM', href: '/atom/' },
+      { label: 'Experiencia', href: '/experiencia/' },
       { label: 'Servicios', href: '/#servicios' },
-      { label: 'Contacto', href: '/contacto' },
+      { label: 'Contacto', href: '/contacto/' },
     ],
     footer: {
       explore: 'Explorar',
@@ -55,10 +55,10 @@ export const UI = {
         'Cuéntanos qué activo necesitas inspeccionar o modelar y nuestro equipo de ingeniería te responde directamente.',
       ctaButton: 'Contactar con ingeniería',
       legal: [
-        { label: 'Aviso Legal', href: '/aviso-legal' },
-        { label: 'Privacidad', href: '/politica-de-privacidad' },
-        { label: 'Accesibilidad', href: '/accesibilidad' },
-        { label: 'Mapa Web', href: '/mapa-web' },
+        { label: 'Aviso Legal', href: '/aviso-legal/' },
+        { label: 'Privacidad', href: '/politica-de-privacidad/' },
+        { label: 'Accesibilidad', href: '/accesibilidad/' },
+        { label: 'Mapa Web', href: '/mapa-web/' },
       ],
       rights: 'Todos los derechos reservados.',
     },
@@ -74,7 +74,7 @@ export const UI = {
             'Para usos industriales, agroforestales, de seguridad y defensa. Multirrotores, VTOL, Ala Fija, drones cautivos...',
           image: IMAGES.heroFixedWing,
           ctaLabel: '+ info',
-          ctaHref: '/contacto',
+          ctaHref: '/contacto/',
         },
         {
           eyebrow: 'CONSORCIOS EUROPEOS Y NACIONALES',
@@ -101,7 +101,7 @@ export const UI = {
           image: IMAGES.heroGlobalMap,
           showMetrics: true,
           ctaLabel: '+ info',
-          ctaHref: '/experiencia',
+          ctaHref: '/experiencia/',
         },
       ],
     },
@@ -132,13 +132,13 @@ export const UI = {
         title: 'Inspección de Plantas Fotovoltaicas',
         description:
           'Termografía aérea radiométrica bajo norma IEC TS 62446-3, detección de anomalías con IA, electroluminiscencia y trazabilidad de módulos con nuestro sistema ATOM.',
-        href: '/inspeccion-plantas-fotovoltaicas',
+        href: '/inspeccion-plantas-fotovoltaicas/',
       },
       {
         title: 'Fotogrametría',
         description:
           'Personal cualificado y procesamiento de altas prestaciones para ortomosaicos, modelos digitales de superficie, nubes de puntos y levantamientos 3D de alta precisión.',
-        href: '/proyectos/castillo-de-jadraque',
+        href: '/proyectos/castillo-de-jadraque/',
         ctaLabel: 'Ver caso real · Castillo de Jadraque',
       },
       {
@@ -150,7 +150,7 @@ export const UI = {
         title: 'Inspección de Infraestructuras',
         description:
           'Inspecciones visuales RGB y técnicas con drones en viaductos (apoyos de neopreno, pilas y tableros), grúas portuarias, aerogeneradores e infraestructuras industriales complejas.',
-        href: '/proyectos/viaducto-mayorazgo',
+        href: '/proyectos/viaducto-mayorazgo/',
         ctaLabel: 'Ver caso real · Viaducto Mayorazgo',
       },
       {
@@ -171,11 +171,11 @@ export const UI = {
       'Aerotools UAV — Drone engineering for industrial applications, R&D projects, and automated UAV inspections worldwide.',
     tagline: 'Drone Engineering for Industrial Applications',
     nav: [
-      { label: 'Solar PV', href: '/en/solar-pv-inspection' },
-      { label: 'ATOM', href: '/en/atom' },
-      { label: 'Experience', href: '/en/experience' },
+      { label: 'Solar PV', href: '/en/solar-pv-inspection/' },
+      { label: 'ATOM', href: '/en/atom/' },
+      { label: 'Experience', href: '/en/experience/' },
       { label: 'Services', href: '/en/#services' },
-      { label: 'Contact', href: '/en/contact' },
+      { label: 'Contact', href: '/en/contact/' },
     ],
     footer: {
       explore: 'Explore',
@@ -185,10 +185,10 @@ export const UI = {
         'Tell us which asset you need inspected or surveyed and our engineering team will get straight back to you.',
       ctaButton: 'Contact engineering',
       legal: [
-        { label: 'Legal Notice', href: '/en/legal-notice' },
-        { label: 'Privacy Policy', href: '/en/privacy-policy' },
-        { label: 'Accessibility', href: '/en/accessibility' },
-        { label: 'Sitemap', href: '/en/sitemap' },
+        { label: 'Legal Notice', href: '/en/legal-notice/' },
+        { label: 'Privacy Policy', href: '/en/privacy-policy/' },
+        { label: 'Accessibility', href: '/en/accessibility/' },
+        { label: 'Sitemap', href: '/en/sitemap/' },
       ],
       rights: 'All rights reserved.',
     },
@@ -204,7 +204,7 @@ export const UI = {
             'For industrial, agroforestry, security and defence applications. Multirotors, VTOL, Fixed-Wing, tethered drones...',
           image: IMAGES.heroFixedWing,
           ctaLabel: 'Learn more',
-          ctaHref: '/en/contact',
+          ctaHref: '/en/contact/',
         },
         {
           eyebrow: 'EUROPEAN & NATIONAL CONSORTIA',
@@ -231,7 +231,7 @@ export const UI = {
           image: IMAGES.heroGlobalMap,
           showMetrics: true,
           ctaLabel: 'Learn more',
-          ctaHref: '/en/experience',
+          ctaHref: '/en/experience/',
         },
       ],
     },
@@ -262,13 +262,13 @@ export const UI = {
         title: 'Solar PV Plant Inspection',
         description:
           'Radiometric aerial thermography under IEC TS 62446-3, AI anomaly classification, electroluminescence, and module traceability powered by ATOM.',
-        href: '/en/solar-pv-inspection',
+        href: '/en/solar-pv-inspection/',
       },
       {
         title: 'Photogrammetry',
         description:
           'Qualified engineering team and high-performance processing systems for orthomosaics, digital surface models, point clouds, and high-precision 3D surveys.',
-        href: '/en/projects/jadraque-castle',
+        href: '/en/projects/jadraque-castle/',
         ctaLabel: 'View case study · Jadraque Castle',
       },
       {
@@ -280,7 +280,7 @@ export const UI = {
         title: 'Infrastructure Inspection',
         description:
           'High-resolution RGB and technical drone inspections for viaducts (elastomeric bearings, piers, and decks), port cranes, wind turbines, and complex civil structures.',
-        href: '/en/projects/mayorazgo-viaduct',
+        href: '/en/projects/mayorazgo-viaduct/',
         ctaLabel: 'View case study · Mayorazgo Viaduct',
       },
       {
