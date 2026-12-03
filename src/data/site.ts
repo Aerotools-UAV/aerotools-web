@@ -24,7 +24,7 @@ export const SITE = {
     mwPre2026En: '18,614',
     mw2026Es: '7.600',
     mw2026En: '7,600',
-    plants: '471',
+    plants: '731',
     countries: '16',
     continents: 5,
     years: '10+',

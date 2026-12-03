@@ -89,7 +89,7 @@ export const UI = {
           eyebrow: 'CAPTURA DE DATOS, PROCESAMIENTO, ANÁLISIS, VISUALIZACIÓN DE RESULTADOS',
           title: 'Operaciones automatizadas con drones',
           description:
-            'Para la inspección y monitorización de activos industriales. Solar Fotovoltaica, Instalaciones eléctricas, cubiertas de naves, carreteras, puertos...',
+            'Para la inspección y monitorización de activos industriales: solar fotovoltaica, aerogeneradores, líneas eléctricas de Alta Tensión, cubiertas de naves, carreteras, puertos...',
           image: IMAGES.heroSolarPlant,
           ctaLabel: '+ info',
           ctaHref: '/#servicios',
@@ -97,7 +97,7 @@ export const UI = {
         {
           eyebrow: 'ALCANCE GLOBAL CON PARTNERS LOCALES Y PROCEDIMIENTOS ESTANDARIZADOS',
           title: 'Cobertura mundial de operaciones e inspecciones',
-          description: 'Más de 26.214 MW acumulados (7.600 MW solo en 2026) y 471 plantas inspeccionadas en 16 países de los 5 continentes.',
+          description: 'Más de 26.214 MW acumulados (7.600 MW solo en 2026) y 731 plantas inspeccionadas en 16 países de los 5 continentes.',
           image: IMAGES.heroGlobalMap,
           showMetrics: true,
           ctaLabel: '+ info',
@@ -219,7 +219,7 @@ export const UI = {
           eyebrow: 'DATA CAPTURE, PROCESSING, ANALYSIS & VISUALISATION',
           title: 'Automated drone operations',
           description:
-            'Inspection and monitoring of industrial assets: utility-scale solar PV plants, power lines, industrial rooftops, roads, ports...',
+            'For the inspection and monitoring of industrial assets: solar PV plants, wind turbines, high-voltage power lines, industrial rooftops, roads, ports...',
           image: IMAGES.heroSolarPlant,
           ctaLabel: 'Learn more',
           ctaHref: '/en/#services',
@@ -227,7 +227,7 @@ export const UI = {
         {
           eyebrow: 'GLOBAL REACH WITH LOCAL PARTNERS & STANDARDISED PROCEDURES',
           title: 'Worldwide operations & inspection coverage',
-          description: '26,214 MW inspected all-time (7,600 MW in 2026 alone) across 471 plants in 16 countries on 5 continents.',
+          description: '26,214 MW inspected all-time (7,600 MW in 2026 alone) across 731 plants in 16 countries on 5 continents.',
           image: IMAGES.heroGlobalMap,
           showMetrics: true,
           ctaLabel: 'Learn more',
