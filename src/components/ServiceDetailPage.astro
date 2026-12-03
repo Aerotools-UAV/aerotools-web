@@ -27,8 +27,8 @@ const deliverablesTitle = isEs ? service.deliverablesTitleEs : service.deliverab
 const deliverables = isEs ? service.deliverablesEs : service.deliverablesEn;
 const contactParam = encodeURIComponent(isEs ? service.contactServiceEs : service.contactServiceEn);
 const contactHref = isEs
-  ? `/contacto?servicio=${contactParam}`
-  : `/en/contact?service=${contactParam}`;
+  ? `/contacto/?servicio=${contactParam}`
+  : `/en/contact/?service=${contactParam}`;
 
 const serviceSchema = {
   '@context': 'https://schema.org',
@@ -89,7 +89,7 @@ const serviceSchema = {
             {isEs ? 'Solicitar propuesta técnica' : 'Request technical proposal'}
           </a>
           <a
-            href={isEs ? '/experiencia' : '/en/experience'}
+            href={isEs ? '/experiencia/' : '/en/experience/'}
             class="inline-flex items-center px-5 py-3.5 rounded-xl bg-white/[0.06] hover:bg-white/[0.12] border border-white/15 text-white text-sm font-semibold transition-all"
           >
             {isEs ? 'Ver experiencia internacional' : 'View global track record'}
@@ -155,7 +155,7 @@ const serviceSchema = {
             </p>
           </div>
           <a
-            href={isEs ? '/atom' : '/en/atom'}
+            href={isEs ? '/atom/' : '/en/atom/'}
             class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-white/[0.06] hover:bg-brand-accent/20 border border-white/15 hover:border-brand-accent/50 text-white text-sm font-semibold transition-all shrink-0"
           >
             <span>{isEs ? 'Conocer plataforma ATOM' : 'Explore ATOM platform'}</span>
