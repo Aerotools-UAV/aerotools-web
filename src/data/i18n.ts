@@ -68,6 +68,24 @@ export const UI = {
       slidesLabel: 'Diapositivas',
       slides: [
         {
+          eyebrow: 'INSPECCIÓN INDUSTRIAL Y SOLAR FOTOVOLTAICA',
+          title: 'Inspección de plantas fotovoltaicas e infraestructuras con drones',
+          description:
+            'Termografía aérea radiométrica, inspección visual de alta resolución y plataforma propia ATOM para plantas solares e infraestructuras industriales.',
+          image: IMAGES.heroSolarPlant,
+          ctaLabel: '+ info',
+          ctaHref: '/inspeccion-plantas-fotovoltaicas/',
+        },
+        {
+          eyebrow: 'CAPTURA DE DATOS, PROCESAMIENTO, ANÁLISIS, VISUALIZACIÓN DE RESULTADOS',
+          title: 'Operaciones automatizadas con drones',
+          description:
+            'Para la inspección y monitorización de activos industriales: solar fotovoltaica, aerogeneradores, líneas eléctricas de Alta Tensión, cubiertas de naves, carreteras, puertos...',
+          image: IMAGES.dronAerotools,
+          ctaLabel: '+ info',
+          ctaHref: '/#servicios',
+        },
+        {
           eyebrow: 'DRONES Y SISTEMAS EMBARCADOS',
           title: 'Fusión de tecnologías transversales',
           description:
@@ -84,15 +102,6 @@ export const UI = {
           image: IMAGES.heroIdDrone,
           ctaLabel: '+ info',
           ctaHref: '/#proyectos',
-        },
-        {
-          eyebrow: 'CAPTURA DE DATOS, PROCESAMIENTO, ANÁLISIS, VISUALIZACIÓN DE RESULTADOS',
-          title: 'Operaciones automatizadas con drones',
-          description:
-            'Para la inspección y monitorización de activos industriales: solar fotovoltaica, aerogeneradores, líneas eléctricas de Alta Tensión, cubiertas de naves, carreteras, puertos...',
-          image: IMAGES.heroSolarPlant,
-          ctaLabel: '+ info',
-          ctaHref: '/#servicios',
         },
         {
           eyebrow: 'ALCANCE GLOBAL CON PARTNERS LOCALES Y PROCEDIMIENTOS ESTANDARIZADOS',
@@ -198,6 +207,24 @@ export const UI = {
       slidesLabel: 'Slides',
       slides: [
         {
+          eyebrow: 'INDUSTRIAL & SOLAR PV DRONE INSPECTION',
+          title: 'Solar PV plant & infrastructure inspection with drones',
+          description:
+            'Radiometric aerial thermography, high-resolution visual inspection, and our proprietary ATOM platform for utility-scale solar plants and industrial infrastructure.',
+          image: IMAGES.heroSolarPlant,
+          ctaLabel: 'Learn more',
+          ctaHref: '/en/solar-pv-inspection/',
+        },
+        {
+          eyebrow: 'DATA CAPTURE, PROCESSING, ANALYSIS & VISUALISATION',
+          title: 'Automated drone operations',
+          description:
+            'For the inspection and monitoring of industrial assets: solar PV plants, wind turbines, high-voltage power lines, industrial rooftops, roads, ports...',
+          image: IMAGES.dronAerotools,
+          ctaLabel: 'Learn more',
+          ctaHref: '/en/#services',
+        },
+        {
           eyebrow: 'DRONES & ONBOARD SYSTEMS',
           title: 'Fusion of cross-cutting technologies',
           description:
@@ -214,15 +241,6 @@ export const UI = {
           image: IMAGES.heroIdDrone,
           ctaLabel: 'Learn more',
           ctaHref: '/en/#projects',
-        },
-        {
-          eyebrow: 'DATA CAPTURE, PROCESSING, ANALYSIS & VISUALISATION',
-          title: 'Automated drone operations',
-          description:
-            'For the inspection and monitoring of industrial assets: solar PV plants, wind turbines, high-voltage power lines, industrial rooftops, roads, ports...',
-          image: IMAGES.heroSolarPlant,
-          ctaLabel: 'Learn more',
-          ctaHref: '/en/#services',
         },
         {
           eyebrow: 'GLOBAL REACH WITH LOCAL PARTNERS & STANDARDISED PROCEDURES',
