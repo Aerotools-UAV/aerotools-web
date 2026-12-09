@@ -6,11 +6,17 @@ import { SITE } from '../data/site';
 import { getAlternatePath, UI, type Lang } from '../data/i18n';
 import '../styles/global.css';
 
+interface BreadcrumbItem {
+  name: string;
+  href: string;
+}
+
 interface Props {
   title: string;
   description?: string;
   lang?: Lang;
   schema?: Record<string, unknown> | Array<Record<string, unknown>>;
+  breadcrumbs?: BreadcrumbItem[];
   noindex?: boolean;
 }
 
@@ -19,17 +25,19 @@ const {
   lang = 'es',
   description = UI[lang].defaultDescription,
   schema,
+  breadcrumbs,
   noindex = false,
 } = Astro.props;
 
 const t = UI[lang];
-const fullTitle = `${title} - ${SITE.name}`;
+const fullTitle = title.includes('Aerotools') ? title : `${title} | Aerotools`;
 const baseUrl = Astro.site ?? new URL(SITE.url);
 const withSlash = (p: string) => (p.endsWith('/') ? p : `${p}/`);
 const absUrl = (p: string) => new URL(withSlash(p), baseUrl).toString();
 const canonicalUrl = absUrl(Astro.url.pathname);
 const esHref = absUrl(getAlternatePath(Astro.url.pathname, 'es'));
 const enHref = absUrl(getAlternatePath(Astro.url.pathname, 'en'));
+const isHome = Astro.url.pathname === '/' || Astro.url.pathname === '/en' || Astro.url.pathname === '/en/';
 
 const organizationSchema = {
   '@context': 'https://schema.org',
@@ -51,8 +59,49 @@ const organizationSchema = {
   ],
 };
 
+const webSiteSchema = isHome
+  ? {
+      '@context': 'https://schema.org',
+      '@type': 'WebSite',
+      name: SITE.name,
+      url: SITE.url,
+      inLanguage: lang === 'es' ? 'es-ES' : 'en-GB',
+      publisher: {
+        '@type': 'Organization',
+        name: SITE.legalName,
+        url: SITE.url,
+      },
+    }
+  : null;
+
+const defaultBreadcrumbs: BreadcrumbItem[] = [
+  { name: lang === 'es' ? 'Inicio' : 'Home', href: lang === 'es' ? '/' : '/en/' },
+  { name: title, href: withSlash(Astro.url.pathname) },
+];
+
+const effectiveBreadcrumbs = !isHome && !noindex ? breadcrumbs ?? defaultBreadcrumbs : null;
+const breadcrumbSchema = effectiveBreadcrumbs
+  ? {
+      '@context': 'https://schema.org',
+      '@type': 'BreadcrumbList',
+      itemListElement: effectiveBreadcrumbs.map((item, idx) => ({
+        '@type': 'ListItem',
+        position: idx + 1,
+        name: item.name,
+        item: item.href.includes('#')
+          ? new URL(item.href, baseUrl).toString()
+          : absUrl(item.href),
+      })),
+    }
+  : null;
+
 const extraSchemas = schema ? (Array.isArray(schema) ? schema : [schema]) : [];
-const allSchemas = [organizationSchema, ...extraSchemas];
+const allSchemas = [
+  organizationSchema,
+  ...(webSiteSchema ? [webSiteSchema] : []),
+  ...(breadcrumbSchema ? [breadcrumbSchema] : []),
+  ...extraSchemas,
+];
 ---
 
 <!doctype html>

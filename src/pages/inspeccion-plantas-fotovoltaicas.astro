@@ -46,7 +46,7 @@ const capabilities = [
 const faqs = [
   {
     q: '¿Bajo qué normativa realiza Aerotools las inspecciones termográficas de plantas fotovoltaicas?',
-    a: 'Aerotools ejecuta sus inspecciones termográficas aéreas siguiendo los requisitos técnicos de la norma internacional IEC TS 62446-3, con procedimientos estandarizados, operador UAS habilitado por AESA y sistemas de gestión certificados ISO.',
+    a: 'Aerotools ejecuta sus inspecciones termográficas aéreas siguiendo los requisitos técnicos de la norma internacional IEC TS 62446-3, con procedimientos estandarizados y como operador UAS habilitado en UE y UK.',
   },
   {
     q: '¿Puede Aerotools inspeccionar grandes plantas solares utility-scale e internacionales?',
@@ -111,16 +111,34 @@ const serviceSchema = [
       <div class="max-w-3xl space-y-6">
         <div class="atom-pill">
           <span class="live-fleet-dot"></span>
-          <span>Norma IEC TS 62446-3 · Operador AESA · ISO</span>
+          <span>Norma IEC TS 62446-3 · Operador UAS habilitado (UE y UK)</span>
         </div>
         <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold leading-tight text-white">
           Inspección de <span class="text-gradient-animated">Plantas Fotovoltaicas</span> con Drones
         </h1>
-        <p class="text-base sm:text-lg text-white/75 leading-relaxed">
-          Termografía aérea radiométrica, inspección visual RGB, electroluminiscencia y análisis automatizado
-          con Inteligencia Artificial a través de nuestra plataforma <strong class="text-white">ATOM</strong>,
-          para maximizar el rendimiento y la vida útil de parques solares utility-scale y cubiertas industriales.
+        <p class="text-base sm:text-lg text-white/80 leading-relaxed">
+          Termografía aérea de módulos, termografía de cajas de conexión, inversores y conexiones MC4, con
+          procedimientos y plataforma propia <strong class="text-white">ATOM</strong> para maximizar el rendimiento y
+          la vida útil de plantas de todos los tamaños y configuraciones (suelo utility-scale, cubiertas industriales
+          autoconsumo).
         </p>
+        <ul class="space-y-2 text-sm sm:text-base text-white/75 leading-relaxed">
+          <li class="flex items-start gap-2.5">
+            <span class="w-1.5 h-1.5 rounded-full bg-[#EE763C] mt-2.5 shrink-0"></span>
+            <span>Inspecciones de módulos aplicando otras técnicas: Visual RGB de alta resolución, electroluminiscencia.</span>
+          </li>
+          <li class="flex items-start gap-2.5">
+            <span class="w-1.5 h-1.5 rounded-full bg-[#EE763C] mt-2.5 shrink-0"></span>
+            <span>Trazabilidad de módulos con lectura automatizada de números de serie.</span>
+          </li>
+          <li class="flex items-start gap-2.5">
+            <span class="w-1.5 h-1.5 rounded-full bg-[#EE763C] mt-2.5 shrink-0"></span>
+            <span>
+              Análisis automatizado reforzado con Modelos IA fundacionales propios integrados en nuestra plataforma
+              <strong class="text-white">ATOM</strong>.
+            </span>
+          </li>
+        </ul>
         <div class="flex flex-wrap gap-4 pt-2">
           <a href="/contacto/?servicio=Inspecci%C3%B3n+de+Plantas+Fotovoltaicas" class="glass-button-cta">Solicitar presupuesto</a>
           <a
@@ -133,7 +151,7 @@ const serviceSchema = [
       </div>
 
       <!-- Certifications & KPIs strip -->
-      <div class="mt-14 grid grid-cols-2 lg:grid-cols-4 gap-4">
+      <div class="mt-14 grid grid-cols-1 sm:grid-cols-3 gap-4">
         {SITE.certifications.map((c) => (
           <div class="glass-panel p-4 sm:p-5">
             <p class="font-mono text-sm font-bold text-brand-accent">{c.code}</p>

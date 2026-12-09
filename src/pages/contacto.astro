@@ -148,6 +148,29 @@ import { SITE } from '../data/site';
             ></textarea>
           </div>
 
+          <div class="rounded-xl bg-white/[0.03] border border-white/10 p-4 space-y-2.5">
+            <label for="privacidad" class="flex items-start gap-3 text-xs sm:text-sm text-white/85 cursor-pointer">
+              <input
+                id="privacidad"
+                name="privacidad"
+                type="checkbox"
+                required
+                class="mt-0.5 h-4 w-4 shrink-0 rounded border-white/25 bg-[#0B0B0B] text-[#EE763C] accent-[#EE763C] focus:ring-[#EE763C]"
+              />
+              <span>
+                He leído y acepto la{' '}
+                <a href="/politica-de-privacidad/" class="text-brand-accent font-semibold hover:underline">
+                  Política de Privacidad
+                </a>{' '}
+                para el tratamiento de esta consulta. <span class="text-brand-accent">*</span>
+              </span>
+            </label>
+            <p class="text-[11px] leading-relaxed text-white/55">
+              <strong class="text-white/75">Información básica de protección de datos:</strong> Responsable: {SITE.legalName}. Finalidad: gestionar su consulta técnica o solicitud de presupuesto. Legitimación: consentimiento expreso del interesado. Destinatarios: no se ceden datos a terceros salvo obligación legal. Derechos: acceso, rectificación y supresión en{' '}
+              <a href={`mailto:${SITE.email}`} class="underline hover:text-white">{SITE.email}</a>.
+            </p>
+          </div>
+
           <div id="contact-status" class="hidden rounded-xl px-4 py-3 text-sm font-medium" role="status" aria-live="polite"></div>
 
           <button

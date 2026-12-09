@@ -173,7 +173,17 @@ const caseSchema = {
 };
 ---
 
-<Layout title={copy.pageTitle} lang={lang} description={copy.pageDescription} schema={caseSchema}>
+<Layout
+  title={copy.pageTitle}
+  lang={lang}
+  description={copy.pageDescription}
+  schema={caseSchema}
+  breadcrumbs={[
+    { name: copy.breadcrumbRoot, href: copy.breadcrumbRootHref },
+    { name: copy.breadcrumbSection, href: copy.breadcrumbSectionHref },
+    { name: copy.breadcrumbCurrent, href: isEs ? '/proyectos/castillo-de-jadraque/' : '/en/projects/jadraque-castle/' },
+  ]}
+>
   <!-- Hero -->
   <section class="relative py-16 lg:py-24 bg-[#050505] bg-tech-grid overflow-hidden border-b border-white/10">
     <div class="pointer-events-none absolute -top-24 right-0 w-[460px] h-[460px] rounded-full bg-[#EE763C]/12 blur-[130px]"></div>

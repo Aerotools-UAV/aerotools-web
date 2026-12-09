@@ -27,7 +27,7 @@ export const SITE = {
     plants: '731',
     countries: '16',
     continents: 5,
-    years: '10+',
+    years: '13+',
     foundedYear: 2013,
   },
   regions: [
@@ -64,8 +64,7 @@ export const SITE = {
   ],
   certifications: [
     { code: 'IEC TS 62446-3', labelEs: 'Termografía aérea fotovoltaica', labelEn: 'PV Aerial Thermography Standard' },
-    { code: 'AESA', labelEs: 'Operador UAS habilitado', labelEn: 'Licensed UAS Operator' },
-    { code: 'ISO', labelEs: 'Sistemas de gestión certificados', labelEn: 'Certified Management Systems' },
+    { code: 'AESA', labelEs: 'Operador UAS habilitado en UE y UK', labelEn: 'Authorised UAS Operator (EU & UK)' },
     { code: 'PYME Innovadora', labelEs: 'Ministerio de Ciencia e Innovación', labelEn: 'Innovative SME Seal (Spain)' },
   ],
   socials: [

@@ -28,6 +28,32 @@ import { SITE } from '../../data/site';
         <li><strong class="text-white">Email:</strong> {SITE.email}</li>
       </ul>
 
+      <h2 class="text-2xl font-bold text-white pt-4">Purpose &amp; Legal Basis</h2>
+      <ul class="list-disc pl-6 space-y-2">
+        <li>
+          <strong class="text-white">Technical enquiries &amp; B2B quotations:</strong> handling requests submitted via our
+          contact form, email, or business telephone. <em class="text-white/75">Legal basis:</em> your explicit consent
+          (Art. 6(1)(a) GDPR) and pre-contractual steps taken at your request (Art. 6(1)(b) GDPR).
+        </li>
+        <li>
+          <strong class="text-white">Direct engineering follow-up:</strong> strictly limited to responding to your enquiry;
+          we do not send automated marketing mailings without prior consent.
+        </li>
+      </ul>
+
+      <h2 class="text-2xl font-bold text-white pt-4">Recipients, Infrastructure &amp; Processors</h2>
+      <p>
+        Personal data is never sold or disclosed to third parties except where required by law. Website hosting and contact
+        form delivery rely on technical infrastructure providers (<strong class="text-white">Cloudflare Pages / Workers</strong>
+        and corporate email systems) operating under GDPR-compliant safeguards.
+      </p>
+
+      <h2 class="text-2xl font-bold text-white pt-4">Privacy-First Web Analytics</h2>
+      <p>
+        This website uses <strong class="text-white">Cloudflare Web Analytics</strong> to measure aggregated traffic and
+        performance metrics without third-party advertising cookies or cross-site tracking.
+      </p>
+
       <h2 class="text-2xl font-bold text-white pt-4">Your Data Rights</h2>
       <p>You have the right to access, rectify, erase, restrict, object to the processing of, and request portability of your personal data.</p>
       <p>
@@ -36,11 +62,13 @@ import { SITE } from '../../data/site';
         You also have the right to lodge a complaint with the Spanish Data Protection Agency (AEPD).
       </p>
 
-      <h2 class="text-2xl font-bold text-white pt-4">Legal Basis &amp; Retention</h2>
+      <h2 class="text-2xl font-bold text-white pt-4">Retention &amp; Security</h2>
       <p>
-        Personal data is processed based on your explicit consent and retained only for as long as necessary to fulfil
-        the purpose for which it was collected or until you request its deletion.
+        This website uses HTTPS (SSL/TLS) encryption in transit. Personal data is retained only for as long as necessary
+        to process your enquiry and comply with applicable statutory or pre-contractual periods, or until you withdraw
+        consent via <a href={`mailto:${SITE.email}`} class="text-brand-accent font-semibold hover:underline">{SITE.email}</a>.
       </p>
+      <p class="text-xs text-white/50 pt-2">Last reviewed: December 2026.</p>
     </div>
   </article>
 </Layout>

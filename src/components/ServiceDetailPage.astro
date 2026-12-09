@@ -42,9 +42,15 @@ const serviceSchema = {
   },
   areaServed: SITE.regions.flatMap((r) => (isEs ? r.countriesEs : r.countriesEn)),
 };
+
+const breadcrumbs = [
+  { name: isEs ? 'Inicio' : 'Home', href: isEs ? '/' : '/en/' },
+  { name: isEs ? 'Servicios' : 'Services', href: isEs ? '/#servicios' : '/en/#services' },
+  { name: title, href: isEs ? `/servicios/${service.slugEs}/` : `/en/services/${service.slugEn}/` },
+];
 ---
 
-<Layout title={title} lang={lang} description={description} schema={serviceSchema}>
+<Layout title={title} lang={lang} description={description} schema={serviceSchema} breadcrumbs={breadcrumbs}>
   <!-- Hero -->
   <section class="relative py-18 lg:py-24 bg-[#050505] bg-tech-grid overflow-hidden border-b border-white/10">
     <Image
@@ -242,8 +248,8 @@ const serviceSchema = {
           </h2>
           <p class="text-sm sm:text-base text-white/70">
             {isEs
-              ? `Operamos en ${SITE.metrics.countries} países con procedimientos certificados y equipo propio.`
-              : `We operate across ${SITE.metrics.countries} countries with certified procedures and our own engineering team.`}
+              ? `Operamos en ${SITE.metrics.countries} países con procedimientos estandarizados y equipo propio.`
+              : `We operate across ${SITE.metrics.countries} countries with standardised procedures and our own engineering team.`}
           </p>
         </div>
         <a href={contactHref} class="glass-button-cta shrink-0">

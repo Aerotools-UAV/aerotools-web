@@ -46,7 +46,7 @@ const capabilities = [
 const faqs = [
   {
     q: 'Which international standard does Aerotools follow for PV aerial thermography?',
-    a: 'Aerotools conducts aerial thermographic inspections in accordance with IEC TS 62446-3, operated by an AESA-licensed UAS operator under certified ISO quality management systems.',
+    a: 'Aerotools conducts aerial thermographic inspections in accordance with IEC TS 62446-3, using standardised procedures as an authorised UAS operator in the EU and the UK.',
   },
   {
     q: 'Can Aerotools inspect large utility-scale solar farms internationally?',
@@ -111,16 +111,33 @@ const serviceSchema = [
       <div class="max-w-3xl space-y-6">
         <div class="atom-pill">
           <span class="live-fleet-dot"></span>
-          <span>IEC TS 62446-3 · AESA Licensed Operator · ISO</span>
+          <span>IEC TS 62446-3 · Authorised UAS Operator (EU &amp; UK)</span>
         </div>
         <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold leading-tight text-white">
           <span class="text-gradient-animated">Solar PV Plant</span> Drone Inspections
         </h1>
-        <p class="text-base sm:text-lg text-white/75 leading-relaxed">
-          Radiometric aerial thermography, high-resolution RGB mapping, electroluminescence, and AI-powered
-          anomaly classification through our proprietary <strong class="text-white">ATOM</strong> platform—built
-          for utility-scale solar farms and industrial rooftops worldwide.
+        <p class="text-base sm:text-lg text-white/80 leading-relaxed">
+          Aerial thermography of PV modules, combiner boxes, inverters, and MC4 connectors using our proprietary
+          procedures and <strong class="text-white">ATOM</strong> platform to maximise performance and lifespan across
+          plants of all sizes and layouts (utility-scale ground-mounted, industrial self-consumption rooftops).
         </p>
+        <ul class="space-y-2 text-sm sm:text-base text-white/75 leading-relaxed">
+          <li class="flex items-start gap-2.5">
+            <span class="w-1.5 h-1.5 rounded-full bg-[#EE763C] mt-2.5 shrink-0"></span>
+            <span>Module inspections using additional techniques: high-resolution RGB visual inspection and electroluminescence.</span>
+          </li>
+          <li class="flex items-start gap-2.5">
+            <span class="w-1.5 h-1.5 rounded-full bg-[#EE763C] mt-2.5 shrink-0"></span>
+            <span>Module traceability through automated serial-number reading.</span>
+          </li>
+          <li class="flex items-start gap-2.5">
+            <span class="w-1.5 h-1.5 rounded-full bg-[#EE763C] mt-2.5 shrink-0"></span>
+            <span>
+              Automated analysis enhanced by proprietary foundational AI models integrated into our
+              <strong class="text-white">ATOM</strong> platform.
+            </span>
+          </li>
+        </ul>
         <div class="flex flex-wrap gap-4 pt-2">
           <a href="/en/contact/?service=Solar+PV+Plant+Inspection" class="glass-button-cta">Request a quote</a>
           <a
@@ -132,7 +149,7 @@ const serviceSchema = [
         </div>
       </div>
 
-      <div class="mt-14 grid grid-cols-2 lg:grid-cols-4 gap-4">
+      <div class="mt-14 grid grid-cols-1 sm:grid-cols-3 gap-4">
         {SITE.certifications.map((c) => (
           <div class="glass-panel p-4 sm:p-5">
             <p class="font-mono text-sm font-bold text-brand-accent">{c.code}</p>
