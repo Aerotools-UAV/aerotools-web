@@ -196,7 +196,7 @@ export const SERVICES_CATALOG: ServiceCardItem[] = [
     hrefEs: '/servicios/vigilancia-conservacion/',
     hrefEn: '/en/services/surveillance-conservation/',
     icon: 'surveillance',
-    image: IMAGES.base9,
+    image: IMAGES.vigilanciaDroneDock,
     badgeEs: 'Monitorización ambiental',
     badgeEn: 'Environmental monitoring',
     titleEs: 'Vigilancia y Conservación',
@@ -679,7 +679,7 @@ export const SERVICE_DETAILS: Record<string, ServiceDetailContent> = {
       'Desplegamos sistemas UAS con cámaras estabilizadas de gran zoom y visión térmica nocturna/diurna para apoyar la protección del medio ambiente, el seguimiento de fauna sin perturbación y la vigilancia de grandes recintos o zonas remotas.',
     heroDescEn:
       'We deploy UAS equipped with stabilised high-zoom optical and day/night thermal cameras to support environmental protection, non-intrusive wildlife monitoring, and wide-area perimeter surveillance.',
-    heroImage: IMAGES.base9,
+    heroImage: IMAGES.vigilanciaDroneDock,
     kpisEs: [
       { label: 'Capacidad', value: 'Óptico largo alcance + Térmico' },
       { label: 'Operativa', value: 'Diurna y nocturna' },
