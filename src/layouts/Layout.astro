@@ -170,5 +170,53 @@ const allSchemas = [
     </main>
 
     <Footer lang={lang} />
+
+    <script>
+      /** Prevent casual right-click saving, dragging and video download controls on media elements. */
+      const w = window as Window & { __aerotoolsMediaGuard?: boolean };
+      if (!w.__aerotoolsMediaGuard) {
+        w.__aerotoolsMediaGuard = true;
+
+        const isProtectedMedia = (target: EventTarget | null): Element | null => {
+          if (!(target instanceof Element)) return null;
+          // Preserve native right-click orbit/pan controls on interactive WebGL/3D canvases
+          if (target.closest('canvas, #aerotools-globe')) return null;
+          return target.closest('img, picture, video');
+        };
+
+        document.addEventListener(
+          'contextmenu',
+          (e) => {
+            if (isProtectedMedia(e.target)) {
+              e.preventDefault();
+            }
+          },
+          true,
+        );
+
+        document.addEventListener(
+          'dragstart',
+          (e) => {
+            if (isProtectedMedia(e.target)) {
+              e.preventDefault();
+            }
+          },
+          true,
+        );
+      }
+
+      const hardenMediaElements = () => {
+        document.querySelectorAll<HTMLImageElement>('img').forEach((img) => {
+          img.draggable = false;
+        });
+        document.querySelectorAll<HTMLVideoElement>('video').forEach((vid) => {
+          vid.setAttribute('controlsList', 'nodownload noremoteplayback');
+          vid.disablePictureInPicture = true;
+        });
+      };
+
+      document.addEventListener('astro:page-load', hardenMediaElements);
+      hardenMediaElements();
+    </script>
   </body>
 </html>
