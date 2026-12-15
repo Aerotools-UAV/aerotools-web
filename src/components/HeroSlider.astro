@@ -80,6 +80,9 @@ const globalStats = isEs
                   </div>
                 ))}
               </div>
+              <p class="text-[11px] font-mono text-white/50">
+                {isEs ? SITE.metrics.cutoffNoteEs : SITE.metrics.cutoffNoteEn}
+              </p>
             )}
             <div class="pt-2 flex flex-wrap gap-4">
               <a href={slide.ctaHref} class="glass-button-cta">

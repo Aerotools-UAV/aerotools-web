@@ -54,7 +54,7 @@ const faqs = [
   },
   {
     q: '¿Qué entregables recibe el equipo de Operación y Mantenimiento (O&M)?',
-    a: 'Los resultados se entregan en la plataforma ATOM sobre el Modelo Digital GIS de la planta (construido a partir de los planos DWG/PDF del cliente): imágenes radiométricas y RGB originales con el GSD exigido por la IEC TS 62446-3, inventario clasificado de anomalías por severidad, informes técnicos y datos exportables.',
+    a: 'Los resultados se entregan en la plataforma ATOM sobre el Modelo Digital GIS de la planta, con la geolocalización de cada anomalía y su correspondiente identificación por su nombre en planta, además de informes generales y unitarios por anomalía e inventario clasificado por severidad. Posible acceso a ATOM Field App para gestionar las anomalías y sus acciones en campo.',
   },
   {
     q: '¿Ofrecéis trazabilidad individual de módulos y electroluminiscencia?',
@@ -197,7 +197,7 @@ const serviceSchema = [
       <div class="lg:col-span-6 space-y-5">
         <div class="atom-pill">Entregables O&amp;M</div>
         <h2 class="text-3xl sm:text-4xl font-extrabold text-white">
-          Del vuelo a decisiones accionables en campo
+          Del vuelo a soluciones prácticas sobre el terreno
         </h2>
         <p class="text-white/70 leading-relaxed">
           Cada inspección se consolida en nuestro entorno GIS <strong class="text-white">ATOM</strong>,
@@ -206,11 +206,11 @@ const serviceSchema = [
         </p>
         <ul class="space-y-3 text-sm sm:text-base text-white/80">
           {[
-            'Modelo Digital GIS generado a partir de los planos DWG/PDF de la planta del cliente.',
+            'Modelo Digital GIS generado a partir de los planos DWG/PDF de la planta, con geolocalización de cada anomalía y su identificación por su nombre en planta.',
             'Imágenes térmicas radiométricas y RGB originales cumpliendo el GSD de la norma IEC TS 62446-3 (sin pérdida de precisión por ortofoto).',
-            'Inventario geolocalizado de anomalías por módulo (hotspots, diodos, strings, seguidores) con severidad.',
-            'Informes técnicos estructurados bajo IEC TS 62446-3 y tablas/datos exportables para O&M.',
-            'App móvil/tablet ATOM Field App 100 % offline para localizar y verificar reparaciones en campo sin cobertura.',
+            'Inventario clasificado de anomalías por severidad (hotspots, diodos, strings, seguidores) e informes generales y unitarios por anomalía.',
+            'Datos y tablas exportables estructurados bajo IEC TS 62446-3 para integrar en flujos de Operación y Mantenimiento (O&M).',
+            'Posible acceso a ATOM Field App (móvil/tablet, 100 % offline) para gestionar las anomalías y sus acciones en campo sin cobertura.',
           ].map((item) => (
             <li class="flex items-start gap-3">
               <span class="mt-1 w-5 h-5 rounded-md bg-brand-accent/15 border border-brand-accent/40 text-brand-accent flex items-center justify-center shrink-0">✓</span>

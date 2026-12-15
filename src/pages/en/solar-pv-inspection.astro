@@ -54,7 +54,7 @@ const faqs = [
   },
   {
     q: 'What deliverables do O&M teams receive?',
-    a: 'All results are delivered inside our ATOM platform over the plant’s GIS Digital Twin (built from the client’s DWG/PDF drawings): native radiometric thermal and RGB images complying with IEC TS 62446-3 GSD requirements, classified anomaly inventories, technical reports, and exportable O&M data.',
+    a: 'Results are delivered inside the ATOM platform on the plant’s GIS Digital Twin, with the geolocation of each anomaly together with its exact on-site identifier in the plant, as well as general and per-anomaly unit reports and an inventory classified by severity. Optional access to ATOM Field App can be included to manage anomalies and field actions on site.',
   },
   {
     q: 'Do you provide individual module traceability and electroluminescence?',
@@ -195,7 +195,7 @@ const serviceSchema = [
       <div class="lg:col-span-6 space-y-5">
         <div class="atom-pill">O&amp;M Deliverables</div>
         <h2 class="text-3xl sm:text-4xl font-extrabold text-white">
-          From aerial capture to actionable field maintenance
+          From aerial capture to practical solutions in the field
         </h2>
         <p class="text-white/70 leading-relaxed">
           Every inspection is delivered in our <strong class="text-white">ATOM</strong> GIS environment,
@@ -204,11 +204,11 @@ const serviceSchema = [
         </p>
         <ul class="space-y-3 text-sm sm:text-base text-white/80">
           {[
-            'GIS Digital Twin built directly from the client’s plant DWG/PDF engineering drawings.',
+            'GIS Digital Twin built from the plant’s DWG/PDF drawings, showing the geolocation of each anomaly and its exact on-site plant identifier.',
             'Native radiometric thermal and RGB frames meeting IEC TS 62446-3 GSD (no orthomosaic degradation).',
-            'Interactive per-module geolocated anomaly inventory (hotspots, diodes, strings, trackers) with severity.',
-            'Structured IEC TS 62446-3 technical reports and exportable O&M datasets.',
-            '100% offline ATOM Field App for mobile/tablet GPS-guided field repairs without cellular signal.',
+            'Severity-classified anomaly inventory (hotspots, diodes, strings, trackers) with both general reports and per-anomaly unit reports.',
+            'Structured IEC TS 62446-3 datasets and exportable tables for O&M workflows.',
+            'Optional access to 100% offline ATOM Field App (mobile/tablet) to manage anomalies and corrective field actions without cellular signal.',
           ].map((item) => (
             <li class="flex items-start gap-3">
               <span class="mt-1 w-5 h-5 rounded-md bg-brand-accent/15 border border-brand-accent/40 text-brand-accent flex items-center justify-center shrink-0">✓</span>

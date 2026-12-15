@@ -29,6 +29,8 @@ export const SITE = {
     continents: 5,
     years: '13+',
     foundedYear: 2013,
+    cutoffNoteEs: 'Cifras acumuladas por campañas (2013–2026), con cierre anual del ejercicio fijado al 31/12/2026.',
+    cutoffNoteEn: 'Cumulative figures across inspection campaigns (2013–2026), with the annual cut-off date set at 31/12/2026.',
   },
   regions: [
     {
