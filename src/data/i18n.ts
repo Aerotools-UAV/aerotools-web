@@ -116,24 +116,24 @@ export const UI = {
     },
     projects: [
       {
-        title: 'ATOM - CDTI',
+        title: 'INDAI',
         category: 'I+D · Inspección Inteligente',
-        image: IMAGES.proyectoAtomCdti,
+        image: IMAGES.proyectoIndai,
       },
       {
-        title: 'E-Fly',
-        category: 'I+D · Eficiencia y Vuelo',
+        title: 'ATOM@EDGE',
+        category: 'I+D · Inspección Inteligente',
         image: IMAGES.tecnicoPlanta,
       },
       {
-        title: 'MAT Taludes',
-        category: 'I+D · Monitorización Geotécnica',
-        image: IMAGES.proyectoMatTaludes,
+        title: 'SORUS',
+        category: 'I+D · 6G – B5G – RIS',
+        image: IMAGES.proyectoSorus,
       },
       {
-        title: 'Carreteras',
-        category: 'I+D · Infraestructuras Viarias',
-        image: IMAGES.proyectoCarreteras,
+        title: 'AI@EDGE',
+        category: 'I+D · 5G – IA',
+        image: IMAGES.proyectoAiEdge,
       },
     ],
     operations: [
@@ -255,24 +255,24 @@ export const UI = {
     },
     projects: [
       {
-        title: 'ATOM - CDTI',
+        title: 'INDAI',
         category: 'R&D · Intelligent Inspection',
-        image: IMAGES.proyectoAtomCdti,
+        image: IMAGES.proyectoIndai,
       },
       {
-        title: 'E-Fly',
-        category: 'R&D · Flight Efficiency',
+        title: 'ATOM@EDGE',
+        category: 'R&D · Intelligent Inspection',
         image: IMAGES.tecnicoPlanta,
       },
       {
-        title: 'MAT Taludes',
-        category: 'R&D · Geotechnical Monitoring',
-        image: IMAGES.proyectoMatTaludes,
+        title: 'SORUS',
+        category: 'R&D · 6G – B5G – RIS',
+        image: IMAGES.proyectoSorus,
       },
       {
-        title: 'Roads & Highways',
-        category: 'R&D · Road Infrastructure',
-        image: IMAGES.proyectoCarreteras,
+        title: 'AI@EDGE',
+        category: 'R&D · 5G – AI',
+        image: IMAGES.proyectoAiEdge,
       },
     ],
     operations: [

@@ -3,6 +3,7 @@ import { Image } from 'astro:assets';
 import Layout from '../../layouts/Layout.astro';
 import HeroSlider from '../../components/HeroSlider.astro';
 import ServicesGrid from '../../components/ServicesGrid.astro';
+import GlobalPlantsGlobe from '../../components/GlobalPlantsGlobe.astro';
 import { IMAGES } from '../../data/images';
 import { SITE } from '../../data/site';
 import { UI } from '../../data/i18n';
@@ -27,8 +28,8 @@ const t = UI.en;
         <h2 class="text-3xl sm:text-4xl font-extrabold text-white">Projects</h2>
         <p class="text-white/70 leading-relaxed">
           At Aerotools we continuously invest in R&amp;D projects to develop advanced capabilities for
-          industrial UAV applications—designing and optimising multirotor and fixed-wing systems,
-          integrating onboard sensors, and establishing standardised operational protocols.
+          industrial and defence UAV applications—designing and optimising multirotor and fixed-wing
+          systems, integrating onboard payloads, and establishing advanced inspection and flight protocols.
         </p>
       </div>
 
@@ -224,14 +225,7 @@ const t = UI.en;
       </div>
 
       <div class="lg:col-span-6">
-        <div class="glass-panel p-2 bg-[#050505]">
-          <Image
-            src={IMAGES.atomPortalLogin}
-            alt="ATOM — Aerotools Asset Management Portal"
-            width={820}
-            class="w-full h-[360px] object-cover object-center rounded-[14px]"
-          />
-        </div>
+        <GlobalPlantsGlobe lang="en" interactive={false} />
       </div>
     </div>
   </section>
@@ -255,25 +249,15 @@ const t = UI.en;
         </div>
       </div>
 
-      <div class="lg:col-span-7 grid grid-cols-2 gap-4">
-        <Image
-          src={IMAGES.consultoria1}
-          alt="Enterprise drone consulting"
-          width={520}
-          class="rounded-2xl w-full h-64 sm:h-80 object-cover border border-white/10 shadow-2xl row-span-2"
-        />
-        <Image
-          src={IMAGES.consultoria2}
-          alt="Technical drone operations"
-          width={520}
-          class="rounded-2xl w-full h-32 sm:h-38 object-cover border border-white/10 shadow-2xl"
-        />
-        <Image
-          src={IMAGES.consultoria3}
-          alt="Industrial data analysis"
-          width={520}
-          class="rounded-2xl w-full h-32 sm:h-38 object-cover border border-white/10 shadow-2xl"
-        />
+      <div class="lg:col-span-7">
+        <div class="glass-panel border-beam p-2 bg-[#050505]">
+          <Image
+            src={IMAGES.consultoriaAf1}
+            alt="AEROTOOLS-AF1 fixed-wing UAV on launch catapult for industrial consultancy"
+            width={1100}
+            class="rounded-[14px] w-full h-[290px] sm:h-[360px] object-cover object-center"
+          />
+        </div>
       </div>
     </div>
   </section>

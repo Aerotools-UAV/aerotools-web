@@ -3,6 +3,7 @@ import { Image } from 'astro:assets';
 import Layout from '../layouts/Layout.astro';
 import HeroSlider from '../components/HeroSlider.astro';
 import ServicesGrid from '../components/ServicesGrid.astro';
+import GlobalPlantsGlobe from '../components/GlobalPlantsGlobe.astro';
 import { IMAGES } from '../data/images';
 import { SITE } from '../data/site';
 import { UI } from '../data/i18n';
@@ -26,11 +27,11 @@ const t = UI.es;
         <div class="atom-pill mx-auto">Proyectos I+D</div>
         <h2 class="text-3xl sm:text-4xl font-extrabold text-white">Proyectos</h2>
         <p class="text-white/70 leading-relaxed">
-          En Aerotools trabajamos de forma continua en proyectos de I+D, en los que desarrollamos
-          funcionalidades avanzadas e innovadoras para la aplicación de los drones en diferentes usos,
-          trabajamos en el diseño y optimización de multirrotores y drones de ala fija para nuestra
-          propia operativa industrial, así como en la integración de sistemas y la elaboración de
-          metodologías y protocolos avanzados de inspección y vuelo.
+          En Aerotools trabajamos de forma continua en proyectos I+D, en los que desarrollamos
+          funcionalidades avanzadas e innovadoras para la aplicación de los drones en diferentes usos
+          industriales y de defensa; en el diseño y optimización de multirrotores y drones de ala fija
+          para nuestra propia operativa industrial; así como en la integración de sistemas y la
+          elaboración de metodologías y protocolos avanzados de inspección y vuelo.
         </p>
       </div>
 
@@ -229,14 +230,7 @@ const t = UI.es;
       </div>
 
       <div class="lg:col-span-6">
-        <div class="glass-panel p-2 bg-[#050505]">
-          <Image
-            src={IMAGES.atomPortalLogin}
-            alt="ATOM — Portal de Gestión de Activos de Aerotools"
-            width={820}
-            class="w-full h-[360px] object-cover object-center rounded-[14px]"
-          />
-        </div>
+        <GlobalPlantsGlobe lang="es" interactive={false} />
       </div>
     </div>
   </section>
@@ -260,25 +254,15 @@ const t = UI.es;
         </div>
       </div>
 
-      <div class="lg:col-span-7 grid grid-cols-2 gap-4">
-        <Image
-          src={IMAGES.consultoria1}
-          alt="Consultoría de drones para empresas"
-          width={520}
-          class="rounded-2xl w-full h-64 sm:h-80 object-cover border border-white/10 shadow-2xl row-span-2"
-        />
-        <Image
-          src={IMAGES.consultoria2}
-          alt="Operación técnica con drones"
-          width={520}
-          class="rounded-2xl w-full h-32 sm:h-38 object-cover border border-white/10 shadow-2xl"
-        />
-        <Image
-          src={IMAGES.consultoria3}
-          alt="Análisis de datos industriales"
-          width={520}
-          class="rounded-2xl w-full h-32 sm:h-38 object-cover border border-white/10 shadow-2xl"
-        />
+      <div class="lg:col-span-7">
+        <div class="glass-panel border-beam p-2 bg-[#050505]">
+          <Image
+            src={IMAGES.consultoriaAf1}
+            alt="Ala fija AEROTOOLS-AF1 en catapulta para servicios industriales y consultoría"
+            width={1100}
+            class="rounded-[14px] w-full h-[290px] sm:h-[360px] object-cover object-center"
+          />
+        </div>
       </div>
     </div>
   </section>

@@ -49,6 +49,10 @@ import atomViaductoBajoTablero from '../assets/images/atom-viaducto-bajo-tablero
 import atomViaductoGemelo from '../assets/images/atom-viaducto-gemelo.jpg';
 import atomPortalLogin from '../assets/images/atom-portal-login.jpg';
 import vigilanciaDroneDock from '../assets/images/vigilancia-drone-dock.jpg';
+import proyectoIndai from '../assets/images/proyecto-indai.jpg';
+import proyectoSorus from '../assets/images/proyecto-sorus.jpg';
+import proyectoAiEdge from '../assets/images/proyecto-aiedge.jpg';
+import consultoriaAf1 from '../assets/images/consultoria-af1.jpg';
 
 export const IMAGES = {
   aerotoolsLogo,
@@ -102,4 +106,8 @@ export const IMAGES = {
   atomViaductoGemelo,
   atomPortalLogin,
   vigilanciaDroneDock,
+  proyectoIndai,
+  proyectoSorus,
+  proyectoAiEdge,
+  consultoriaAf1,
 };
